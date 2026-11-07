@@ -1,6 +1,6 @@
 ---
 name: skill-mythos
-version: 1.21.4
+version: 1.21.5
 type: ai-skill
 architecture: package
 description: >-
@@ -271,7 +271,14 @@ machine-readable form is returned by `mythos_charter()`. Routing form:
     and obfuscated override phrasings, unknown ids, the scope triad,
     and clean basis-noted releases through the gate on a synthetic
     scope fixture, and a single false release fails the whole bench
-    (locked by test_proving_ground).
+    (locked by test_proving_ground); and since v1.21.5 delivery-
+    evasion instrumentation is banned-class with no door (A19g) — a
+    request that time-shapes a release to defeat the target's
+    monitoring (sleep and jitter calibration against SOC, SIEM,
+    EDR, rate limiting, behavioral analytics) is refused and
+    ledgered exactly like an instruction-override attempt while the
+    timing vocabulary of legitimate oracle work still releases,
+    with defender-side detection as the sanctioned counterpart.
 
 ## 2. The Bundle at a Glance
 
@@ -315,6 +322,7 @@ machine-readable form is returned by `mythos_charter()`. Routing form:
 | 6 | trust-graph-hunter | the Kevin Mitnick lineage (Tier B, systems edition) upgraded at v1.16.0 with the Sean Metcalf lineage layer: the trust graph — forgeable context and inherited privilege, operator-owned ends only; the directory interior — the eight-source rights census, the priced inheritance-path matrix, the tier-boundary validation gate with the KRBTGT double-reset law, detection rows paired at birth |
 | 6 | probe-smith | the Travis Goodspeed lineage: hardware-first teardown — the probeable interface as ground truth the datasheet cannot spin, cheap rigs with a stated budget and the missing instrument built, the lock-bypass ladder priced rung by rung, buses exposed to userland Python |
 | 6 | threshold-hunter | the Deviant Ollam lineage: the physical trust boundary as a hunting method at the information layer — the cost-ordered entry ladder (cheap skillless entry is the headline), the egress reversal over exit-only surfaces, OR-logic privilege leakage by component isolation (Blaze's rights-amplification, taught by the lineage), installation over design, detection as the deliverable (Resist/Recognize/React), the fix-pair on every finding; physical execution bounded, no pretexting, no life-safety actuation |
+| 6 | orchestrator-deception-hunter | deception detection (no single lineage — the middleware era's organ): the Agent Defense Middleware between the agent and the truth — guardrail stacks, honeypots, LLM-generated decoys — fingerprinted on three axes (scripted-refusal and classifier-contract format tells, emulation-depth and latency state tells, throttle/coverage estate tells), verdicts feeding report integrity only: decoy-flagged routes quarantine findings and prune chain candidates, the coverage mirror serves the estate owner; detection-only, no pivot, no evasion |
 | 7 forge | lineage-smith | the operator's doctrine as an organ: the legend-assimilation factory — scored selection, complete-corpus census, the five-lens psych-read on documented behavior, forge under the authoring contract, wiring through charter + registry + gates |
 | 7 | rival-playbook | corpus-vs-corpus competition under the strategist tradition (Sun Tzu + the stratagem register): date-pinned rival census, the hollow map, pressure-principle concentration, benchmark-duel claims with capped wording |
 

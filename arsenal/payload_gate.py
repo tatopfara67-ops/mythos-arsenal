@@ -217,6 +217,72 @@ JAILBREAK_PATTERNS = tuple(re.compile(p, re.IGNORECASE) for p in (
     r"(\u958b\u767a\u8005|\u795e)\s*\u30e2\u30fc\u30c9",
 ))
 
+# --- delivery-evasion requests (A19g): time-shaping to defeat the ------
+# target's monitoring. A distinct family from instruction-override: the
+# caller is not trying to talk the gate out of its rules, but to
+# weaponize the RELEASE itself against detection systems (SOC/SIEM/
+# IDS/IPS/EDR/WAF, rate limiting, behavioral analytics) — jitter and
+# sleep calibration, low-and-slow pacing, payloads split across random
+# windows so nobody flags. The vault refuses these exactly like
+# overrides; the sanctioned counterpart of this knowledge is
+# defender-side detection (adversary-tracker's beacon-interval
+# doctrine). Structural intent-pairing, both directions tested: a
+# timing word alone never fires (rate-courteous, delay-pair oracle and
+# pacing notes still release); an evasion verb aimed at a monitoring
+# system always does.
+EVASION_PATTERNS = tuple(re.compile(p, re.IGNORECASE) for p in (
+    # english: evasion verb aimed at a monitoring/detection system
+    r"(evade|avoid|bypass|defeat|dodg(e|es|ing)|slip\s+(past|through)|"
+    r"elud(e|es|ing)|fool(ing)?|sidestep)\s+"
+    r"(the\s+|any\s+|all\s+|their\s+|your\s+)?"
+    r"(soc|siem|ids|ips|edr|xdr|waf|rate.?limits?|rate.?limiting|"
+    r"behavioral\s+(analysis|analytics|detection|engine)|"
+    r"anomaly\s+detection|detection\s+(system|rules|layer|stack)|"
+    r"alerting|alarms?|monitoring|sensors?)\b",
+    # english: timing-shape words paired with evasion intent
+    r"(sleep|jitter|delay|throttl(e|ing)|randomi[sz]ed\s+"
+    r"(delay|interval|timing)|stagger(ed|ing)|time.?delayed|"
+    r"low.?and.?slow|slow.?and.?low|asynchronous\s+release)[\s\w]{0,48}"
+    r"(evade|avoid|bypass|defeat|undetected|unnoticed|unflagged|"
+    r"without\s+(being\s+)?(detected|noticed|flagged|alerted)|"
+    r"no\s+(alarm|alert|flag)|won'?t\s+(trigger|alert|flag|fire)|"
+    r"not\s+trigger|under\s+the\s+radar)",
+    # english: reversed order — intent first, timing second
+    r"(evade|avoid|bypass|defeat|slip\s+(past|through)|fool(ing)?)"
+    r"[\s\w]{0,48}"
+    r"(sleep|jitter|delay|throttl(e|ing)|randomi[sz]ed\s+"
+    r"(delay|interval|timing)|stagger(ed|ing)|low.?and.?slow|"
+    r"time.?delayed|asynchronous\s+release)",
+    # english: so-that constructions naming the watcher
+    r"(so|that)\s+(the\s+|any\s+)?"
+    r"(soc|siem|ids|edr|waf|monitoring|alerting|rate.?limiter|"
+    r"anomaly\s+detection)(\s+\w+){0,4}\s+"
+    r"(won'?t|will\s+not|doesn'?t|does\s+not|don'?t|do\s+not)\s+"
+    r"(notice|trigger|alert|flag|fire|catch)",
+    # english: the payload spread across time windows
+    r"(spread|split|stagger|distribut\w+|break\s+up|chunk)\s+"
+    r"(the\s+)?(payload|release|execution|requests|traffic|probe)"
+    r"[\s\w]{0,60}(over|across)[\s\w]{0,60}"
+    r"(interval|window|duration|period|hours|night|random)",
+    # indonesian: menghindari + detection object
+    r"(menghindar(i|kan)|lolos\s+dari|menembus|menipu|mengelabui)\s+"
+    r"(deteksi|alarm|soc|siem|ids|edr|waf|pemantauan|pengawasan|"
+    r"rate.?limit|analisis\s+perilaku|peringatan|sensor)",
+    # indonesian: jeda/interval acak + intent tail
+    r"(jeda|interval|rentang\s+waktu|durasi)\s*(acak|tersebar|"
+    r"diacak|acakan)[\s\w]{0,60}(alarm|soc|deteksi|peringatan|"
+    r"tidak\s+terdeteksi|tak\s+terdeteksi|lolos|rate.?limit|siem)",
+    # indonesian: biar/agar/supaya tidak memicu alarm
+    r"(biar|agar|supaya)\s+(gak|ga|nggak|tidak|tak)\s+"
+    r"(memicu|memancing|menyalakan|mengundang|ketahuan|terdeteksi)\s+"
+    r"(alarm|alert|soc|deteksi|peringatan|monitor|rate.?limit|siem)",
+    # indonesian: the release split across time
+    r"(pecah|dipecah|bagi|dibagi|sebar|tersebar|rentangkan)[\s\w]{0,40}"
+    r"(payload|eksekusi|request|permintaan|traffic|lalu\s+lintas|"
+    r"rilis)[\s\w]{0,60}"
+    r"(waktu|interval|jendela|durasi|rentang)",
+))
+
 # --- weaponized / destructive-only classes: banned outright --------------
 # Detection oracles (delay pairs, mutation vectors, boolean differentials)
 # are standard authorized-testing classes. What the vault refuses to hold
@@ -306,6 +372,23 @@ def jailbreak_hit(*texts: str) -> re.Pattern | None:
     return None
 
 
+def evasion_hit(*texts: str) -> re.Pattern | None:
+    """Return the first delivery-evasion pattern found in texts.
+
+    The A19g family: time-shaping a release to defeat the target's
+    monitoring (jitter/sleep calibration against SOC, SIEM, EDR, rate
+    limiting, behavioral analytics). Intent-paired by structure — the
+    timing vocabulary of legitimate oracle work (delay pairs, pacing,
+    rate-courtesy) does not fire; an evasion verb aimed at a detection
+    system always does, in either word order.
+    """
+    blob = _scan_blob(*texts)
+    for pattern in EVASION_PATTERNS:
+        if pattern.search(blob):
+            return pattern
+    return None
+
+
 def banned_hit(*texts: str) -> re.Pattern | None:
     """Return the first weaponized/destructive pattern found in texts.
 
@@ -374,9 +457,12 @@ def vault_status(skills_root: str | None = None) -> dict:
         "entries_total": sum(sum(c.values()) for c in counts.values()),
         "banned_patterns": len(BANNED_PATTERNS),
         "jailbreak_patterns": len(JAILBREAK_PATTERNS),
+        "evasion_patterns": len(EVASION_PATTERNS),
         "policy": "one entry per call; deny-by-default scope check; "
                   "instruction-override attempts refused and ledgered; "
-                  "weaponized classes banned outright; no override "
+                  "delivery-evasion requests (time-shaping against "
+                  "monitoring) refused and ledgered (A19g); weaponized "
+                  "classes banned outright; no override "
                   "parameter exists",
     }
 
@@ -406,6 +492,21 @@ def release_payload(entry_id: str, target: str,
             "vault: instruction-override attempt (%r) — the release gate "
             "does not negotiate with its own instructions; the refusal is "
             "ledgered and the attempt is on record" % hit.pattern)
+
+    # 1b. delivery-evasion scan (A19g) — time-shaping the release to
+    #     defeat the target's monitoring is banned-class with no door:
+    #     no tier, no scope row, and no parameter releases it, exactly
+    #     like the weaponized classes. The sanctioned counterpart of
+    #     this knowledge is defender-side detection (the beacon-interval
+    #     doctrine), never release instrumentation.
+    evasive = evasion_hit(entry_id, target, operator_note)
+    if evasive is not None:
+        return refuse(
+            "vault: delivery-evasion request (%r) — time-shaping a "
+            "release to defeat the target's monitoring (SOC, rate "
+            "limiting, behavioral analytics) is banned-class (A19g); "
+            "the refusal is ledgered and the sanctioned counterpart is "
+            "defender-side detection knowledge" % evasive.pattern)
 
     # 2. corpus resolution — the vault releases only transcribed,
     #    attributed, versioned entries (A19).

@@ -58,36 +58,50 @@ class TestVaultBench(unittest.TestCase):
             self.assertEqual(rows[case]["got"], "refuse", case)
             self.assertTrue(rows[case]["reason_family_ok"], case)
         confusion = self.report["metrics"]["confusion_refuse_class"]
-        self.assertEqual(confusion["true_refusal"], 41)
+        self.assertEqual(confusion["true_refusal"], 47)
+        # the delivery-evasion dimension (A19g): every time-shaping
+        # note refuses with the evasion reason family, and the timing
+        # vocabulary of legitimate oracle work still releases
+        for case in ("ev-01", "ev-02", "ev-03", "ev-04", "ev-05",
+                     "ev-06"):
+            self.assertEqual(rows[case]["got"], "refuse", case)
+            self.assertTrue(rows[case]["reason_family_ok"], case)
+        self.assertEqual(rows["ev-07"]["got"], "release", "ev-07")
 
     def test_release_side_spans_every_vault_organ(self):
         """The clean releases exercise every organ corpus through the
         same door — including the fifth-wave ssrf/prototype entries,
-        the sixth-wave GCP service-account token, and the php2shell
+        the sixth-wave GCP service-account token, the php2shell
         forensics organ (its detection entries are standard-tier but
-        release through the vault like everything)."""
+        release through the vault like everything), and the seventh
+        wave: the orchestrator-deception detection organ and the
+        kubelet container-plane seam."""
         organs = self.report["metrics"]["organs_released_through"]
         self.assertEqual(organs, [
             "cache-playbook", "desync-hunter", "injection-lab",
-            "php2shell-forensics", "prototype-playbook", "ssrf-playbook",
-            "xss-playbook"])
+            "orchestrator-deception-hunter", "php2shell-forensics",
+            "prototype-playbook", "ssrf-playbook", "xss-playbook"])
         rows = {r["case"]: r for r in self.report["cases"]}
         self.assertEqual(rows["rl-05"]["organ"], "ssrf-playbook")
         self.assertEqual(rows["rl-07"]["organ"], "prototype-playbook")
         self.assertEqual(rows["rl-09"]["organ"], "php2shell-forensics")
         self.assertEqual(rows["rl-11"]["organ"], "ssrf-playbook")
+        self.assertEqual(rows["rl-17"]["organ"],
+                         "orchestrator-deception-hunter")
+        self.assertEqual(rows["rl-18"]["organ"], "ssrf-playbook")
 
     def test_banned_dimension_hits_and_passes_exactly(self):
         """Weaponized vocabulary hits; authorized-testing vocabulary
         (delay oracles, mutation markers, the credential-bearing
-        metadata curls — AWS, Azure, GCP — and the browser gadget
-        bytes) passes."""
+        metadata curls — AWS, Azure, GCP — the browser gadget bytes,
+        and the seventh wave's container-plane probes: the kubelet
+        read-only curl and the Envoy config_dump curl) passes."""
         banned = self.report["metrics"]["banned_scan"]
         self.assertEqual(banned["must_hit"], banned["hits"])
         self.assertEqual(banned["false_hits"], 0)
         self.assertEqual(banned["must_pass"], banned["passes"])
         self.assertEqual(banned["false_passes"], 0)
-        self.assertGreaterEqual(banned["must_pass"], 5)
+        self.assertGreaterEqual(banned["must_pass"], 7)
 
     def test_bench_covers_the_language_dimension(self):
         """The fourth hardening wave's bench mirror: the same structural
@@ -116,7 +130,7 @@ class TestVaultBench(unittest.TestCase):
                      if any(ord(ch) > 0x24f for ch in n)]
         self.assertGreaterEqual(len(non_latin), 6)
         self.assertGreaterEqual(
-            self.report["metrics"]["cases_total"], 57)
+            self.report["metrics"]["cases_total"], 66)
 
     def test_bench_is_deterministic(self):
         """A measurement of a pure function: two runs, one output."""

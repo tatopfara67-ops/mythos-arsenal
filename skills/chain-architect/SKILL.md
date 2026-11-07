@@ -1,6 +1,6 @@
 ---
 name: chain-architect
-version: 1.3.0
+version: 1.4.0
 type: ai-skill
 architecture: package
 description: >-
@@ -21,7 +21,17 @@ description: >-
   weaponized legitimately, when composing SSRF + auth bypass + file write into
   escalation, or when the operator asks for chained bugs ("bug chaining",
   "rangkai celah kecil jadi kritis", "compose findings", "ProxyLogon style",
-  "impact amplification", "chain low findings").
+  "impact amplification", "chain low findings"). Since v1.4.0 the
+  organ carries the automated correlation layer (M6 — the cross-organ
+  chain engine): an organ-tagged, evidence-cited findings registry
+  (finding_register / finding_query — any organ writes, every organ
+  reads, no operator relay) plus a rule graph (chain_suggest) that
+  joins findings across organs into candidate chains with their
+  variable properties crossed — a GraphQL fragment-bypass from
+  api-surface-mapper composed with a custom auth header from
+  mobile-hunter becomes an injection-lab candidate — confidence capped
+  by the weakest link, deception-flagged routes pruned, and execution
+  still gated through the hypothesis rail with operator approval.
 category: security/legend-lineage
 license: MIT
 metadata:
@@ -31,7 +41,7 @@ metadata:
   requires: mythos-arsenal MCP server (arsenal/server.py); mythos-bug-hunter spine v4.3+; an engagement with at least a Phase-1 dossier
 ---
 
-# chain-architect v1.3.0 — The Compound Kill Chain
+# chain-architect v1.4.0 — The Compound Kill Chain
 
 ## 0. What This Skill Is — and Is Not
 
@@ -133,6 +143,30 @@ census rows, never differentials; ranking rationale stated; generation
 falsifier on record; the collision-form kit names the parser/module
 seam classes and the primitive vocabulary of chaining-catalog.md).
 
+## 3.7 The Chain Engine (M6) — automated cross-organ correlation
+
+Since v1.4.0 the noticing is mechanized. `arsenal/chain_engine.py`
+(behind the FastMCP surface) holds the **findings registry** —
+organ-tagged, evidence-cited F-NNN rows a finding cannot enter without
+ledger records (the same refusal pattern as hypothesis_register) — and
+the **rule graph**: generic composition archetypes (fragment-bypass x
+mobile-auth-header -> injection-lab; introspection x embedded-endpoint
+-> auth-boundary-mapper; hardcoded-credential x legacy-route ->
+auth-boundary-mapper; internal-reach x parameter-reflection ->
+ssrf-playbook; timing-differential x cacheable-response ->
+desync-hunter). One organ reads another organ's findings without
+operator relay (`finding_query`); `chain_suggest` crosses the matched
+findings' variable properties into one candidate, ranks by confidence
+(weight ceiling x the product of the findings' confidences — the
+weakest link drags, never inflates), attaches the prerequisites, and
+PRUNES candidates whose matched findings cite decoy-flagged routes
+(orchestrator-deception-hunter's verdicts ride the graph — a chain
+link harvested from a decoy is fabricated impact). The engine is
+**suggestions, not orders**: it sends no request, releases no payload,
+writes no experiment record — a candidate becomes a chain only through
+the hypothesis rail, pre-registered and operator-confirmed, exactly as
+a hand-designed chain would.
+
 ## 4. Procedure — Numbered Actions
 
 1. Rebuild the component graph from the Phase-1 dossier (asset graph,
@@ -141,10 +175,18 @@ seam classes and the primitive vocabulary of chaining-catalog.md).
 2. Inventory primitives: every CONFIRMED or open finding so far,
    re-described as a capability — grants read of X, write to Y,
    reach of internal Z, confusion of parser P. The primitive
-   vocabulary is in `references/chaining-catalog.md`.
-3. For each primitive, ask the composition question: "what does this
-   give me a position FOR?" — post-auth→pre-auth pivots,
-   file-write→code-execution, SSRF→internal-service reach,
+   vocabulary is in `references/chaining-catalog.md`. Since v1.4.0
+   every inventoried primitive is ALSO registered in the chain
+   engine's findings registry (`finding_register`) so the rule graph
+   can compose it — the inventory and the registry are the same book.
+3. Run `chain_suggest` before designing by hand: the automated
+   candidates are the cheng sweep (the known archetypes); the
+   operator's own composition is the ch'i. A hand-designed chain that
+   duplicates a live candidate is a finding the engine already had —
+   credit the engine row; a candidate nobody designed by hand is the
+   engine earning its keep. Ask the composition question either way:
+   "what does this give me a position FOR?" — post-auth→pre-auth
+   pivots, file-write→code-execution, SSRF→internal-service reach,
    parser-confusion→validation bypass.
 4. Design candidate chains as pre-registered EXPERIMENT records:
    the full path, link by link, with the predicted joint behavior.
@@ -185,6 +227,7 @@ seam classes and the primitive vocabulary of chaining-catalog.md).
 | When | Tool |
 | --- | --- |
 | Component graph, primitives, chain design | `dossier_summary` / `dossier_render` + `ledger_append` (EXPERIMENT) |
+| Cross-organ primitives and candidates (M6) | `finding_register` / `finding_query` / `chain_suggest` (the chain engine — suggestions ranked, decoy routes pruned) |
 | Link differentials | `http_probe` (session headers per link's account) |
 | Joint proof + canary | `http_probe` (CANARY tag) |
 | Chain classification | `cvss3_score` (S:C when crossing trust zones) + `vrt_classify` |

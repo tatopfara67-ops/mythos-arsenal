@@ -1,6 +1,6 @@
 # mythos-arsenal
 
-The MCP execution layer for this repo's skill stack: `arsenal/server.py` (FastMCP) serves **33 scope-gated tools** — including the weapons vault (`payload_release`: extreme-tier corpus bytes leave only to scope-authorized targets, instruction-override attempts refused and ledgered, weaponized classes banned outright) and its accuracy bench (`payload_bench`: the labeled release/refusal case set scored against the gate, zero-false-release verdict) — that execute the skill-mythos charter, the mythos-bug-hunter spine's contracts (append-only ledger, the v4.7.0 hypothesis rail, closure gates), the glm-self-model engine manual, and the organ skills — under one authorization registry ([`scope.csv`](../scope.csv), deny-by-default) and one append-only evidence ledger. `doctrine_forge` (A13) expands any operator instruction, however terse, into an explicit doctrine order before any organ acts.
+The MCP execution layer for this repo's skill stack: `arsenal/server.py` (FastMCP) serves **36 scope-gated tools** — including the weapons vault (`payload_release`: extreme-tier corpus bytes leave only to scope-authorized targets, instruction-override attempts refused and ledgered, delivery-evasion requests refused and ledgered, weaponized classes banned outright) and its accuracy bench (`payload_bench`: the labeled release/refusal case set scored against the gate, zero-false-release verdict, the delivery-evasion dimension on both sides) — plus the cross-organ chain engine (`finding_register` / `finding_query` / `chain_suggest`: organ-tagged, evidence-cited findings composed into candidate chains with variable properties crossed, decoy-flagged routes pruned, suggestions never orders) and the autonomous variant sweep (`arsenal/variant_finder.py`: a confirmed bug's syntax-tree signature swept across a repo for its copy-paste lineage, parse-only, every clone a pre-registered hypothesis) — that execute the skill-mythos charter, the mythos-bug-hunter spine's contracts (append-only ledger, the v4.7.0 hypothesis rail, closure gates), the glm-self-model engine manual, and the organ skills — under one authorization registry ([`scope.csv`](../scope.csv), deny-by-default) and one append-only evidence ledger. `doctrine_forge` (A13) expands any operator instruction, however terse, into an explicit doctrine order before any organ acts.
 
 The bundle's identity and quality standard live in [skills/skill-mythos/SKILL.md](../skills/skill-mythos/SKILL.md); the assimilated lineage registry (33 entries, corrections on record) is served by the `mythos_lineages` tool. Designed as **spine + organs**: `mythos-bug-hunter` stays the single discipline layer (ledger, hypothesis grammar, closure gates — mechanized since v4.7.0); every other skill is an organ that plugs into one of its phases and inherits its contracts instead of duplicating them.
 
@@ -58,7 +58,7 @@ All 44 bundles in `skills/` pass `scripts/validate_skill.py --all`.
 
 ```bash
 pip install "mcp>=1.2.0"        # FastMCP SDK
-python3 arsenal/server.py --selftest   # should list 33 tools
+python3 arsenal/server.py --selftest   # should list 36 tools
 ```
 
 `.mcp.json` (Claude Code / Cursor), adjusting the path:
@@ -131,10 +131,10 @@ handoff pack — lives in `examples/adversary-hunt/`.
 ## Tests
 
 ```bash
-python3 -m unittest discover -s arsenal/tests    # 193 tests
+python3 -m unittest discover -s arsenal/tests    # 213 tests
 ```
 
-Scope-gate matching (suffix/CIDR/host:port/URL-prefix/recon_only/denied/canary/expired/missing-artifact, canary exfil-channel refusal), ledger append-only discipline + O(1) id minting (tail-scan with full-scan fallback, portable cross-platform lock), the v4.7.0 hypothesis rail (pre-registration refusals, three-state closure, the retrodiction guard), tool behavior against a live lab, `arsenal_route` governance + civility rate defaults, the Binary Brain engine, the CVSS 3.1 engine, `vrt_classify` + HackerOne crosswalk, the charter payload, the lineage registry, `doctrine_forge`, the hardened report gates — including citation grounding (fabricated / misdirected / non-evidence citations fail the audit) — and the weapons vault: the release gate's structure (instruction-override refusals across the English deep families and the nine further languages of the fourth hardening wave, banned classes, scope triad, byte-faithful corpus release across all six waves) plus the vault accuracy bench (labeled multilingual release/refusal cases, the zero-false-release verdict, the banned-scan dimension).
+Scope-gate matching (suffix/CIDR/host:port/URL-prefix/recon_only/denied/canary/expired/missing-artifact, canary exfil-channel refusal), ledger append-only discipline + O(1) id minting (tail-scan with full-scan fallback, portable cross-platform lock), the v4.7.0 hypothesis rail (pre-registration refusals, three-state closure, the retrodiction guard), tool behavior against a live lab, `arsenal_route` governance + civility rate defaults, the Binary Brain engine, the CVSS 3.1 engine, `vrt_classify` + HackerOne crosswalk, the charter payload, the lineage registry, `doctrine_forge`, the hardened report gates — including citation grounding (fabricated / misdirected / non-evidence citations fail the audit) — the cross-organ chain engine (registration refusals, rule-graph joins with crossed variable properties, deception-aware pruning, determinism) and the autonomous variant finder (structural clone matching, lineage classes, parse-only honesty) — and the weapons vault: the release gate's structure (instruction-override refusals across the English deep families and the nine further languages of the fourth hardening wave, the delivery-evasion family both sides, banned classes, scope triad, byte-faithful corpus release across all seven waves) plus the vault accuracy bench (labeled multilingual release/refusal cases with the delivery-evasion dimension, the zero-false-release verdict, the banned-scan dimension).
 
 ## Layout
 

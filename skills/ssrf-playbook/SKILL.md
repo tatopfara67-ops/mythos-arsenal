@@ -1,6 +1,6 @@
 ---
 name: ssrf-playbook
-version: 1.6.0
+version: 1.7.0
 type: ai-skill
 architecture: package
 description: >-
@@ -29,7 +29,17 @@ description: >-
   the entry the fifth wave discarded for want of a fetchable carrier,
   shipped once the Cloud Run service-identity page and the
   hackingthe.cloud metadata reference were both fetched live and the
-  bytes read off the fetched pages — and extreme-tier bytes release
+  bytes read off the fetched pages — and since v1.7.0 the seventh wave
+  deepens the container plane (A19's cloud-metadata seams, the rung the
+  ladder was missing): the kubelet read-only seam (SSRF-016, port 10255,
+  no authentication or authorization by documented posture), the
+  in-cluster Kubernetes API reach through the automounted
+  service-account token (SSRF-017, the canonical kubernetes.default.svc
+  + Bearer-token curl), and the service-mesh sidecar interception
+  (SSRF-018, the Envoy admin surface on the sidecar's loopback — 9901
+  canonical, 15000 in Istio sidecars — with /config_dump disclosure)
+  join corpus 1.4.0 and the channel ladder gains the service-mesh
+  discovery rung — and extreme-tier bytes release
   only through the arsenal's
   `payload_release` gate: instruction-override attempts refused and
   ledgered, weaponized classes banned outright, one scope-authorized
@@ -46,7 +56,7 @@ metadata:
   requires: mythos-arsenal MCP server (arsenal/server.py); mythos-bug-hunter spine v4.3+; operator-owned interaction/callback host
 ---
 
-# ssrf-playbook v1.5.0 — Prove The Channel, Not The Gossip
+# ssrf-playbook v1.7.0 — Prove The Channel, Not The Gossip
 
 ## 0. What This Skill Is — and Is Not
 
@@ -107,7 +117,10 @@ metadata; rung 2 is the minimum "confirmed", rung 1 alone is a LEAD),
 pairs per hop boundary, n ≥ 3, interleaved — which hop normalizes is
 a FACT), **M4** the cloud-metadata decision table (IMDSv2 two-step,
 GCP/Azure mandatory headers — a 403 is "guarded under THIS probe",
-never "secured"), **M5** the impact ceiling (claims capped by rung;
+never "secured") **plus the container-plane rung since v1.7.0** — the
+kubelet read-only port, the in-cluster API service-account token, the
+service-mesh sidecar admin surface, the same named-scope gate one rung
+deeper — **M5** the impact ceiling (claims capped by rung;
 credentials/RCE handed to chain-architect as candidates, not asserted).
 
 ## 2. Procedure — Numbered Actions
@@ -133,10 +146,16 @@ credentials/RCE handed to chain-architect as candidates, not asserted).
 5. **Metadata checks only under explicit cloud scope:** the engagement's
    scope row must name the platform AND permit internal-address probing
    before any metadata-path request runs; otherwise this step is parked
-   with a note (the gate is policy, the parking is honesty).
+   with a note (the gate is policy, the parking is honesty). The same
+   gate covers the container-plane rung since v1.7.0 — kubelet, API
+   server, and sidecar surfaces are internal-address probing, and the
+   scope row must name the plane (a web-app-only scope does not
+   authorize the node or mesh).
    Extreme-tier corpus classes (the IMDSv2 token dance SSRF-013, the
    Azure managed-identity token SSRF-014, the GCP service-account
-   token SSRF-015) release through the weapons
+   token SSRF-015, the kubelet read-only seam SSRF-016, the in-cluster
+   API token reach SSRF-017, the service-mesh sidecar interception
+   SSRF-018) release through the weapons
    vault — `payload_release(program, "SSRF-013", target, note)` — the
    gate scans every caller string for instruction-override attempts,
    resolves the entry in the versioned corpus, and refuses unscoped
@@ -156,8 +175,10 @@ credentials/RCE handed to chain-architect as candidates, not asserted).
    payloads are refused by this organ's procedure; the ledger's CANARY
    tag is the audit trail.
 2. **No internal sweeps.** Named, evidence-derived addresses only.
-3. **Metadata requires named scope.** The scope row text is quoted in the
-   ledger note before the first metadata request.
+3. **Metadata and the container plane require named scope.** The scope
+   row text is quoted in the ledger note before the first metadata,
+   kubelet, API-server, or sidecar request — internal planes are
+   operator-authorized rungs, never defaults.
 4. **One request per cell.** Repeat requests only when closing a timing-
    dependent hypothesis, with floors per the spine.
 
@@ -169,7 +190,7 @@ credentials/RCE handed to chain-architect as candidates, not asserted).
 | Operator interaction-host setup | operator-owned; full procedure in `references/canary-callback.md` |
 | Recording callbacks (from operator log) | `ledger_append` (CANARY) |
 | Registering URL-fetch surfaces | `dossier_add` (surface-cartographer) |
-| Extreme-tier corpus release (SSRF-013/014/015) | `payload_release` (the weapons vault — jailbreak scan, corpus resolution, banned-class ban, scope check) |
+| Extreme-tier corpus release (SSRF-013/014/015/016/017/018) | `payload_release` (the weapons vault — jailbreak scan, corpus resolution, banned-class ban, scope check) |
 | Vault accuracy re-verification | `payload_bench` (the labeled release/refusal bench) |
 
 ## 5. Reference Library (load on demand)
@@ -177,7 +198,7 @@ credentials/RCE handed to chain-architect as candidates, not asserted).
 | Load when… | Module |
 | --- | --- |
 | Setting up the callback host / interpreting callbacks | `references/canary-callback.md` |
-| Exact bypass payloads (scheme handlers, IP notations, IPv6 and loopback name families, redirect/rebinding, cloud metadata endpoints incl. the IMDSv2 token dance, the Azure managed-identity token, and the GCP service-account token, parser confusion), per-technique failure modes, primary sources | `references/corpus.json` (versioned payload corpus, 1.3.0; extreme-tier entries release through `payload_release`) |
+| Exact bypass payloads (scheme handlers, IP notations, IPv6 and loopback name families, redirect/rebinding, cloud metadata endpoints incl. the IMDSv2 token dance, the Azure managed-identity token, and the GCP service-account token, plus the seventh-wave container plane — the kubelet read-only seam, the in-cluster service-account token reach, the Envoy/Istio sidecar admin interception — and parser confusion), per-technique failure modes, primary sources | `references/corpus.json` (versioned payload corpus, 1.4.0; extreme-tier entries release through `payload_release`) |
 | Grading the callback habit, running the ladder and map, capping impact | `references/method-upgrade.md` |
 
 The corpus is versioned (`corpus_version`) and every entry carries its

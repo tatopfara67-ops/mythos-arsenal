@@ -1,6 +1,6 @@
 ---
 name: mythos-code-audit
-version: 1.0.0
+version: 1.1.0
 type: ai-skill
 architecture: package
 description: >-
@@ -11,15 +11,24 @@ description: >-
   variants, crypto usage reviewed for misuse, or a hypothesis about code
   behavior proven or falsified at runtime. Core doctrine: static analysis
   proposes, the runtime disposes — no finding ships without a differential
-  oracle. Ships with a calibration proof (rediscovery of CVE-2024-33663 and
+  oracle. Since v1.1.0 the audit loop is AI-native: a confirmed bug
+  triggers the autonomous variant analysis sweep (arsenal/variant_finder.py)
+  — the finding's normalized syntax-tree signature swept across the whole
+  repository, identifiers stripped, clones ranked and labeled with their
+  copy-paste lineage class (exact-copy / renamed-clone / modified-clone),
+  every clone a pre-registered variant hypothesis, confirmed variants
+  flowing into the cross-organ chain engine registry. Ships with a
+  calibration proof (rediscovery of CVE-2024-33663 and
   CVE-2024-33664 plus two predicted variants, example/worked-example.md).
+  Use when the operator wants every copy of a known bug found too
+  ("find all clones of this bug", "carikan semua kloning bug ini").
 category: security/white-box-audit
 license: MIT
 metadata:
   author: tatopfara67-ops
 ---
 
-# mythos-code-audit v1.0.0 — The White-Box Engine
+# mythos-code-audit v1.1.0 — The White-Box Engine
 
 ## 0. What This Skill Is — and Is Not
 
@@ -53,11 +62,12 @@ Package layout:
 mythos-code-audit/
 ├── SKILL.md                     # this file — the only always-loaded part
 ├── README.md                    # positioning, install, calibration quickstart
-├── references/                  # load-on-demand library (4 modules)
+├── references/                  # load-on-demand library (5 modules)
 │   ├── patch-archaeology.md
 │   ├── trust-map-and-sinks.md
 │   ├── crypto-misuse-catalog.md
-│   └── differential-oracles.md
+│   ├── differential-oracles.md
+│   └── variant-analysis.md
 ├── scripts/
 │   ├── audit_code_report.py     # mechanical slop auditor for white-box reports
 │   └── two_arm_harness.py       # reusable differential harness template
@@ -193,6 +203,19 @@ the old code guarded with a *list* (blacklist/allowlist), the list is a map
 of its author's blind spots; diff the list against the family it belongs to
 and every missing member is a pre-registerable variant. Full protocol with
 worked micro-cases: `references/patch-archaeology.md`.
+
+### Phase 2.5 — Autonomous Variant Analysis (since v1.1.0)
+
+The AI-native step: the moment ONE bug is confirmed anywhere in the
+tree, the sweep runs — `python3 arsenal/variant_finder.py --finding
+<snippet> --root <repo>` (parse-only, identifiers stripped, clones
+ranked with their lineage class). Every clone row becomes a
+pre-registered variant hypothesis with its code anchor and a stated
+prior (a structural clone of a confirmed bug is not a scanner hit);
+the two-arm oracle disposes as always, and confirmed variants enter
+the chain engine's findings registry (`finding_register`) for
+cross-organ composition. Full loop and doctrine:
+`references/variant-analysis.md`.
 
 ### Phase 3 — Hypothesis Forge
 
@@ -370,6 +393,7 @@ CLASS citations, regression-control section, Park IDs on INCONCLUSIVE.
 | `references/trust-map-and-sinks.md` | entering a codebase cold; building the trust map; triaging sinks and validators |
 | `references/crypto-misuse-catalog.md` | any crypto touchpoint is in scope (JWT/JWS/JWE, TLS, cipher, KDF, RNG) |
 | `references/differential-oracles.md` | designing or running the two-arm harness; verdict taxonomy; reproduction floors |
+| `references/variant-analysis.md` | one bug is CONFIRMED and the sweep for its siblings must run: signature extraction, clone ranking, lineage classes, the closing hand-offs |
 
 Conflict rule: SKILL.md wins over any module; a module wins over your
 improvisation.

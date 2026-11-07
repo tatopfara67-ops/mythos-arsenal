@@ -1,6 +1,6 @@
 ---
 name: adversary-tracker
-version: 1.3.0
+version: 1.4.0
 type: ai-skill
 architecture: package
 description: >-
@@ -208,4 +208,5 @@ packets; ranking rationale stated; generation falsifier on record).
 | Grading the 1994–95 method, running M0–M5 mechanics (tripwire, fingerprint, localization, deception) | `references/method-upgrade.md` |
 | Running the hunt — the Tsutomu Shimomura runtime: thinking rules, situation-to-action behavior, scripting, rigid run-order, and the A18 opening ladder (the telemetry-reading questions that write rows first) | references/operator-os.md |
 | Writing the audited handoff pack | `references/evidence-templates.md` |
+| Hunting time-shaped signals — C2 beacon intervals, jitter folding (bucket-averaging), sleep obfuscation and its memory-scan indicators; the defender-side counterpart of the vault's banned evasion class (A19g) | `references/beacon-detection.md` |
 | Grounding the discipline in the 1994–95 case | `references/history-1995.md` |

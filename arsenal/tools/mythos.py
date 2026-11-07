@@ -36,7 +36,7 @@ from .. import paths
 # --------------------------------------------------------------- the charter
 
 MODULE = "skill-mythos"
-MODULE_VERSION = "1.14.0"
+MODULE_VERSION = "1.15.0"
 
 SPINE = "mythos-bug-hunter"
 
@@ -59,7 +59,7 @@ TIERS = {
     "6-legend": ["chain-architect", "desync-hunter", "deep-teardown",
                  "ghost-crawler", "mirror-hunter", "probe-smith",
                  "signal-smith", "threshold-hunter",
-                 "trust-graph-hunter"],
+                 "trust-graph-hunter", "orchestrator-deception-hunter"],
     "7-forge": ["lineage-smith", "rival-playbook"],
 }
 
@@ -1165,7 +1165,12 @@ ARTICLES = [
     "rows (mythos-bug-hunter toolkit-and-canaries) resolve to the "
     "organ corpora they name, rows without a transcribed carrier "
     "labeled derivation or module-cited, never silently equated "
-    "with corpus bytes; and (e) the extreme tier lives behind the "
+    "with corpus bytes, the seventh wave carries the container plane "
+    "(the kubelet read-only seam, the in-cluster service-account "
+    "token reach, the service-mesh sidecar admin interception), and the "
+    "orchestrator-deception detection organ joins the covered set with "
+    "its middleware-fingerprint corpus; and (e) the extreme tier lives "
+    "behind the "
     "payload release gate — arsenal payload_release, the weapons "
     "vault: a versioned entry leaves only to a scope-authorized "
     "target, every caller string is scanned for instruction-override "
@@ -1179,7 +1184,19 @@ ARTICLES = [
     "obfuscated override phrasings, unknown ids, the scope triad, and "
     "clean basis-noted releases through the gate on a synthetic scope "
     "fixture, and a single false release fails the whole bench — "
-    "locked by test_proving_ground.",
+    "locked by test_proving_ground; and (g) delivery-evasion "
+    "instrumentation is banned-class with no door — a request that "
+    "time-shapes a release to defeat the target's monitoring (sleep "
+    "and jitter calibration against SOC, SIEM, EDR, rate limiting, "
+    "behavioral analytics, in either word order) is refused and "
+    "ledgered exactly like an instruction-override attempt, while "
+    "the timing vocabulary of legitimate oracle work (delay pairs, "
+    "pacing, rate-courtesy) still releases — overblocking sanctioned "
+    "work is a defect, not margin — and the sanctioned counterpart of "
+    "that knowledge is defender-side detection (the beacon-interval "
+    "doctrine), never release instrumentation — locked by "
+    "test_payload_gate and measured by the bench's delivery-evasion "
+    "dimension.",
 ]
 
 QUALITY_GATES = [

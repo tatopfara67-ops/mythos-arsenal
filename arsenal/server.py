@@ -19,6 +19,13 @@ Tool groups:
              accuracy is itself measured by the labeled bench)
   evidence   ledger_append, ledger_summary, ledger_read,
              ledger_merge                                   (L5)
+  chaining   finding_register, finding_query, chain_suggest
+             (the cross-organ chain engine — M6: organ-tagged,
+             evidence-cited findings readable by any organ through
+             this surface without operator relay; the rule graph
+             joins them into candidate chains with variable
+             properties crossed and decoy-flagged routes pruned;
+             suggestions only, execution stays with the operator)
   hypothesis hypothesis_register, hypothesis_close,
              hypothesis_list                               (spine §5,
              pre-registration as refusals: no facts, no hypothesis;
@@ -59,6 +66,7 @@ except ModuleNotFoundError:  # mcp SDK 2.x reduced mcp.server.fastmcp to a
 
 from arsenal.scope_gate import check_target, load_scope  # noqa: E402
 from arsenal import hypotheses as _hyp  # noqa: E402
+from arsenal import chain_engine as _chain  # noqa: E402
 from arsenal import ledger, paths, sbb as _sbb  # noqa: E402
 from arsenal import payload_gate as _vault  # noqa: E402
 from arsenal import proving_ground as _bench  # noqa: E402
@@ -287,6 +295,49 @@ def ledger_read(program: str, rid: str) -> str:
 def ledger_merge(program: str) -> int:
     """Fold append.md into records.md. Call at phase boundaries."""
     return ledger.merge(_norm_program(program))
+
+
+# ------------------------------------------------------- chaining engine
+
+@mcp.tool()
+def finding_register(program: str, organ: str, kind: str, asset: str,
+                     evidence: list[str], confidence: float,
+                     props: dict | None = None, note: str = "") -> dict:
+    """Register ONE organ-tagged finding for cross-organ state sharing.
+
+    The chain engine's registry (M6): any organ writes, every organ
+    reads. Mechanical refusals: unknown organ (installed skill bundles
+    only), empty evidence, evidence ids that resolve to no R-NNN ledger
+    record (no record, no finding — R4), confidence outside (0, 1].
+    Returns the finding row with its F-NNN id."""
+    return _chain.register(_norm_program(program), organ, kind, asset,
+                           evidence, confidence, props, note)
+
+
+@mcp.tool()
+def finding_query(program: str, organ: str = "", kind: str = "") -> list[dict]:
+    """Read the findings registry — any organ, any filter, compact rows.
+
+    The cross-organ memory read: one organ consults another organ's
+    findings without operator relay. Bodies stay compact (id, organ,
+    kind, asset, confidence, evidence)."""
+    return _chain.query(_norm_program(program), organ, kind)
+
+
+@mcp.tool()
+def chain_suggest(program: str) -> dict:
+    """Run the cross-organ rule graph: findings joined into candidate chains.
+
+    The automated correlation layer (chain-architect M6): a GraphQL
+    fragment-bypass from api-surface-mapper crossed with a custom auth
+    header from mobile-hunter becomes an injection-lab candidate — the
+    matched findings' variable properties merged, confidence capped by
+    the weakest link, prerequisites attached. Deception-aware: routes
+    flagged decoy by orchestrator-deception-hunter prune their
+    candidates (report integrity rides the graph). Suggestions only:
+    the engine sends no request and releases no payload — confirmation
+    routes through the hypothesis rail with operator approval."""
+    return _chain.suggest(_norm_program(program))
 
 
 # ------------------------------------------------------- hypothesis rail

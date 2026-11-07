@@ -2,7 +2,7 @@
   "corpus": "SSRF",
   "organ": "ssrf-playbook",
   "vuln_class": "server_side_request_forgery",
-  "corpus_version": "1.3.0",
+  "corpus_version": "1.4.0",
   "house_rules": [
     "Every proof routes through the operator's declared canary collector (scope.csv class canary, http_probe with canary=True) - a DNS log or HTTP hit on a third-party service is gossip, not channel proof (organ doctrine).",
     "Payloads below are canonical forms from the public record, attributed per entry.",
@@ -269,6 +269,68 @@
         "credit": "Google Cloud official documentation (Cloud Run service identity) + hackingthe.cloud (GCP metadata endpoints reference)",
         "title": "Cloud Run docs - Introduction to service identity (metadata-server token curl); hackingthe.cloud - Metadata in Google Cloud Instances",
         "url": "https://docs.cloud.google.com/run/docs/securing/service-identity"
+      }
+    },
+    {
+      "id": "SSRF-016",
+      "technique": "Kubelet read-only seam through an in-workload SSRF (unauthenticated node API)",
+      "prerequisites": [
+        "SSRF execution from inside a containerized workload (the sink resolves cluster-node or localhost addresses)",
+        "the node layer is inside engagement scope - a pod-only scope does not authorize probing the node plane (R0 applies to the container plane)"
+      ],
+      "probe": "GET against the kubelet read-only port - canonical record from the GKE hardening guide: curl http://${NODE_ADDRESS}:10255/metrics ; the kubelet CLI reference documents the flag: --read-only-port int32 Default: 10255 'The read-only port for the Kubelet to serve on with no authentication/authorization (set to 0 to disable)'; sibling read-only endpoints (/pods, /spec) ride the same port and the authenticated twin is 10250",
+      "oracle": "the read-only port answers with no authentication or authorization (the documented posture: 'Kubernetes doesn't perform any authentication or authorization checks on this port') - node metrics or pod listings in the response body are the exposure proof; the finding class is unauthenticated information disclosure of the node/pod plane, and the fixed-version remediation is readOnlyPort: 0 with workloads moved to 10250",
+      "failure_modes": [
+        "the read-only port is disabled (0) on hardened clusters and current GKE defaults - a refused connection is a hardening FACT, record it and do not keep firing",
+        "the sink cannot address the node IP (egress limited to the pod subnet) - the class is closed at that sink; localhost forms only reach the node-local kubelet when the SSRF runs host-network",
+        "10250 requires the service-account bearer token even for read endpoints - without token control the authenticated twin is out of reach (and is a different class: SSRF-017's token path)"
+      ],
+      "source": {
+        "credit": "Google Kubernetes Engine documentation (disable the kubelet read-only port; no authentication or authorization checks on 10255) + Kubernetes kubelet command-line reference (--read-only-port default 10255)",
+        "title": "GKE - Disable the kubelet read-only port; Kubernetes docs - kubelet command line tools reference",
+        "url": "https://docs.cloud.google.com/kubernetes-engine/docs/how-to/disable-kubelet-readonly-port"
+      }
+    },
+    {
+      "id": "SSRF-017",
+      "technique": "In-cluster Kubernetes API reach via the mounted service-account token",
+      "prerequisites": [
+        "SSRF execution from inside a pod whose service account token is automounted",
+        "the cluster API plane is inside engagement scope (the scope row names the platform AND the internal-address probing permission, the same gate as every metadata step)"
+      ],
+      "probe": "The canonical in-cluster record from the Kubernetes docs: APISERVER=https://kubernetes.default.svc ; SERVICEACCOUNT=/var/run/secrets/kubernetes.io/serviceaccount ; TOKEN=$(cat ${SERVICEACCOUNT}/token) ; CACERT=${SERVICEACCOUNT}/ca.crt ; then curl --cacert ${CACERT} --header 'Authorization: Bearer ${TOKEN}' -X GET ${APISERVER}/api - the token, CA bundle, and namespace are the documented automounted triple (automountServiceAccountToken: false opts out)",
+      "oracle": "the API answers 200 with the APIVersions listing (the documented output: kind APIVersions, versions [v1]) - in-cluster API reach is proven; a 403 with an identity echo means reach WITH a token whose RBAC grants nothing (still an exposure FACT, bounded honestly); anonymous-mode answers (no token) are a separate misconfiguration class",
+      "failure_modes": [
+        "automountServiceAccountToken: false on the pod or service account - the token file is absent and the class is closed at that pod; record the hardening",
+        "short-lived projected tokens (TokenRequest API) still authenticate - expiry is not a blocker, but token replay outside the pod lifetime must never be attempted",
+        "the 403-with-identity response is NOT authorization bypass evidence - default service accounts are deliberately authenticated-but-unauthorized; say exactly that in the report",
+        "the sink cannot set the Authorization header or read the token file - the class needs file-read or header-control first, never an assumption"
+      ],
+      "source": {
+        "credit": "Kubernetes documentation - Accessing the Kubernetes API from a Pod (the full in-cluster curl recipe verbatim) + Configure Service Accounts for Pods (the automounted token path and the opt-out flag)",
+        "title": "Kubernetes docs - Accessing the API from a Pod; Configure Service Accounts for Pods",
+        "url": "https://kubernetes.io/docs/tasks/run-application/access-api-from-pod/"
+      }
+    },
+    {
+      "id": "SSRF-018",
+      "technique": "Service-mesh sidecar interception (Istio/Envoy admin surface via localhost SSRF)",
+      "prerequisites": [
+        "SSRF execution from inside a mesh-injected pod (the sink resolves 127.0.0.1)",
+        "the mesh plane is inside engagement scope (sidecar inspection is the operator-authorized rung of the channel ladder, never a default)"
+      ],
+      "probe": "Envoy admin endpoints on the sidecar's loopback - canonical record from the Envoy admin quick start: curl -s http://localhost:9901/config_dump | jq -r '.configs[] | .[\"@type\"]' ; the Istio sidecar transposition per the Tetrate port map: 15000 is Envoy's admin interface in the istio-proxy container (15020 the agent's merged /stats/prometheus and /healthz/ready debug surface, 15090 Envoy's own metrics port, 15001 outbound and 15006 inbound traffic capture), so the in-pod probe reads http://127.0.0.1:15000/config_dump with the fallbacks /clusters, /certs, /stats on the same port",
+      "oracle": "a config_dump (or clusters/certs listing) in the response body - the sidecar's runtime configuration discloses internal service names, listener topology, and loaded certificate material (the documented warning: the admin endpoint 'can expose private information about the running service' and 'is not authenticated'); any credential-bearing material follows the SSRF-006 masking law; a refused connection on 127.0.0.1:15000 means no mesh sidecar in that pod - a FACT about the pod, not a failure",
+      "failure_modes": [
+        "Envoy admin is deliberately loopback-only (the documented hardening: 'only allowing access to the administration listener via localhost') - the class requires in-pod SSRF; a remote-mesh SSRF cannot reach it and the class is closed at that sink",
+        "allow_paths restrictions can hide /config_dump while /stats or /clusters stay exposed - each admin path is a separate FACT record, not one class",
+        "GET-only mutation rule: admin mutations require HTTP POST (documented) - this corpus row is read-only disclosure by doctrine; the mutating endpoints are out of scope for release",
+        "vanilla Envoy deployments use 9901 (the canonical form) while Istio sidecars remap to 15000 - both forms are carried on the record; a wrong-port refusal is a port-map FACT, not a negative"
+      ],
+      "source": {
+        "credit": "Envoy documentation - admin interface quick start (127.0.0.1:9901 config, the config_dump curl, the unauthenticated-exposure warning) + Tetrate - Istio component ports in detail (15000 is Envoy's Admin interface in the sidecar; 15001/15006/15020/15090 map)",
+        "title": "Envoy docs - Admin interface; Tetrate - Istio component ports and functions in detail",
+        "url": "https://www.envoyproxy.io/docs/envoy/latest/start/quick-start/admin"
       }
     }
   ]

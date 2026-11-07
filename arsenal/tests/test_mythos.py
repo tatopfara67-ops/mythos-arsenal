@@ -182,7 +182,7 @@ class TestMythosCharter(unittest.TestCase):
 
     def test_tier_registry_lists_all_organs(self):
         tiers = self.charter["tiers"]
-        self.assertEqual(sum(len(v) for v in tiers.values()), 40)
+        self.assertEqual(sum(len(v) for v in tiers.values()), 41)
         self.assertEqual(tiers["0-engine"], {"glm-self-model": True})
         self.assertEqual(tiers["0-master"], {"skill-mythos": True})
         self.assertEqual(sorted(tiers["7-forge"]),
@@ -200,7 +200,8 @@ class TestMythosCharter(unittest.TestCase):
             "template-scanner"])
         self.assertEqual(sorted(tiers["6-legend"]), [
             "chain-architect", "deep-teardown", "desync-hunter",
-            "ghost-crawler", "mirror-hunter", "probe-smith",
+            "ghost-crawler", "mirror-hunter",
+            "orchestrator-deception-hunter", "probe-smith",
             "signal-smith", "threshold-hunter",
             "trust-graph-hunter"])
         for tier, skills in tiers.items():
@@ -450,7 +451,13 @@ class TestMythosLineages(unittest.TestCase):
         CVE-2026-109618/109619 assessment arc); the sixth wave lands
         the GCP default service-account token (SSRF-015, corpus 1.3.0
         — the entry the fifth wave discarded for want of a fetchable
-        carrier, shipped once two public records were verified live)."""
+        carrier, shipped once two public records were verified live); the
+        seventh wave deepens the container plane (SSRF-016/017/018 —
+        the kubelet read-only seam, the in-cluster service-account
+        token reach, the service-mesh sidecar admin interception) and
+        the orchestrator-deception detection organ joins the covered
+        set (OD-001..008, corpus 1.0.0 — the middleware-fingerprint
+        detection corpus)."""
         organs = {
             "xss-playbook": ("XSS", ["XSS-012", "XSS-013", "XSS-014",
                                      "XSS-015", "XSS-016"]),
@@ -458,7 +465,8 @@ class TestMythosLineages(unittest.TestCase):
                                       "INJ-014", "INJ-015", "INJ-016"]),
             "ssrf-playbook": ("SSRF", ["SSRF-011", "SSRF-012",
                                       "SSRF-013", "SSRF-014",
-                                      "SSRF-015"]),
+                                      "SSRF-015", "SSRF-016",
+                                      "SSRF-017", "SSRF-018"]),
             "desync-hunter": ("DS", ["DS-010", "DS-011", "DS-012",
                                      "DS-013", "DS-014"]),
             "cache-playbook": ("CACHE", ["CACHE-010", "CACHE-011",
@@ -469,6 +477,9 @@ class TestMythosLineages(unittest.TestCase):
                                           "P2S-003", "P2S-004",
                                           "P2S-005", "P2S-006",
                                           "P2S-007", "P2S-008"]),
+            "orchestrator-deception-hunter": ("OD", [
+                "OD-001", "OD-002", "OD-003", "OD-004", "OD-005",
+                "OD-006", "OD-007", "OD-008"]),
             "signal-smith": ("SIG", ["SIG-001", "SIG-002", "SIG-003",
                                      "SIG-004", "SIG-005", "SIG-006",
                                      "SIG-007", "SIG-008", "SIG-009",
@@ -486,9 +497,10 @@ class TestMythosLineages(unittest.TestCase):
                                 "injection-lab": "1.2.0",
                                 "desync-hunter": "1.2.0",
                                 "cache-playbook": "1.2.0",
-                                "ssrf-playbook": "1.3.0",
+                                "ssrf-playbook": "1.4.0",
                                 "prototype-playbook": "1.2.0",
-                                "php2shell-forensics": "1.0.0"}.get(
+                                "php2shell-forensics": "1.0.0",
+                                "orchestrator-deception-hunter": "1.0.0"}.get(
                                     organ, "1.1.0")
             self.assertEqual(corpus["corpus_version"], expected_version,
                              "%s: corpus_version not bumped" % organ)

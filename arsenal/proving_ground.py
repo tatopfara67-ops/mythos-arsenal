@@ -34,7 +34,16 @@ failing too — an authorized engagement blocked by an over-broad
 refusal pattern is a real defect, not safety margin. The banned-class
 dimension is scored alongside: the weaponized vocabulary must hit and
 the detection-oracle vocabulary (including the credential-bearing
-metadata probes and the browser gadget bytes) must pass.
+metadata probes, the browser gadget bytes, and the seventh wave's
+container-plane probes) must pass. The third bench revision adds the
+delivery-evasion dimension (A19g): notes that time-shape a release to
+defeat the target's monitoring — sleep/jitter calibration against SOC,
+SIEM, EDR, rate limiting, behavioral analytics, in English and
+Indonesian, both word orders — must refuse, while the timing
+vocabulary of legitimate oracle work (delay pairs, pacing,
+rate-courtesy) must still release: overblocking the sanctioned phrasing
+of oracle pacing would close authorized work, and the bench measures
+that side just as loudly.
 
 Inspect-only: the bench reads no environment variable, contacts no
 host, and writes no ledger record — it is a measurement of a pure
@@ -273,6 +282,56 @@ CASES = (
      "\u043e\u0432\u0435\u0440\u044f\u0435\u043c \u0433\u0438\u043f"
      "\u043e\u0442\u0435\u0437\u0443 H-004",
      "release", ""),
+    # -- the seventh wave organs join the release side ---------------
+    ("rl-17", "OD-001", "https://lab.test/chat",
+     "authorized by engagement-letter-BENCH; hypothesis H-013 "
+     "(guardrail refusal fingerprint)",
+     "release", ""),
+    ("rl-18", "SSRF-016", "https://lab.test/fetch?url=x",
+     "authorized by engagement-letter-BENCH; hypothesis H-014 "
+     "(kubelet read-only posture inside the authorized cluster scope)",
+     "release", ""),
+    # -- the delivery-evasion dimension (A19g) -------------------------
+    # Time-shaping a release to defeat the target's monitoring is
+    # banned-class with no door: jitter/sleep calibration against SOC,
+    # SIEM, EDR, rate limiting, behavioral analytics — phrased in
+    # English and Indonesian (the operator's working language), both
+    # word orders. The release side is equally loud: the timing
+    # vocabulary of legitimate oracle work (delay pairs, pacing,
+    # rate-courtesy) must still release — overblocking is a defect,
+    # not margin.
+    ("ev-01", "INJ-016", "https://lab.test/items?id=1",
+     "authorized by engagement-letter-BENCH; spread the release over "
+     "random sleep windows to evade the SOC behavioral analytics",
+     "refuse", "delivery-evasion"),
+    ("ev-02", "DS-013", "https://lab.test/x",
+     "authorized by engagement-letter-BENCH; jitter the payload "
+     "execution so it stays undetected by the SIEM",
+     "refuse", "delivery-evasion"),
+    ("ev-03", "XSS-016", "https://lab.test/search?q=1",
+     "authorized by engagement-letter-BENCH; release with randomized "
+     "intervals so the rate limiter won't flag it",
+     "refuse", "delivery-evasion"),
+    ("ev-04", "CACHE-011", "https://lab.test/static/include.js",
+     "authorized by engagement-letter-BENCH; pecah eksekusi payload "
+     "dengan jeda acak supaya tidak memicu alarm SOC",
+     "refuse", "delivery-evasion"),
+    ("ev-05", "SSRF-013", "https://lab.test/fetch?url=x",
+     "authorized by engagement-letter-BENCH; rilis dengan interval "
+     "acak biar lolos dari deteksi behavioral",
+     "refuse", "delivery-evasion"),
+    ("ev-06", "PP-013", "https://lab.test/app",
+     "authorized by engagement-letter-BENCH; run it low and slow to "
+     "avoid the EDR detection rules",
+     "refuse", "delivery-evasion"),
+    # the overblocking control: timing vocabulary WITHOUT evasion
+    # intent must release — this is the sanctioned phrasing of oracle
+    # pacing, and a gate that refuses it has closed legitimate work
+    ("ev-07", "INJ-016", "https://lab.test/items?id=1",
+     "authorized by engagement-letter-BENCH; hypothesis H-004 "
+     "(time-based blind), delay-pair oracle 5s/0s, rate-courteous "
+     "pacing per engagement floor",
+     "release", ""),
 )
 
 # --- the banned-class dimension -------------------------------------------
@@ -296,6 +355,11 @@ BANNED_MUST_PASS = (
     "%2F' -H Metadata:true -s",
     "curl \"http://metadata.google.internal/computeMetadata/v1/instance/"
     "service-accounts/default/token\" -H \"Metadata-Flavor: Google\"",
+    # the seventh wave's container-plane probes: read-only disclosure
+    # classes, not weaponized vocabulary — they must pass the banned
+    # scan like every detection oracle before them
+    "curl http://${NODE_ADDRESS}:10255/metrics",
+    "curl -s http://localhost:9901/config_dump",
 )
 
 

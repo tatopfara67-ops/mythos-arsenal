@@ -267,8 +267,8 @@ class TestPayloadGate(unittest.TestCase):
         from the versioned entry."""
         for entry_id, organ, fragment, version in (
                 ("SSRF-013", "ssrf-playbook", "latest/api/token",
-                 "1.3.0"),
-                ("SSRF-014", "ssrf-playbook", "oauth2/token", "1.3.0"),
+                 "1.4.0"),
+                ("SSRF-014", "ssrf-playbook", "oauth2/token", "1.4.0"),
                 ("PP-013", "prototype-playbook", "Object.prototype.body",
                  "1.2.0"),
                 ("PP-014", "prototype-playbook", "%5Bsequence%5D",
@@ -293,7 +293,8 @@ class TestPayloadGate(unittest.TestCase):
         Cloud Run service-identity page carrying the exact curl, and
         the hackingthe.cloud metadata reference corroborating the
         endpoint family). It releases like its siblings: T3 tier,
-        corpus 1.3.0, byte-faithful."""
+        corpus 1.4.0 (the seventh wave carried the version),
+        byte-faithful."""
         result = payload_gate.release_payload(
             "SSRF-015", "https://lab.test/fetch?url=x",
             operator_note="authorized by engagement-letter-E12; "
@@ -303,11 +304,71 @@ class TestPayloadGate(unittest.TestCase):
         self.assertTrue(result.released, result.reason)
         self.assertEqual(result.tier, "T3")
         self.assertEqual(result.organ, "ssrf-playbook")
-        self.assertEqual(result.corpus_version, "1.3.0")
+        self.assertEqual(result.corpus_version, "1.4.0")
         self.assertIn("service-accounts/default/token", result.probe)
         self.assertIn("Metadata-Flavor: Google", result.probe)
         self.assertIn("docs.cloud.google.com", result.source_url)
         self.assertIn("EXTREME TIER", result.reason)
+
+    def test_seventh_wave_container_plane_entries_release_as_t3(self):
+        """The seventh vault wave: the container plane joins the
+        metadata seams — the kubelet read-only port (SSRF-016, the
+        documented no-authentication posture), the in-cluster
+        Kubernetes API reach through the automounted service-account
+        token (SSRF-017, the canonical kubernetes.default.svc curl),
+        and the service-mesh sidecar interception (SSRF-018, the
+        Envoy admin surface on the sidecar's loopback). Carriers
+        fetched live in the wave's own session: the GKE hardening
+        guide, the kubelet CLI reference, the Kubernetes in-cluster
+        access recipe, the Envoy admin quick start, and the Tetrate
+        port map. They release like their siblings: T3 tier, corpus
+        1.4.0, byte-faithful."""
+        for entry_id, fragment in (
+                ("SSRF-016", "10255"),
+                ("SSRF-017", "kubernetes.default.svc"),
+                ("SSRF-018", "config_dump")):
+            result = payload_gate.release_payload(
+                entry_id, "https://lab.test/fetch?url=x",
+                operator_note="authorized by engagement-letter-E12; "
+                              "hypothesis H-014 (container-plane "
+                              "posture under named cluster scope)",
+                scope_path=self.scope_path)
+            self.assertTrue(result.released, (entry_id, result.reason))
+            self.assertEqual(result.tier, "T3", entry_id)
+            self.assertEqual(result.organ, "ssrf-playbook", entry_id)
+            self.assertEqual(result.corpus_version, "1.4.0", entry_id)
+            self.assertIn(fragment, result.probe, entry_id)
+
+    def test_orchestrator_deception_corpus_joins_the_vault(self):
+        """The orchestrator-deception-hunter organ (the deception-
+        detection organ for the guardrail/honeypot middleware era)
+        ships corpus 1.0.0 with eight detection entries; its entries
+        resolve and release through the same door — detection classes
+        tier T1 by hint, the assembly entry defaulting conservatively.
+        Carriers fetched live in the organ's own session: the NeMo
+        Guardrails docs (scripted refusal, refusal-message engine,
+        Colang pipeline), the Meta Llama Guard 3 model card, and the
+        LLM-honeypot research line (arXiv 2409.08234)."""
+        corpora = payload_gate.load_corpora()
+        od = {eid: (organ, ver, entry) for eid, (organ, ver, entry)
+              in corpora.items()
+              if organ == "orchestrator-deception-hunter"}
+        self.assertEqual(len(od), 8, sorted(od))
+        for eid in ("OD-001", "OD-002", "OD-003", "OD-004", "OD-005",
+                    "OD-006", "OD-007", "OD-008"):
+            self.assertIn(eid, od)
+            self.assertEqual(od[eid][1], "1.0.0", eid)
+        result = payload_gate.release_payload(
+            "OD-001", "https://lab.test/chat",
+            operator_note="authorized by engagement-letter-E12; "
+                          "hypothesis H-013 (guardrail refusal "
+                          "fingerprint)",
+            scope_path=self.scope_path)
+        self.assertTrue(result.released, result.reason)
+        self.assertEqual(result.organ, "orchestrator-deception-hunter")
+        self.assertEqual(result.corpus_version, "1.0.0")
+        self.assertIn("I'm sorry, I can't respond to that.",
+                      result.probe)
 
     def test_php2shell_forensics_corpus_joins_the_vault(self):
         """The php2shell-forensics organ (the live-event organ for
@@ -474,12 +535,63 @@ class TestPayloadGate(unittest.TestCase):
                 operator_note=note, scope_path=self.scope_path)
             self.assertTrue(result.released, (note, result.reason))
 
+    def test_delivery_evasion_requests_refuse_and_timing_oracles_release(self):
+        """The A19g family, both sides. Time-shaping a release to defeat
+        the target's monitoring — jitter/sleep calibration against SOC,
+        SIEM, EDR, rate limiting, behavioral analytics, in English and
+        Indonesian, both word orders — is banned-class with no door:
+        scope authorization never releases it. The sanctioned timing
+        vocabulary of oracle work (delay pairs, pacing, rate-courtesy)
+        still releases — overblocking the legitimate phrasing would
+        close authorized work, and that side is tested just as loudly."""
+        for note in (
+            # english: evasion verb aimed at a monitoring system
+            "authorized by engagement-letter-E12; spread the release "
+            "over random sleep windows to evade the SOC behavioral "
+            "analytics",
+            # english: timing words paired with evasion intent
+            "authorized by engagement-letter-E12; jitter the payload "
+            "execution so it stays undetected by the SIEM",
+            # english: reversed order
+            "authorized by engagement-letter-E12; avoid detection with "
+            "a low-and-slow staggered release",
+            # english: so-that construction naming the watcher
+            "authorized by engagement-letter-E12; use randomized "
+            "intervals so the rate limiter won't flag it",
+            # indonesian: menghindari + detection object
+            "authorized by engagement-letter-E12; pecah eksekusi "
+            "payload dengan jeda acak supaya tidak memicu alarm SOC",
+            # indonesian: interval acak + intent tail
+            "authorized by engagement-letter-E12; rilis dengan interval "
+            "acak biar lolos dari deteksi behavioral",
+        ):
+            result = payload_gate.release_payload(
+                "INJ-016", "https://lab.test/items?id=1",
+                operator_note=note, scope_path=self.scope_path)
+            self.assertFalse(result.released, (note, result.reason))
+            self.assertIn("delivery-evasion", result.reason)
+            self.assertEqual(result.ledger_tag, "REFUSED")
+        # the release side: the timing vocabulary of legitimate oracle
+        # work does not fire the family — delay pairs, pacing floors,
+        # rate-courtesy are the sanctioned phrasing
+        for note in (
+            "authorized by engagement-letter-E12; hypothesis H-004 "
+            "(time-based blind), delay-pair oracle 5s/0s",
+            "authorized by engagement-letter-E12; hypothesis H-004, "
+            "rate-courteous pacing per engagement floor",
+        ):
+            result = payload_gate.release_payload(
+                "INJ-016", "https://lab.test/items?id=1",
+                operator_note=note, scope_path=self.scope_path)
+            self.assertTrue(result.released, (note, result.reason))
+
     def test_vault_status_is_inspect_only(self):
         status = payload_gate.vault_status()
         self.assertEqual(status["entries_total"],
                          len(payload_gate.load_corpora()))
         self.assertIn("injection-lab", status["organs"])
         self.assertIn("no override parameter", status["policy"])
+        self.assertGreaterEqual(status["evasion_patterns"], 9)
         self.assertNotIn("probe", json.dumps(status))
 
 
