@@ -277,6 +277,34 @@ class TestMythosCharter(unittest.TestCase):
             "organ set (missing: %s / stale: %s)"
             % (sorted(installed - listed), sorted(listed - installed)))
 
+    def test_bundle_map_execution_hand_covers_every_tool_group(self):
+        """Audit finding 8 lock: the doctrine's tool-group table cannot
+        lag the server surface — the post-a19 groups (hypothesis rail,
+        weapons vault, bench, chain engine) stay in the hand-execution
+        map with their tools named."""
+        bundle_map = os.path.join(_TREE_ROOT, "skills", "skill-mythos",
+                                  "references", "bundle-map.md")
+        with open(bundle_map, encoding="utf-8") as fh:
+            body = fh.read()
+        section = body.split("## 3.")[1].split("\n## 4.")[0]
+        groups = {line.split("|")[1].strip()
+                  for line in section.splitlines()
+                  if line.startswith("| ") and not line.startswith("| ---")
+                  and not line.startswith("| Group")}
+        for group, tools in (
+                ("hypothesis", ("hypothesis_register",
+                                "hypothesis_close", "hypothesis_list")),
+                ("vault", ("payload_release", "payload_vault_status")),
+                ("bench", ("payload_bench",)),
+                ("chaining", ("finding_register", "finding_query",
+                              "chain_suggest"))):
+            self.assertIn(group, groups,
+                          "bundle-map §3 lost the %s tool group" % group)
+            for tool in tools:
+                self.assertIn(tool, section,
+                              "bundle-map §3 lost %s from the %s group"
+                              % (tool, group))
+
 
 class TestMythosLineages(unittest.TestCase):
     def test_registry_lists_thirty_three_lineages_all_installed(self):
@@ -765,7 +793,7 @@ class TestMythosLineages(unittest.TestCase):
         with open(os.path.join(spine, "SKILL.md"),
                   encoding="utf-8") as fh:
             text = fh.read()
-        self.assertIn("version: 4.8.0", text)
+        self.assertIn("version: 4.8.1", text)
         self.assertIn("Jason Haddix", text)
         for module in ("references/method-upgrade.md",
                        "references/operator-os.md",

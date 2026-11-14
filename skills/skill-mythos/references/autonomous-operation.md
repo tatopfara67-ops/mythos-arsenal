@@ -170,3 +170,11 @@ an anchor earns its row.
 * The forged order (doctrine_forge) carries this doctrine's summary
   on every escalation, so the execution contract is present in the
   order the agent actually executes — not only in the library.
+* Cross-organ state is not operator-relayed: every CONFIRMED finding
+  is registered to the arsenal chain registry (`finding_register` —
+  organ-tagged, evidence-cited), any organ reads it through
+  `finding_query`, and `chain_suggest` composes candidate kill chains
+  from the registry (suggestions only — execution stays with the
+  operator). The finding registry is to the chain engine what the
+  evidence ledger is to the report: the shared state organs write so
+  other organs can read.

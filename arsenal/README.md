@@ -110,7 +110,7 @@ python3 arsenal/server.py                 # start the MCP server
 
 The complete run, captured from a live session, is in
 `examples/worked-engagement/`: `TRANSCRIPT.md` (every tool call and its
-real output), `ledger/records.md` (548 records), `dossier.md` (the
+real output), `ledger/records.md` (550 records), `dossier.md` (the
 organized map), and `report.md` (audited PASS by `auditor/audit_report.py`
 — grounded against the sibling `ledger/` automatically: every cited
 R-NNN exists and the claim lines share surface vocabulary with the

@@ -1,6 +1,6 @@
 ---
 name: mythos-bug-hunter
-version: 4.8.0
+version: 4.8.1
 type: ai-skill
 architecture: package
 description: >-
@@ -40,7 +40,7 @@ metadata:
     methodology-preservation layer, the queue's seventh execution
 ---
 
-# mythos-bug-hunter v4.8.0 — The Discipline Layer
+# mythos-bug-hunter v4.8.1 — The Discipline Layer
 
 ## 0. What This Skill Is — and Is Not
 
@@ -409,6 +409,12 @@ The report is written from ledger records only (§2). Syntax that
    canary reference in the file.
 6. INCONCLUSIVE hypotheses appear in the leads appendix with their Park
    records.
+
+Beyond syntax (v4.8.1): every CONFIRMED finding is registered to the
+cross-organ finding registry (`finding_register` — organ-tagged,
+evidence-cited) before the report ships, so any organ can read the
+kill through `finding_query` and `chain_suggest` can compose candidate
+chains from the registry. Chain execution stays with the operator.
 
 Full templates: `references/report-templates.md`.
 

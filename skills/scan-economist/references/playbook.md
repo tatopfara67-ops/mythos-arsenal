@@ -73,7 +73,7 @@ liveness probe on 127.0.0.1:8477 (R-005), calibrated content walk with
 a 404 control before treatment paths, backup/config triage as priors
 (S-004 backup.zip at priority 85 — a prior-priced hit), and every
 reported deviation re-probed before it became a surface. The
-548-record ledger is what an economy-priced sweep looks like when it
+550-record ledger is what an economy-priced sweep looks like when it
 is also honest.
 
 ## 4. CLI sweeps (arsenal_route)

@@ -331,7 +331,7 @@ v2 upgrade on record: **auth-boundary-mapper** (tier 2) folds in the
 parameter position, 2nd-order IDOR, tenant slices, full response diffs
 (the organ's idor-field-guide module).
 
-Execution hand: the **arsenal** MCP server (30 scope-gated tools,
+Execution hand: the **arsenal** MCP server (36 scope-gated tools,
 incl. `doctrine_forge` for A13 and the v4.7.0 hypothesis rail —
 `hypothesis_register` / `hypothesis_close` / `hypothesis_list`), the
 **auditor** report gate, two self-owned **labs**, and audited

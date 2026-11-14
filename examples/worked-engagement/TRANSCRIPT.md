@@ -2,6 +2,19 @@
 
 Full Tier-1 pipeline plus one Phase-3 mini-cycle, executed by `scripts/run_worked_example.py` against the self-owned mythos-lab (`lab/target_app.py`, 127.0.0.1:8477). Every value below is a real tool output captured at run time.
 
+> Era note (doctrine at recording time): this capture was recorded on
+> 2026-11-01, before the current vocabulary existed. Canary discipline
+> appears here as the prose attestation of its era — organs such as
+> ssrf-playbook now prescribe tagged canary ledger rows. The weapons
+> vault (`payload_release` / `payload_vault_status` / `payload_bench`),
+> the executable hypothesis rail (`hypothesis_register` /
+> `hypothesis_close` / `hypothesis_list`), the cross-organ chain engine
+> (`finding_register` / `finding_query` / `chain_suggest`), and the
+> A18 opening-ladder preservation rows all postdate the run. The example
+> remains what it was audited for — the ledger-discipline proof — while
+> the newer gates are exercised by their own unit tests and the labeled
+> bench. The ledger itself holds exactly 550 R-NNN records.
+
 
 ## Phase 0 — Scoping
 

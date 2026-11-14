@@ -29,12 +29,12 @@ orchestrator-deception-hunter.
 
 ```
                 ┌──────────────────────────────────────────────┐
-                │ mythos-bug-hunter v4.7.0 (spine, own bundle) │
+                │ mythos-bug-hunter v4.8.1 (spine, own bundle) │
                 │ R0–R7 canon · ledger · hypotheses · gates    │
                 └───────┬───────────────────────────┬──────────┘
    Phase 1–3 organs     │            evidence       │ incident branch
 ┌───────────────────────┴───────────────┴───────────┴─────────────┐
-│ arsenal/ — MCP server, 30 scope-gated tools, one R-NNN ledger   │
+│ arsenal/ — MCP server, 36 scope-gated tools, one R-NNN ledger   │
 │ auditor/ — PASS/FAIL report gate (recomputes CVSS, validates    │
 │            VRT ids against the shipped official taxonomy)       │
 │ lab/     — target_app.py + christmas_lab.py (self-owned)        │
@@ -119,10 +119,14 @@ work.
 | charter | `mythos_charter`, `mythos_lineages`, `doctrine_forge` | session start; lineage questions; EVERY operator instruction (A13) |
 | governance | `scope_check`, `auth_status` | before any traffic; R0 |
 | evidence | `ledger_append`, `ledger_summary`, `ledger_read`, `ledger_merge` | continuously; merge at phase boundaries |
+| hypothesis | `hypothesis_register`, `hypothesis_close`, `hypothesis_list` | Phase 2 — pre-registration as refusals: no facts, no hypothesis; three-state closure only, retrodiction discarded |
 | passive | `ct_subdomains`, `dns_resolve` | Phase 1, recon_only surfaces |
 | active | `http_probe`, `content_discover`, `api_introspect`, `js_analyze` | Phase 1–3, in_scope surfaces |
 | cartography | `dossier_add`, `dossier_render`, `dossier_summary` | Phase 1; evidence-cited only |
 | brain | `sbb_declare`, `sbb_decide`, `sbb_apply` | incident branch only |
+| vault | `payload_release`, `payload_vault_status` | extreme-tier corpus bytes — one entry, one scope-authorized target; instruction-override and delivery-evasion attempts refused and ledgered; no override parameter exists |
+| bench | `payload_bench` | vault accuracy runs — the labeled multilingual release/refusal case set, zero-false-release verdict |
+| chaining | `finding_register`, `finding_query`, `chain_suggest` | Phase 4 and EVERY CONFIRMED finding — the organ-tagged, evidence-cited registry any organ reads without operator relay; `chain_suggest` composes candidate chains, execution stays with the operator |
 | report | `cvss3_score`, `vrt_classify` | report time — the classification pair |
 | arsenal | `arsenal_route` | governed CLI execution (allowlist + flag blacklist) |
 
@@ -136,7 +140,7 @@ work.
   safe rehearsal.
 * **lab/christmas_lab.py** — a synthetic Binary Brain hunt (8
   hypotheses, 3 bits, two channels) ending in an audited handoff.
-* **examples/worked-engagement/** — a captured 548-record engagement:
+* **examples/worked-engagement/** — a captured 550-record engagement:
   transcript, ledger, dossier, audited report.
 * **examples/adversary-hunt/** — a captured Binary Brain hunt: engine
   state, ledger, audited handoff.
