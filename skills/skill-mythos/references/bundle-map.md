@@ -18,7 +18,12 @@ version bumps, and at newcomer first-runs. Since charter v1.19.1 the
 spine's hypothesis rail is executable: `hypothesis_register` /
 `hypothesis_close` / `hypothesis_list` in the arsenal server carry the
 §5 contract as refusals — no facts, no hypothesis; three closure
-states only; retrodiction discarded.
+states only; retrodiction discarded. Since charter v1.22.0 the atlas is
+completeness-locked: the load-when table below covers every installed
+organ (locked by test_bundle_map_load_when_table_covers_every_organ),
+including the three organs the growth waves had shipped without routing
+rows — php2shell-forensics, threshold-hunter, and
+orchestrator-deception-hunter.
 
 ## 1. Architecture — spine + organs + execution hand
 
@@ -63,6 +68,7 @@ closure gates, R7 budgets) instead of restating them. The charter
 | cache-playbook | 3 | a CDN or caching proxy sits in front of the target (X-Cache/Age headers appear) | *the second silent parser* — origin/cache disagreement becomes stored secrets (deception) or stored payloads (poisoning); proofs run operator-as-victim and on nonce paths (Omer Gil + Kettle cache corpus) |
 | prototype-playbook | 3 | JavaScript object-model surface exists: JSON merges, third-party JS libraries, postMessage listeners | *the object world is trust-bearing state* — pollution, clobbering, and message confusion hunted source → gadget → sink, server-side detection without the DoS (Gareth Heyes lineage) |
 | adversary-tracker | 4 | event-triggered: a sensor or the operator reports adversary activity on assets you are authorized to defend | *the Binary Brain* — freeze, halve by bits, two-channel fix, hand off (Shimomura lineage) |
+| php2shell-forensics | 4 | event-triggered: a live PHP incident lands in the authorized estate — php2shell, the PHP core memory-safety RCE and disclosure classes, a PHPSESSID oracle or planted-script question, or patch verification after the advisories | *the event is the organ* — a current viral flaw class transcribed byte-exact from the advisories and run as a per-host patched / backported / vulnerable verdict arc before the news ages |
 | scan-economist | 5 | any active sweep is planned — hosts, ports, or timing must be chosen | *scan economy* — liveness before depth, priors over exhaustive sweeps (Fyodor lineage) |
 | module-smith | 5 | a hypothesis or finding will be reused across surfaces | *exploitation as composition* — rankable modules, access and impact proofs separate (HD Moore lineage) |
 | pipeline-smith | 5 | a recon stage will run more than once | *small tools, stdout* — passive sources first, dedupe before paying (Tomnomnom lineage) |
@@ -78,8 +84,10 @@ closure gates, R7 budgets) instead of restating them. The charter
 | deep-teardown | 6 | a client artifact (JS/APK/binary) is in scope and unread | *dismantle to primitives* — local dissection before any network flow (George Hotz lineage) |
 | ghost-crawler | 6 | scope is tight or the WAF is scanner-hostile | *enter without knocking* — passive indexes first, one bounded probe per candidate (Adrian Lamo lineage) |
 | mirror-hunter | 6 | the target embeds an LLM, chatbot, copilot, RAG, or agent/MCP tooling, and the program's AI rules are in hand | *hunt the mirror* — the only target class that runs the same engine as the hunter: the self-model is the target map, the program's eligibility table is the negative scope, and CONFIRMED lands on the deterministic wrapper the model feeds (Simon Willison lineage) |
+| orchestrator-deception-hunter | 6 | guardrail middleware (NeMo Guardrails, Llama Guard-family classifiers), a honeypot or deception layer, or LLM-generated decoy content answers for the estate and a response smells manufactured — scripted, canned, or guardrail-generated | *the middleware is lying to you* — the differential triad across response-format, state-and-latency, and estate-consistency axes separates manufactured responses from production truth; findings from flagged surfaces are quarantined and report integrity is the only sanctioned output |
 | probe-smith | 6 | an in-scope IoT/embedded device must be opened physically; firmware must be extracted from a chip configured to refuse; a debug port, pinout, or radio channel must be discovered | *the probeable interface is ground truth* — census the physical interfaces, decide the cheap rig (junk-class always priced), map the pinout with the datasheet as hypothesis, walk the lock-bypass ladder rung by rung with prices, open radios by promiscuity before injection, and report from a priced parts list (Travis Goodspeed lineage) |
 | signal-smith | 6 | a validator blocks honest payloads | *precision over volume* — one minimal variation per seam, two max (John Draper lineage) |
+| threshold-hunter | 6 | the engagement's physical layer must be enumerated — door controllers, badge enrollment portals, IP cameras, VMS platforms, elevator or OT controllers, smart locks, kiosks — or an access-control boundary composes OR conditions where privilege may leak through the composition | *the physical trust boundary is an access control* — the outermost edge every network inherits (door, badge, reader, controller, credential format, exit path) enumerated and priced as a surface at the information layer (Deviant Ollam lineage) |
 | trust-graph-hunter | 6 | components trust each other (headers, referers, signatures, tokens) — or the estate includes an identity directory to audit | *the trust graph* — enumerate trust edges, prove inherited privilege on operator-owned ends (Kevin Mitnick lineage); *the directory interior* — the eight-source rights census, the priced inheritance-path matrix, the tier-boundary validation gate with the KRBTGT double-reset law, detection rows paired at birth (Sean Metcalf lineage layer) |
 | lineage-smith | 7 | a figure is nominated for assimilation, or the operator orders corpus growth ("rakit skill dari tokoh", "the next legend") | *read everything, ship the method* — the operator's doctrine as a factory: scored selection, complete-corpus census, documented-behavior psych-read, forge under the authoring contract, wiring through charter + registry + gates |
 | rival-playbook | 7 | a rival corpus is named or encountered, positioning is questioned ("kalahkan kompetitor", "beat the competitor"), or any claim about rival corpora is about to ship | *know the rival, know yourself* — the census reads public artifacts date-pinned, force concentrates on the hollow axes, superiority claims land only on measured axes |

@@ -1,6 +1,6 @@
 ---
 name: skill-mythos
-version: 1.21.5
+version: 1.22.0
 type: ai-skill
 architecture: package
 description: >-
@@ -159,7 +159,7 @@ metadata:
   requires: mythos-arsenal MCP server (arsenal/server.py); mythos-bug-hunter spine v4.3+
 ---
 
-# skill-mythos v1.21.4 — The Master Charter
+# skill-mythos v1.22.0 — The Master Charter
 
 ## 0. What This Skill Is — and Is Not
 

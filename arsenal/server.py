@@ -127,12 +127,41 @@ def _bundle_dir(name: str) -> str:
 
 # ---------------------------------------------------------------- loader
 
+# Routing-completeness (audit finding 1): descriptions lead with version
+# history and park the activation clause deep in the tail, so a 240-char
+# window serves the changelog, never the trigger. The inventory now pulls
+# the clause out as its own field — the routing layer stays cheap AND
+# answers WHEN an organ fires.
+_TRIGGER_HEAD = re.compile(r"\buse (?:this skill |it )?when(?:ever)?\b",
+                           re.IGNORECASE)
+# clause terminator: a period followed by space/end — but not the period
+# of an abbreviation like "e.g." / "i.e." (period preceded by '.'+letter)
+_TRIGGER_TAIL = re.compile(r"(?<!\.[a-z])\.(?=\s|$)", re.IGNORECASE)
+
+
+def _triggers(description: str) -> str:
+    """The 'Use when...' activation clause of a description, <=240 chars.
+
+    Framework bundles whose identity is their activation (charter, spine,
+    proving ground, engine manual) carry no such clause and serve ''."""
+    m = _TRIGGER_HEAD.search(description or "")
+    if not m:
+        return ""
+    tail = description[m.start():]
+    end = _TRIGGER_TAIL.search(tail)
+    clause = tail[:end.end()] if end else tail
+    return clause[:240]
+
+
 @mcp.tool()
 def list_skills() -> list[dict]:
-    """Inventory of installed skills: name, version, description.
+    """Inventory of installed skills: name, version, description, triggers.
 
     Metadata only — bodies are loaded on demand via get_skill. This is the
-    progressive-discipline contract: the routing layer stays cheap."""
+    progressive-discipline contract: the routing layer stays cheap. The
+    triggers field carries each organ's 'Use when' clause so an agent
+    inventorying the stack sees the firing condition, not just what
+    changed recently."""
     out = []
     root = paths.skills_dir()
     if not os.path.isdir(root):
@@ -142,10 +171,15 @@ def list_skills() -> list[dict]:
         if not os.path.isfile(skill_md):
             continue
         with open(skill_md, encoding="utf-8", errors="replace") as fh:
-            fm = _parse_frontmatter(fh.read(4096))
+            # full read: trigger clauses can sit thousands of characters
+            # into a description (threshold-hunter's opens at 3828) — a
+            # 4096-byte window truncates them mid-clause
+            fm = _parse_frontmatter(fh.read())
+        desc = fm.get("description", "") or ""
         out.append({"name": fm.get("name", entry),
                     "version": fm.get("version", ""),
-                    "description": (fm.get("description", "") or "")[:240]})
+                    "description": desc[:240],
+                    "triggers": _triggers(desc)})
     return out
 
 

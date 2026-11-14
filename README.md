@@ -16,7 +16,7 @@ flowchart TD
         C["the charter"]
         E["engine manual"]
         S["the spine"]
-        O["38 organs"]
+        O["39 organs"]
         H["execution hand"]
         C --> E --> S --> O --> H
     end
@@ -57,7 +57,7 @@ The one thesis under all of it, from [agent/ARCHITECTURE.md](agent/ARCHITECTURE.
 
 ## What this is
 
-An **organ stack** for authorized pentest, bug bounty, and security research. Instead of one giant prompt, the expertise is split into 44 self-contained skills — each a narrow discipline with its own hard rules, loaded on demand. Four ideas hold it together:
+An **organ stack** for authorized pentest, bug bounty, and security research. Instead of one giant prompt, the expertise is split into 45 self-contained skills — each a narrow discipline with its own hard rules, loaded on demand. Four ideas hold it together:
 
 1. **The LLM is the least trusted component.** Every layer exists to catch the agent when it hallucinates: an append-only evidence ledger (no claim without a record), pre-registered hypotheses (declare what would falsify you *before* testing), differential oracles (baseline/treatment/control — static analysis proposes, the runtime disposes).
 2. **Expertise is stated in three registers (A14).** Every organ answers WHAT the bug class is, WHY it lives where it lives (the root cause), and HOW it is hunted (numbered procedure with oracles). A technique missing a register is not shipped.
@@ -68,7 +68,7 @@ An **organ stack** for authorized pentest, bug bounty, and security research. In
 
 | Layer | Bundle | What it contributes |
 |---|---|---|
-| Charter | [skill-mythos](skills/skill-mythos/) v1.21.5 | The nineteen articles (A16 method over mythology, A17 behavior over biography, A18 the opening ladder — perception as a candidate-generation drill before verification, A19 the payload corpus depth law — every payload kit row resolves to a byte-exact versioned corpus entry, and the extreme tier releases only through the weapons vault: instruction-override attempts refused and ledgered, weaponized classes banned outright, delivery-evasion instrumentation banned-class with no door, no override parameter in the gate's surface — and the vault's refusal accuracy is itself measured by the labeled bench), the tiered bundle map (tiers 0–7), the autonomy + execution + war doctrines, triage-grade quality gates (CVSS 3.1 + VRT/HackerOne). The full binding text of the articles lives in references/charter.md — the routing layer stays lean (locked by test_charter_full_text_lives_in_references). Loads first, hunts nothing. |
+| Charter | [skill-mythos](skills/skill-mythos/) v1.22.0 | The nineteen articles (A16 method over mythology, A17 behavior over biography, A18 the opening ladder — perception as a candidate-generation drill before verification, A19 the payload corpus depth law — every payload kit row resolves to a byte-exact versioned corpus entry, and the extreme tier releases only through the weapons vault: instruction-override attempts refused and ledgered, weaponized classes banned outright, delivery-evasion instrumentation banned-class with no door, no override parameter in the gate's surface — and the vault's refusal accuracy is itself measured by the labeled bench), the tiered bundle map (tiers 0–7), the autonomy + execution + war doctrines, triage-grade quality gates (CVSS 3.1 + VRT/HackerOne). The full binding text of the articles lives in references/charter.md — the routing layer stays lean (locked by test_charter_full_text_lives_in_references). Loads first, hunts nothing. |
 | Engine | [glm-self-model](skills/glm-self-model/) v1.1.1 | The engine's own manual — model-class failure geometry E1–E8 and four compensation gates, written to the engine, not the operator. |
 | Spine | [mythos-bug-hunter](skills/mythos-bug-hunter/) v4.8.0 | Discipline layer: R0–R7 canon, append-only ledger, hypothesis grammar, closure gates, mission horizon. 22 reference modules + a PASS/FAIL report auditor; carries the Jason Haddix lineage layer (methodology-preservation protocol), and since v4.7.0 the Hypothesis Contract is executable — hypothesis_register / _close / _list refuse unevidenced registration, non-three-state closure, and retrodiction; since v4.8.0 the onboarding runtime ships The opening ladder (A18) — the corpus-reading questions (pin / split / rot / gate / basis / proof) that write preservation rows before any engagement state exists. |
 | Organs | 39 organ skills (tiers 1–7 below: 37 hunting + 2 forge) | The expertise: recon, access logic, deep technical attacks, incident response, craft lineages, legend-tier overlays (including the deception-detection organ), and the forge tier that grows and positions the corpus itself. |
@@ -86,7 +86,7 @@ Every hunting method in this corpus was extracted from a named practitioner's pu
 | Named figures | 32, from recon toolmakers to physical-access specialists |
 | Dual-lineage organs | [trust-graph-hunter](skills/trust-graph-hunter/) (Mitnick + Metcalf) · [cache-playbook](skills/cache-playbook/) (Gil + Kettle) |
 | Candidate queue | 8 nominated, 8 assimilated, queue empty — [candidate-queue.md](skills/lineage-smith/references/candidate-queue.md) |
-| Reading ledger | every organ's `references/sources.md` |
+| Reading ledger | every organ's `references/sources.md` — or, for the two organs predating that convention (`adversary-tracker`, `auth-boundary-mapper`), the citations carried in the `LINEAGES` registry (arsenal/tools/mythos.py) |
 
 Regenerate after any lineage change: `python3 scripts/render_lineage_graph.py`
 
@@ -176,7 +176,7 @@ Every person-lineage organ (30 hunting organs + the spine) ships two layers: the
 
 | Skill | Version | What it does |
 |---|---|---|
-| [skill-mythos](skills/skill-mythos/) | 1.21.5 | Master charter — nineteen articles (A13 escalation, A14 WWH registers, A15 war logic, A16 method over mythology, A17 behavior over biography, A18 the opening ladder, A19 the payload corpus depth law + the weapons-vault release gate + the vault accuracy bench + the delivery-evasion ban with its bench dimension; full binding text in references/charter.md), bundle map, autonomy + execution + war doctrines, quality gates. |
+| [skill-mythos](skills/skill-mythos/) | 1.22.0 | Master charter — nineteen articles (A13 escalation, A14 WWH registers, A15 war logic, A16 method over mythology, A17 behavior over biography, A18 the opening ladder, A19 the payload corpus depth law + the weapons-vault release gate + the vault accuracy bench + the delivery-evasion ban with its bench dimension; full binding text in references/charter.md), bundle map, autonomy + execution + war doctrines, quality gates. |
 | [glm-self-model](skills/glm-self-model/) | 1.1.1 | The engine layer — five truths, failure geometry E1–E8, compensation gates G1–G4; the engine grades its own manual (M1–M5). |
 | [mythos-bug-hunter](skills/mythos-bug-hunter/) | 4.8.0 | The spine — R0–R7 canon, ledger, hypothesis grammar, closure gates, mission horizon; carries the Jason Haddix lineage layer (methodology preservation: pin, split, gate, classify, prove, drift-audit), the mechanized Hypothesis Contract (register / close / list — retrodiction refused), and the A18 opening ladder (the onboarding question set that writes preservation rows first). |
 | [mythos-code-audit](skills/mythos-code-audit/) | 1.1.0 | White-box source audit — static analysis proposes, the runtime disposes. Calibrated by rediscovering CVE-2024-33663/33664. Since v1.1.0 the loop is AI-native: a confirmed bug triggers the autonomous variant analysis sweep (arsenal/variant_finder.py) — the finding's syntax-tree signature swept repo-wide, clones ranked with their copy-paste lineage class, every clone a pre-registered variant hypothesis. |

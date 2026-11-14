@@ -220,6 +220,63 @@ class TestMythosCharter(unittest.TestCase):
                       "HackerOne", "reproduction", "impact-chain"):
             self.assertIn(token, gates)
 
+    def test_list_skills_surfaces_trigger_clauses(self):
+        """Audit finding 1 lock: the routing inventory must answer WHEN an
+        organ fires. Descriptions park the 'Use when' clause thousands of
+        characters in — list_skills now serves it as its own triggers field
+        instead of a changelog narrative clipped at 240 characters."""
+        from arsenal import server  # local: keeps import order visible
+        rows = {r["name"]: r for r in server.list_skills()}
+        self.assertEqual(len(rows), 45)
+        without = {"glm-self-model", "skill-mythos"}
+        for name, row in rows.items():
+            self.assertIn("triggers", row, name)
+            self.assertLessEqual(len(row["triggers"]), 240, name)
+            if name in without:
+                self.assertEqual(row["triggers"], "", name)
+            else:
+                self.assertTrue(
+                    row["triggers"].lower().startswith(
+                        ("use when", "use this skill when",
+                         "use it when")),
+                    "%s: unexpected clause head %r"
+                    % (name, row["triggers"][:60]))
+        # routing anchors named by the audit: the firing hooks must now be
+        # visible at the listing surface, not buried past the window
+        self.assertIn("test SSRF", rows["ssrf-playbook"]["triggers"])
+        self.assertIn("enumerate subdomains",
+                      rows["subdomain-hunter"]["triggers"])
+        self.assertIn("door controllers",
+                      rows["threshold-hunter"]["triggers"])
+        self.assertIn("php2shell", rows["php2shell-forensics"]["triggers"])
+        self.assertIn("fake, canned, or guardrail-generated",
+                      rows["orchestrator-deception-hunter"]["triggers"])
+
+    def test_bundle_map_load_when_table_covers_every_organ(self):
+        """Audit finding 2 lock: the bundle-map atlas and the installed
+        organ set cannot drift apart again — every tier-map organ carries
+        a load-when row (the charter bundle itself is the atlas, not a
+        row)."""
+        bundle_map = os.path.join(_TREE_ROOT, "skills", "skill-mythos",
+                                  "references", "bundle-map.md")
+        with open(bundle_map, encoding="utf-8") as fh:
+            body = fh.read()
+        section = body.split("## 2.")[1].split("\n## 3.")[0]
+        listed = set()
+        for line in section.splitlines():
+            if not line.startswith("| ") or line.startswith("| ---") \
+                    or line.startswith("| Organ"):
+                continue
+            listed.add(line.split("|")[1].strip())
+        tiers = self.charter["tiers"]
+        installed = {name for skills in tiers.values()
+                     for name in skills if name != "skill-mythos"}
+        self.assertEqual(
+            listed, installed,
+            "bundle-map §2 load-when table drifted from the installed "
+            "organ set (missing: %s / stale: %s)"
+            % (sorted(installed - listed), sorted(listed - installed)))
+
 
 class TestMythosLineages(unittest.TestCase):
     def test_registry_lists_thirty_three_lineages_all_installed(self):
