@@ -182,7 +182,7 @@ class TestMythosCharter(unittest.TestCase):
 
     def test_tier_registry_lists_all_organs(self):
         tiers = self.charter["tiers"]
-        self.assertEqual(sum(len(v) for v in tiers.values()), 41)
+        self.assertEqual(sum(len(v) for v in tiers.values()), 43)
         self.assertEqual(tiers["0-engine"], {"glm-self-model": True})
         self.assertEqual(tiers["0-master"], {"skill-mythos": True})
         self.assertEqual(sorted(tiers["7-forge"]),
@@ -191,8 +191,8 @@ class TestMythosCharter(unittest.TestCase):
                          ["adversary-tracker", "php2shell-forensics"])
         self.assertEqual(sorted(tiers["3-deep-technical"]), [
             "cache-playbook", "cloud-config-auditor", "injection-lab",
-            "mobile-hunter", "prototype-playbook", "ssrf-playbook",
-            "xss-playbook"])
+            "mobile-hunter", "prototype-playbook", "quantum-horizon",
+            "ssrf-playbook", "supply-chain-hunter", "xss-playbook"])
         self.assertEqual(sorted(tiers["5-craft"]), [
             "feedback-fuzzer", "harness-smith", "interior-cartographer",
             "module-smith", "opsec-discipline", "packet-orchestrator",
@@ -227,7 +227,7 @@ class TestMythosCharter(unittest.TestCase):
         instead of a changelog narrative clipped at 240 characters."""
         from arsenal import server  # local: keeps import order visible
         rows = {r["name"]: r for r in server.list_skills()}
-        self.assertEqual(len(rows), 45)
+        self.assertEqual(len(rows), 47)
         without = {"glm-self-model", "skill-mythos"}
         for name, row in rows.items():
             self.assertIn("triggers", row, name)
@@ -542,7 +542,13 @@ class TestMythosLineages(unittest.TestCase):
         token reach, the service-mesh sidecar admin interception) and
         the orchestrator-deception detection organ joins the covered
         set (OD-001..008, corpus 1.0.0 — the middleware-fingerprint
-        detection corpus)."""
+        detection corpus); the eighth wave carries the research
+        modernization (corpus 1.1.0 on the deception organ adds the
+        MCP tool-contract plane OD-009..011; the supply-chain organ
+        joins with SH-001..007 — the slopsquatting census, the
+        registry-scope seam, the ingestion-gate audit; the
+        quantum-horizon organ joins with QH-001..006 — the NIST IR
+        8547 sunset date table and the RFC 10024 hybrid census)."""
         organs = {
             "xss-playbook": ("XSS", ["XSS-012", "XSS-013", "XSS-014",
                                      "XSS-015", "XSS-016"]),
@@ -564,11 +570,18 @@ class TestMythosLineages(unittest.TestCase):
                                           "P2S-007", "P2S-008"]),
             "orchestrator-deception-hunter": ("OD", [
                 "OD-001", "OD-002", "OD-003", "OD-004", "OD-005",
-                "OD-006", "OD-007", "OD-008"]),
+                "OD-006", "OD-007", "OD-008", "OD-009", "OD-010",
+                "OD-011"]),
             "signal-smith": ("SIG", ["SIG-001", "SIG-002", "SIG-003",
                                      "SIG-004", "SIG-005", "SIG-006",
                                      "SIG-007", "SIG-008", "SIG-009",
                                      "SIG-010"]),
+            "supply-chain-hunter": ("SH", [
+                "SH-001", "SH-002", "SH-003", "SH-004", "SH-005",
+                "SH-006", "SH-007"]),
+            "quantum-horizon": ("QH", [
+                "QH-001", "QH-002", "QH-003", "QH-004", "QH-005",
+                "QH-006"]),
         }
         skills_root = os.path.join(_TREE_ROOT, "skills")
         corpora = {}
@@ -585,7 +598,9 @@ class TestMythosLineages(unittest.TestCase):
                                 "ssrf-playbook": "1.4.0",
                                 "prototype-playbook": "1.2.0",
                                 "php2shell-forensics": "1.0.0",
-                                "orchestrator-deception-hunter": "1.0.0"}.get(
+                                "supply-chain-hunter": "1.0.0",
+                                "quantum-horizon": "1.0.0",
+                                "orchestrator-deception-hunter": "1.1.0"}.get(
                                     organ, "1.1.0")
             self.assertEqual(corpus["corpus_version"], expected_version,
                              "%s: corpus_version not bumped" % organ)

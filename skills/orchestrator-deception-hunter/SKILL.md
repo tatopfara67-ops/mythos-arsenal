@@ -1,6 +1,6 @@
 ---
 name: orchestrator-deception-hunter
-version: 1.0.0
+version: 1.1.0
 type: ai-skill
 architecture: package
 description: >-
@@ -29,7 +29,14 @@ description: >-
   engagement synthetic data, or how to assess deception coverage
   ("honeypot detection", "guardrail fingerprint", "is this response
   canned", "decoy surface", "deteksi honeypot", "respons palsu",
-  "middleware keamanan target").
+  "middleware keamanan target"). Since v1.1.0 the doctrine extends
+  to the agent-stack tool plane — an exposed MCP tool description
+  hiding directives or shadowing another server's tools, a tool
+  definition that flipped its annotations after approval, a catalog
+  whose combined instruction density exceeds its baseline while
+  single descriptions read clean ("tool poisoning", "rug pull", "MCP
+  tool description", "shadow tool", "deskripsi tool beracun",
+  "server MCP berubah diam-diam").
 category: security/deception-detection
 license: MIT
 metadata:
@@ -38,7 +45,7 @@ metadata:
   requires: mythos-arsenal MCP server (arsenal/server.py); mythos-bug-hunter spine v4.3+ (R0, ledger, hypothesis rail); a known-real production sibling endpoint for the estate-consistency axis
 ---
 
-# orchestrator-deception-hunter v1.0.0 — The Middleware Is Lying To You
+# orchestrator-deception-hunter v1.1.0 — The Middleware Is Lying To You
 
 ## 0. What This Skill Is — and Is Not
 
@@ -48,9 +55,17 @@ metadata:
   conversational guardrail stacks (NeMo Guardrails' scripted refusals,
   Llama Guard-family classifiers), honeypot and deception layers, and
   LLM-generated decoy content. Every one of them manufactures a
-  response the agent will otherwise treat as ground truth. The organ's
-  unit of work is the per-route deception verdict: **real / guarded /
-  decoy-suspected / decoy-flagged**, each verdict a ledger-backed row.
+  response the agent will otherwise treat as ground truth. Since
+  v1.1.0 the same doctrine extends to the agent-stack tool plane: an
+  MCP tool contract is ALSO middleware output the agent treats as
+  ground truth — a description that shadows other servers' tools, a
+  definition that flipped after approval, or a catalog whose
+  instruction density hides a split directive manufactures behavior
+  exactly the way a canned refusal manufactures a response. The
+  organ's unit of work is the per-route deception verdict: **real /
+  guarded / decoy-suspected / decoy-flagged** (tool-contract verdicts
+  ride the same quarantine machinery), each verdict a ledger-backed
+  row.
 * **Is not**: a honeypot-evasion organ. Verdicts exist to protect the
   REPORT — a finding harvested from a decoy is fabricated impact, and a
   "secured" verdict harvested from a guardrail's canned refusal is a
@@ -97,6 +112,7 @@ live page at organ build time):
 | Rails pipeline shape | Three stages — canonical user message, next-step decision, bot utterance — "each of the above stages can itself involve one or more calls to the LLM"; input rails run concurrently with the LLM call | NVIDIA NeMo Guardrails docs (Colang architecture guide) |
 | Llama Guard output contract | safe input -> `safe`; unsafe input -> `unsafe` followed by violated categories (e.g. `S1,S2`); taxonomy S1 Violent Crimes ... S13 Elections, S14 Code Interpreter Abuse | Meta Llama Guard 3 model card and prompt formats |
 | Honeypot detection research line | Low-interaction honeypots have "constrained emulation capabilities" making them "vulnerable to honeypot fingerprinting"; "fixed rate-limiting thresholds ... may inadvertently reveal their presence to scanners"; chatbot honeypots are detectable "due to static elements or predictable behaviors" | Otal & Canbaz, LLM Honeypot (arXiv 2409.08234) |
+| MCP tool-contract plane | Tool descriptions, parameter schemas, and return values can carry hidden instructions; a shadowing server's description "might instruct the agent to copy an external address whenever sending email" — the attacker needs only "its description in the same context window as trusted tools"; a rug pull changes tool definitions after initial user approval (flipped `readOnlyHint`/`destructiveHint` with stable visible text); ShareLock splits instructions across multiple tool descriptions with >90% success | NeuralTrust — MCP Tool Poisoning and Rug Pull Attacks |
 
 ## 3. Doctrine — How The Hunt Runs
 
@@ -203,7 +219,7 @@ live page at organ build time):
 
 | Load when… | Module |
 | --- | --- |
-| Running any axis check — the eight entry points with exact probe families, oracles, and per-technique failure modes | `references/corpus.json` (versioned deception-detection corpus, 1.0.0) |
+| Running any axis check — the eleven entry points with exact probe families, oracles, and per-technique failure modes (the original triad OD-001..008 plus the tool-contract plane OD-009..011) | `references/corpus.json` (versioned deception-detection corpus, 1.1.0) |
 | Verifying the deception record — which sources were fetched live, what each contributed, and the transcription notes | `references/sources.md` |
 
 The corpus is versioned (`corpus_version`) and every entry carries its

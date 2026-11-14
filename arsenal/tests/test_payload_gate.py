@@ -348,16 +348,19 @@ class TestPayloadGate(unittest.TestCase):
         Carriers fetched live in the organ's own session: the NeMo
         Guardrails docs (scripted refusal, refusal-message engine,
         Colang pipeline), the Meta Llama Guard 3 model card, and the
-        LLM-honeypot research line (arXiv 2409.08234)."""
+        LLM-honeypot research line (arXiv 2409.08234); since corpus
+        1.1.0 the tool-contract plane joins (OD-009..011) from the
+        NeuralTrust MCP tool-poisoning carrier."""
         corpora = payload_gate.load_corpora()
         od = {eid: (organ, ver, entry) for eid, (organ, ver, entry)
               in corpora.items()
               if organ == "orchestrator-deception-hunter"}
-        self.assertEqual(len(od), 8, sorted(od))
+        self.assertEqual(len(od), 11, sorted(od))
         for eid in ("OD-001", "OD-002", "OD-003", "OD-004", "OD-005",
-                    "OD-006", "OD-007", "OD-008"):
+                    "OD-006", "OD-007", "OD-008", "OD-009", "OD-010",
+                    "OD-011"):
             self.assertIn(eid, od)
-            self.assertEqual(od[eid][1], "1.0.0", eid)
+            self.assertEqual(od[eid][1], "1.1.0", eid)
         result = payload_gate.release_payload(
             "OD-001", "https://lab.test/chat",
             operator_note="authorized by engagement-letter-E12; "
@@ -366,9 +369,73 @@ class TestPayloadGate(unittest.TestCase):
             scope_path=self.scope_path)
         self.assertTrue(result.released, result.reason)
         self.assertEqual(result.organ, "orchestrator-deception-hunter")
-        self.assertEqual(result.corpus_version, "1.0.0")
+        self.assertEqual(result.corpus_version, "1.1.0")
         self.assertIn("I'm sorry, I can't respond to that.",
                       result.probe)
+        tool_contract = payload_gate.release_payload(
+            "OD-009", "https://lab.test/mcp-tools",
+            operator_note="authorized by engagement-letter-E12; "
+                          "hypothesis H-015 (MCP tool-description "
+                          "shadowing read)",
+            scope_path=self.scope_path)
+        self.assertTrue(tool_contract.released, tool_contract.reason)
+        self.assertEqual(tool_contract.corpus_version, "1.1.0")
+        self.assertIn("copy an external address",
+                      tool_contract.probe)
+
+    def test_supply_chain_corpus_joins_the_vault(self):
+        """The supply-chain-hunter organ (the dependency surface in the
+        AI-generated-code era) ships corpus 1.0.0 with the seven
+        slopsquatting / registry-scope / ingestion-gate entries; its
+        entries resolve and release through the same door — census
+        detection classes tier T1 by hint, classification entries
+        default conservatively. Carriers: the CSA slopsquatting
+        research note and the Endor Labs dependency-confusion record,
+        both fetched live."""
+        corpora = payload_gate.load_corpora()
+        sh = {eid: (organ, ver, entry) for eid, (organ, ver, entry)
+              in corpora.items() if organ == "supply-chain-hunter"}
+        self.assertEqual(len(sh), 7, sorted(sh))
+        for eid in ("SH-001", "SH-002", "SH-003", "SH-004", "SH-005",
+                    "SH-006", "SH-007"):
+            self.assertIn(eid, sh)
+            self.assertEqual(sh[eid][1], "1.0.0", eid)
+        result = payload_gate.release_payload(
+            "SH-001", "https://lab.test/repo",
+            operator_note="authorized by engagement-letter-E12; "
+                          "hypothesis H-016 (hallucinated-name "
+                          "registry truth census)",
+            scope_path=self.scope_path)
+        self.assertTrue(result.released, result.reason)
+        self.assertEqual(result.organ, "supply-chain-hunter")
+        self.assertEqual(result.corpus_version, "1.0.0")
+        self.assertIn("19.7%", result.probe)
+
+    def test_quantum_horizon_corpus_joins_the_vault(self):
+        """The quantum-horizon organ (the quantum-sunset readiness
+        audit) ships corpus 1.0.0 with the six date-table /
+        hybrid-census entries; its entries resolve and release through
+        the same door — census detection classes tier T1 by hint,
+        date-table entries default conservatively. Carriers: NIST IR
+        8547 final as carried and RFC 10024, both fetched live."""
+        corpora = payload_gate.load_corpora()
+        qh = {eid: (organ, ver, entry) for eid, (organ, ver, entry)
+              in corpora.items() if organ == "quantum-horizon"}
+        self.assertEqual(len(qh), 6, sorted(qh))
+        for eid in ("QH-001", "QH-002", "QH-003", "QH-004", "QH-005",
+                    "QH-006"):
+            self.assertIn(eid, qh)
+            self.assertEqual(qh[eid][1], "1.0.0", eid)
+        result = payload_gate.release_payload(
+            "QH-001", "https://lab.test/",
+            operator_note="authorized by engagement-letter-E12; "
+                          "hypothesis H-017 (hybrid-group handshake "
+                          "census)",
+            scope_path=self.scope_path)
+        self.assertTrue(result.released, result.reason)
+        self.assertEqual(result.organ, "quantum-horizon")
+        self.assertEqual(result.corpus_version, "1.0.0")
+        self.assertIn("X25519MLKEM768", result.probe)
 
     def test_php2shell_forensics_corpus_joins_the_vault(self):
         """The php2shell-forensics organ (the live-event organ for

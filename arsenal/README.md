@@ -6,7 +6,7 @@ The bundle's identity and quality standard live in [skills/skill-mythos/SKILL.md
 
 ## Skill index
 
-The phase-routing view; the full 44-bundle catalog with versions is the
+The phase-routing view; the full 47-bundle catalog with versions is the
 root `README.md`'s skill catalog.
 
 | Tier | Skill | Plugs into |
@@ -28,6 +28,8 @@ root `README.md`'s skill catalog.
 | 3 | mobile-hunter | Phase 1/3 — the shipped APK/IPA read before the device is touched (Charlie Miller lineage) |
 | 3 | cache-playbook | Phase 3 — cache-key baseline matrix for deception/poisoning (Omer Gil + James Kettle corpus) |
 | 3 | prototype-playbook | Phase 3 — prototype pollution, DOM clobbering, postMessage: source → gadget → sink (Gareth Heyes lineage) |
+| 3 | supply-chain-hunter | Phase 1/3 — the dependency surface in the AI-generated-code era: slopsquatting truth rows, registry-scope seams, exposure census, ingestion-gate audit — read-only always |
+| 3 | quantum-horizon | Phase 1/2 — the quantum-readiness census against the NIST IR 8547 sunset dates, the RFC 10024 hybrid-group census, harvest-window pricing, the migration ladder |
 | 4 Incident branch | adversary-tracker | event-triggered, any phase — the Shimomura Binary Brain: freeze, halve, two-channel fix, handoff |
 | 4 | php2shell-forensics | event-triggered — the php2shell assessment arc (CVE-2026-109618/109619): hidden-PHP inventory, SAPI triage, the four passive disclosure signals, the convergent behavioral hunt, patch verification |
 | 5 Craft lineage | scan-economist | Fyodor — scan economy: cost hierarchy, priors, adaptive timing |
@@ -39,7 +41,7 @@ root `README.md`'s skill catalog.
 | 5 | protocol-forensics | Dan Kaminsky — spec ambiguity across the implementation population, entropy-priced invariants |
 | 5 | interior-cartographer | James Forshaw — OS internal-surface census, seam tables, ACCESS_MASK budget |
 | 5 | harness-smith | Tavis Ormandy — fuzz-first triage, oracle engineering, the mandatory missed-why postmortem |
-| 5 | opsec-discipline | the grugq — campaign hygiene as an economic discipline: exposure census, compartmentation, closure audit |
+| 5 | opsec-discipline | the grugq — campaign hygiene as an economic discipline: exposure census, compartmentation, closure audit; since v1.2.0 the agentic-stack row class (M7) prices the operator's own agent platform against the published agentic-red-team kill chain |
 | 6 Legend tier | chain-architect | Orange Tsai (S) — compound kill chains, every link proven by its own differential |
 | 6 | desync-hunter | James Kettle (S) — parser-seam ambiguities one per request, bytes as artifacts |
 | 6 | deep-teardown | George Hotz (S) — client artifacts dismantled locally to primitives |
@@ -49,10 +51,11 @@ root `README.md`'s skill catalog.
 | 6 | trust-graph-hunter | Kevin Mitnick (B) — the trust graph between components, inherited privilege on operator-owned ends |
 | 6 | probe-smith | Travis Goodspeed — hardware teardown: pinout discovery, priced bypass ladder, radio promiscuity |
 | 6 | threshold-hunter | Deviant Ollam — physical trust boundaries at the information layer; detection as the deliverable |
+| 6 | orchestrator-deception-hunter | the middleware era's organ — deception detection on three axes (format, state, estate) plus the MCP tool-contract plane; verdicts feed report integrity only, detection-only, no pivot, no evasion |
 | 7 Forge | lineage-smith | the assimilation factory — scored selection, complete-corpus census, the five-lens psych-read |
 | 7 | rival-playbook | corpus-vs-corpus competition — date-pinned rival census, proving-ground duel with capped wording |
 
-All 44 bundles in `skills/` pass `scripts/validate_skill.py --all`.
+All 47 bundles in `skills/` pass `scripts/validate_skill.py --all`.
 
 ## Install & wiring
 

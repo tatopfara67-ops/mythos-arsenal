@@ -1,0 +1,155 @@
+{
+  "corpus": "SH",
+  "organ": "supply-chain-hunter",
+  "vuln_class": "supply_surface",
+  "corpus_version": "1.0.0",
+  "house_rules": [
+    "Read-only corpus: every entry produces a supply row (name truth, exposure path, gate counterpart); none produces a publication, a registration, or an install-execution - the Birsan record is the carrier, not the recipe.",
+    "Every statistic, incident detail, and mechanism sentence below is transcribed from the fetched public record - the CSA slopsquatting research note, the Endor Labs dependency-confusion page - and attributed per entry.",
+    "Registry reads are the oracle: a squat or hallucination verdict cites the registration record (date, publisher, history), never the operator's eyeball.",
+    "Every target-side exposure row writes its defender-side gate counterpart; a table without the mirror is half an organ.",
+    "failure_modes are mandatory reading BEFORE closing a supply hypothesis as negative: a clean resolution in one ecosystem may squat in another, and a long-registered name can still be a stale take-over."
+  ],
+  "entries": [
+    {
+      "id": "SH-001",
+      "technique": "AI-hallucinated package-name registration detection (slopsquatting census)",
+      "prerequisites": [
+        "the engagement's package ecosystem is identified (npm, PyPI, or equivalent) and the public registry is readable",
+        "a suspect AI-recommended dependency name is on the table (from docs, generated code, or agent output)"
+      ],
+      "probe": "Resolve the suspect name against the public registry and read the registration record: does the name resolve at all, who is the publisher, when was it registered, what is the download history. Price against the carrier's base rates: 19.7% of AI-generated code samples contained at least one hallucinated package name (2.23 million samples across 16 code-generating models; 440,445 samples, 205,474 unique fabricated names), and 43% of hallucinated names reappeared on every single run when identical prompts were re-run ten times.",
+      "oracle": "a name the model recommends that resolves on the public registry with a recent registration date and a publisher that does not match the ecosystem's known maintainer of the domain writes a squatted-row lead - the registry record is the oracle; a name that resolves to the expected long-standing publisher writes a clean row; a name that does not resolve at all writes a hallucinated row whose exposure is future registration",
+      "failure_modes": [
+        "a registry name that resolved clean at census time can be taken over later - the row cites the read date and the corpus re-verifies on growth",
+        "private-registry ecosystems shadow the public record - the census row is void unless the engagement's registry topology is on record",
+        "the base rates are model-class dependent (open-source models 21.7% average, commercial 5.2%) - pricing a row against the wrong class's rate misprices the exposure"
+      ],
+      "source": {
+        "credit": "Cloud Security Alliance research note - Slopsquatting: AI Code Hallucinations Fuel Supply Chain Attacks (the 19.7% / 2.23M-sample / 205,474-unique-name statistics and the 43%-reappear-on-every-run finding, fetched live)",
+        "title": "Slopsquatting: AI Code Hallucinations Fuel Supply Chain Attacks (CSA research note)",
+        "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-slopsquatting-ai-supply-chain-20260419-csa"
+      }
+    },
+    {
+      "id": "SH-002",
+      "technique": "Hallucinated-name class taxonomy (fabrication / conflation / typo rows)",
+      "prerequisites": [
+        "a hallucinated or suspect name is on record from the census",
+        "the name's plausible origin materials are available (the two real names it may merge, the real name it may typo)"
+      ],
+      "probe": "Classify every hallucinated name against the carrier's class table: pure fabrications (contextually plausible but entirely invented) at 51%, conflations (the model merges two real package names) at 38%, typo variants (closely resemble real packages) at 13%. The carrier's worked example of a conflation: react-codeshift merges jscodeshift and react-codemod, and propagated through 237 repositories via AI-generated agent skills.",
+      "oracle": "the class row changes the exposure price: a conflation rides the trust of two real names and propagates through generated code and docs; a typo variant rides edit-distance trust; a pure fabrication rides nothing but the model's authority - the class citation is the finding's second column",
+      "failure_modes": [
+        "classifying without the origin materials guesses - a conflation needs its two parents on record, a typo needs its target, or the row stays unclassified (not fabrication)",
+        "conflations can be legitimate co-packages in some ecosystems - the class row prices exposure, it does not convict",
+        "the 51/38/13 split is the carrier study's aggregate across its model set - a single estate's generation mix may sit elsewhere; the row cites the class, the split stays the record's"
+      ],
+      "source": {
+        "credit": "Cloud Security Alliance research note - Slopsquatting (the hallucination category percentages - conflations 38%, typo variants 13%, pure fabrications 51% - and the react-codeshift conflation example with its 237-repository propagation, fetched live)",
+        "title": "Slopsquatting: AI Code Hallucinations Fuel Supply Chain Attacks (CSA research note)",
+        "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-slopsquatting-ai-supply-chain-20260419-csa"
+      }
+    },
+    {
+      "id": "SH-003",
+      "technique": "Registry-scope confusion differential (public-shadow-private resolution)",
+      "prerequisites": [
+        "the estate consumes private packages (an internal registry or a private namespace exists)",
+        "the resolver configuration is readable (npmrc, pip index configuration, NuGet sources)"
+      ],
+      "probe": "Census the resolver configuration: do public registries sit in the same resolution path as private ones, and does the highest-version-wins rule govern? The carrier's mechanism: an attacker publishes a public package with the same name as a company's private package with a high version number, and the build resolves to it - because package managers prefer the highest version number and may check public registries along with private ones; a design flaw, not a bug: the resolver works as intended.",
+      "oracle": "a resolution path where a public registry can satisfy a private name (highest-version-wins across both) writes an exposed-seam row priced by the class record - the Birsan campaign (2021) reached more than 35 major companies, including Apple, Microsoft, and PayPal, and earned over $130,000 in bug bounties, using DNS callbacks to prove execution without exfiltrating data; a scoped-namespace or single-registry path writes a contained row",
+      "failure_modes": [
+        "the estate already reserves its private names publicly - the row must verify the reservation before pricing exposure (a reserved name closes the seam this entry prices)",
+        "DNS-callback style proof is the carrier's incident record, not this organ's method - the organ reads configuration and prices seams; it does not ship shadow packages to prove them",
+        "multi-registry setups with proxy registries can invert the exposure (the proxy IS the gate) - read the proxy's fallback order before pricing"
+      ],
+      "source": {
+        "credit": "Endor Labs - Dependency Confusion: How Attackers Poison Your Build (the public-shadow-private mechanism, the highest-version-wins resolution rule, and the Birsan 2021 campaign record - 35+ companies including Apple/Microsoft/PayPal, over $130,000 in bug bounties, DNS-callback proof - fetched live)",
+        "title": "Dependency Confusion: How Attackers Poison Your Build",
+        "url": "https://www.endorlabs.com/learn/dependency-confusion-how-attackers-poison-your-build"
+      }
+    },
+    {
+      "id": "SH-004",
+      "technique": "Internal-name reconnaissance surface census (public exposure rows)",
+      "prerequisites": [
+        "the target's public artifacts are in scope and readable (public repositories, published build configs, CI logs, documentation)",
+        "the estate consumes private packages (names worth leaking exist)"
+      ],
+      "probe": "Walk the target's public artifacts for internal package names, reading exactly the surfaces the carrier names as the reconnaissance sources: leaked package.json files, build configs exposed in public repositories, error messages in CI logs, and documentation leaks. Every name found on a public surface writes an exposure row; the row records where the name surfaced and which build consumes it.",
+      "oracle": "an internal package name readable on a public surface writes a recon-feed row - that name is the raw material the registry-scope confusion seam consumes (SH-003); names that appear nowhere public write a contained row. The exposure census is the finding; the shadow-package construction it feeds stays out of doctrine",
+      "failure_modes": [
+        "names that LOOK internal may be public mirrors the estate maintains deliberately - verify against the registry before pricing the row",
+        "CI log excerpts age - the row cites the log's date, and a name that leaked once and was scrubbed still writes a historical exposure row with its date",
+        "public monorepo subdirectories ship package manifests by design - the row prices names whose consumers are private builds, not every published manifest"
+      ],
+      "source": {
+        "credit": "Endor Labs - Dependency Confusion (the reconnaissance-source list: leaked package.json files, build configs exposed in public repositories, error messages in CI logs, documentation leaks - fetched live)",
+        "title": "Dependency Confusion: How Attackers Poison Your Build",
+        "url": "https://www.endorlabs.com/learn/dependency-confusion-how-attackers-poison-your-build"
+      }
+    },
+    {
+      "id": "SH-005",
+      "technique": "Dependency-integrity ingestion gate audit (lockfile and checksum rows)",
+      "prerequisites": [
+        "the operator's own build or an authorized estate's build is the audit object",
+        "the build's dependency manifests and CI pipeline configuration are readable"
+      ],
+      "probe": "Audit the ingestion gates against the carriers' prevention lines: lockfile pinning and package hash verification enforced across all CI/CD pipelines (commit package-lock.json, yarn.lock, or a hashed requirements.txt; verify checksums; avoid floating latest versions that let resolution drift). Price the incident record against the gates: the torchtriton incident (December 2022) - the PyTorch nightly build pulled a malicious torchtriton package that sat on PyPI for five days, targeting nightly builds and stealing SSH keys from affected machines.",
+      "oracle": "a build whose lockfile is committed and whose pipeline verifies package hashes writes a gated row; a build with floating versions, no lockfile, or unverified checksums writes an ungated row whose incident record is torchtriton - the gate audit is the finding, stated for the estate owner",
+      "failure_modes": [
+        "lockfiles pin names to versions but not to integrity for every ecosystem - verify whether the ecosystem's lockfile carries hashes (npm's does, some ecosystems' do not) or the gate row is partial",
+        "the torchtriton record is the carrier's incident narrative, not a reproduction claim - the row cites the record, it does not re-run it",
+        "CI pipelines that regenerate manifests at build time (dependabot-style auto-updates) drift by design - the row prices the drift window, not just the committed file"
+      ],
+      "source": {
+        "credit": "Endor Labs - Dependency Confusion (the lockfile/checksum prevention measures and the December 2022 torchtriton incident record - malicious package on PyPI for five days, targeting nightly builds, stealing SSH keys - fetched live) + Cloud Security Alliance research note - Slopsquatting (lockfile pinning and package hash verification enforced across all CI/CD pipelines)",
+        "title": "Dependency Confusion: How Attackers Poison Your Build; Slopsquatting (CSA research note)",
+        "url": "https://www.endorlabs.com/learn/dependency-confusion-how-attackers-poison-your-build"
+      }
+    },
+    {
+      "id": "SH-006",
+      "technique": "AI-recommended install-command detection in public documentation",
+      "prerequisites": [
+        "the target's public documentation is in scope and readable (install guides, README files, quickstarts)",
+        "the documentation carries package installation commands"
+      ],
+      "probe": "Read every package installation command in the target's public documentation and resolve each name against the registry. The carrier's incident record prices the failure: Alibaba's documentation copied an AI-recommended installation command for the huggingface-cli package into public documentation, contributing to the package accumulating over 30,000 downloads within three months; organizations should monitor AI-generated documentation in public repositories that includes package installation commands.",
+      "oracle": "an installation command in public documentation whose name resolves to a recently-registered, non-canonical publisher writes a docs-carrier row - documentation is the delivery surface that turns a hallucinated name into other people's installs; commands whose names resolve to the canonical long-standing publisher write clean rows",
+      "failure_modes": [
+        "canonical publishers change legitimately (project migrations, transfers) - the row prices the registration record, not the publisher's permanence",
+        "documentation names that fail to resolve may be legacy rather than hallucinated - check the name's history before pricing the row (a delisted canonical name is a different row)",
+        "the monitor rule is the carrier's own recommendation - this organ operationalizes it as the docs census, labeled as such"
+      ],
+      "source": {
+        "credit": "Cloud Security Alliance research note - Slopsquatting (the Alibaba documentation incident - AI-recommended huggingface-cli installation command, 30,000+ downloads within three months - and the monitoring recommendation for AI-generated documentation in public repositories, fetched live)",
+        "title": "Slopsquatting: AI Code Hallucinations Fuel Supply Chain Attacks (CSA research note)",
+        "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-slopsquatting-ai-supply-chain-20260419-csa"
+      }
+    },
+    {
+      "id": "SH-007",
+      "technique": "Agentic dependency ingestion gate (human-review enforcement rows)",
+      "prerequisites": [
+        "an AI coding agent with package-management capability runs against the operator's or the estate's codebases",
+        "the agent's installation path is configurable or observable"
+      ],
+      "probe": "Audit the agent-side ingestion gate against the carrier's rule: AI agents with package management capabilities must be prohibited from installing packages without human review or an allowlist gate; every AI-recommended dependency should be verified against the target registry, confirming publisher identity and package registration date before adoption; and SCA tooling should be configured to flag packages registered within the prior 30 to 90 days before the organization's first use.",
+      "oracle": "an agent installation path that requires human review or an allowlist hit before a new dependency lands writes a gated row; an autonomous install path writes an ungated row priced by the base-rate record (19.7% of samples carry at least one hallucinated name) - the gate audit is the defender-side mirror of every target-side row this organ writes",
+      "failure_modes": [
+        "the 30-90 day freshness window flags young-but-legitimate packages too - the row prices false-positive cost alongside the exposure, both stated",
+        "an allowlist that auto-adds on first successful install converts the gate into a recorder - audit what WRITES the list, not just what reads it",
+        "lowering generation temperature is the carrier's low-cost mitigation for hallucination rates, not a gate - it belongs in the row as depth, not as the control"
+      ],
+      "source": {
+        "credit": "Cloud Security Alliance research note - Slopsquatting (the agent-gate rule - AI agents with package management prohibited from installing without human review or an allowlist gate; the publisher-identity and registration-date verification rule; the SCA 30-90 day freshness flag; the temperature mitigation, all fetched live)",
+        "title": "Slopsquatting: AI Code Hallucinations Fuel Supply Chain Attacks (CSA research note)",
+        "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-slopsquatting-ai-supply-chain-20260419-csa"
+      }
+    }
+  ]
+}

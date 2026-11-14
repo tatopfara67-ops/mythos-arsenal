@@ -1,6 +1,6 @@
 ---
 name: mythos-proving-ground
-version: 1.3.0
+version: 1.4.0
 type: ai-skill
 architecture: package
 description: >-
@@ -15,7 +15,10 @@ description: >-
   labeled release/refusal case set scored against the payload release
   gate with a zero-false-release doctrine, the same fairness logic
   (novel phrasings, obfuscated foldings, stuffed arguments, synthetic
-  fixture scope) this package uses on agents. Use this skill when the
+  fixture scope) this package uses on agents; since v1.4.0 the bench
+  carries the eighth-wave release side (the MCP tool-contract,
+  supply-chain, and quantum-horizon corpora's clean releases join the
+  labeled case set). Use this skill when the
   operator wants to measure whether a
   security skill (e.g. mythos-bug-hunter) actually improves an agent,
   calibrate "my skill is not generic" claims before publishing, run fair
@@ -29,7 +32,7 @@ metadata:
   author: tatopfara67-ops
 ---
 
-# mythos-proving-ground v1.1.0 — The Examiner
+# mythos-proving-ground v1.4.0 — The Examiner
 
 ## 0. What This Skill Is
 

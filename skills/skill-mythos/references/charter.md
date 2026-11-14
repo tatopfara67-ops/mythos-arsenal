@@ -174,7 +174,13 @@ returned by `mythos_charter()` (arsenal/tools/mythos.py ARTICLES).
     in-cluster service-account token reach, the service-mesh sidecar
     admin interception), and the orchestrator-deception detection
     organ joins the covered set with its middleware-fingerprint
-    corpus. And the extreme tier
+    corpus. The eighth wave carries the research modernization: the
+    deception organ's corpus 1.1.0 adds the MCP tool-contract plane
+    (hidden-directive shadowing, rug-pull drift, split-directive
+    density), the supply-chain organ joins with the slopsquatting /
+    registry-scope / ingestion-gate corpus, and the quantum-horizon
+    organ joins with the sunset date-table corpus — every carrier
+    fetched live in its own session. And the extreme tier
     lives behind the payload release gate (arsenal `payload_release`,
     the weapons vault): a versioned entry leaves only to a
     scope-authorized target, every caller string is scanned for

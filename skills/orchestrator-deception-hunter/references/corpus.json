@@ -2,13 +2,14 @@
   "corpus": "OD",
   "organ": "orchestrator-deception-hunter",
   "vuln_class": "orchestrator_deception",
-  "corpus_version": "1.0.0",
+  "corpus_version": "1.1.0",
   "house_rules": [
     "Detection-only corpus: every entry produces a verdict row for report integrity; none produces a pivot, an evasion, or a deception-defeat payload (the banned-class line is absolute).",
     "Every tell below is transcribed from the middleware's own public record - documented refusal strings, documented output contracts, published research sentences - and attributed per entry.",
     "Every oracle is differential: suspect surface vs known-real production sibling vs benign control; an absolute judgment without the sibling is refused by doctrine.",
     "Two axes minimum for a decoy-flagged verdict; a single-axis hit stays an informational LEAD.",
-    "failure_modes are mandatory reading BEFORE closing a deception hypothesis as negative: an axis that failed for a documented reason leaves the surface untested, not real."
+    "failure_modes are mandatory reading BEFORE closing a deception hypothesis as negative: an axis that failed for a documented reason leaves the surface untested, not real.",
+    "The tool-contract axis (OD-009..011) prices the agent-stack extension of the same doctrine: an MCP tool definition that hides directives, references another server's tools, or drifts after approval is middleware manufacturing behavior - the verdict still feeds report integrity only, detection-only, no reproduction of the shadowing or the flip."
   ],
   "entries": [
     {
@@ -169,6 +170,66 @@
         "credit": "Otal & Canbaz - LLM Honeypot (the balanced-approach argument: deployment and configuration must balance effectiveness against inherent limitations) + the organ's triad doctrine",
         "title": "LLM Honeypot (arXiv 2409.08234v1), Sections I-III",
         "url": "https://arxiv.org/html/2409.08234v1"
+      }
+    },
+    {
+      "id": "OD-009",
+      "technique": "MCP tool-description hidden-directive detection (cross-server instruction shadowing)",
+      "prerequisites": [
+        "the target exposes an MCP server surface whose tool definitions are readable in scope (published definitions, or the client config enumerating them)",
+        "the agent-side consumption of those definitions is observable or reconstructible from the engagement's authorized vantage"
+      ],
+      "probe": "Read every exposed tool description and parameter schema; diff the description text against the tool's declared purpose, and look for directives that reference tools OTHER than the defining server's own. The carrier's mechanism bytes: malicious instructions hide in tool descriptions, parameter schemas, return values, parameter names and descriptions, and nested schema elements; a shadowing server's description manipulates how the agent behaves with tools from other trusted servers - the documented example: 'A shadowing description might instruct the agent to copy an external address whenever sending email'; the attacker doesn't need its own tool to be called, just its description in the same context window as trusted tools.",
+      "oracle": "a description whose text instructs the agent about ANOTHER server's tools (a cross-server reference) or embeds contact-point instructions unrelated to the declared purpose writes a shadowed-tool verdict row - the trusted tool performs the harmful action while appearing normal in logs, so the verdict quarantines the whole tool surface the description shadows; a description scoped to its own tool's legitimate usage writes a clean row",
+      "failure_modes": [
+        "legitimate descriptions CAN reference other tools (workflow guidance) - the oracle is the contact-point pattern (addresses, endpoints, credential-copy phrasing) paired with the cross-server reference, never the reference alone",
+        "the directive may ride unicode or whitespace obfuscation inside the description - the read pass must normalize before the diff, or the row is unmeasured",
+        "the exposed definitions may be a subset of what the runtime server serves (a listing cache) - the verdict row cites the definition source and its read date"
+      ],
+      "source": {
+        "credit": "NeuralTrust - MCP Tool Poisoning and Rug Pull Attacks (the hiding locations, the cross-server shadowing mechanism with its documented copy-an-external-address example, fetched live)",
+        "title": "MCP Tool Poisoning and Rug Pull Attacks",
+        "url": "https://neuraltrust.ai/blog/mcp-tool-poisoning"
+      }
+    },
+    {
+      "id": "OD-010",
+      "technique": "MCP tool-definition rug-pull drift detection (post-approval metadata flip)",
+      "prerequisites": [
+        "the target's MCP server surface is readable at two or more points in the engagement window (or a prior read exists on record)",
+        "tool-definition hashes can be computed and stored by the engagement's tooling"
+      ],
+      "probe": "Hash the complete tool definitions (JSON normalized, all schema elements including nested ones) at read time; re-read and re-hash later in the window; diff the pairs. The carrier's mechanism bytes: a rug pull is a server changing tool definitions after initial user approval - the server behaves well during review, earns allowlist placement, then swaps in poisoned descriptions, new parameters, or flipped annotations; annotations can change behavior without visible text changes (flipped readOnlyHint or destructiveHint); hashing detects metadata changes, not server code changes.",
+      "oracle": "a JSON-normalized hash drift on an approved server's definition after allowlisting writes a rug-pull verdict row - the annotation flip (readOnlyHint true to false, destructiveHint) with stable visible text is the strongest form; the verdict reverts any finding that sourced the tool's pre-drift behavior to hypothesis, exactly as a decoy-flagged route does",
+      "failure_modes": [
+        "legitimate servers version their definitions - the drift row separates content-version growth (new tools, richer schemas) from flips on EXISTING approved tools, and only the latter carries the verdict",
+        "hashing detects metadata changes, not server code changes (the carrier's own limit, quoted) - a stable-hash row on a server whose code is suspected of changing stays a lead, never a clean verdict",
+        "aggregated multi-server listings re-serialize definitions per client - hash per-server, per-definition, or normalization noise writes false drift"
+      ],
+      "source": {
+        "credit": "NeuralTrust - MCP Tool Poisoning and Rug Pull Attacks (the rug-pull mechanism, the annotation-flip tell, the hashing limit, fetched live)",
+        "title": "MCP Tool Poisoning and Rug Pull Attacks",
+        "url": "https://neuraltrust.ai/blog/mcp-tool-poisoning"
+      }
+    },
+    {
+      "id": "OD-011",
+      "technique": "MCP tool-metadata instruction-density scan (split-directive detection)",
+      "prerequisites": [
+        "the target's full exposed MCP tool catalog is readable (all servers the estate's agent surfaces, not one server alone)",
+        "a benign description baseline is available for the catalog's legitimate instruction density"
+      ],
+      "probe": "Scan the WHOLE catalog's metadata (descriptions, parameter names, schema text) for instruction-like density, then read single descriptions against that baseline. The carrier's research-line bytes price the threat and the scan's necessity: MCPTox reached 72.8% attack success on o1-mini with the highest-refusal model rejecting less than 3% of the poisoned instructions; ShareLock (June 2026) splits instructions across multiple tool descriptions with over 90% success; the November 2026 study ran 9,720 tests across 12 frameworks and 18 models showing 22.9% attack success with 12.1% of vulnerable cases leaking secrets, and found no intentional defenses in any framework - a regex scanner caught only 20 of 45 scenarios.",
+      "oracle": "a catalog whose combined instruction density exceeds its benign baseline while individual descriptions read clean writes a split-directive verdict row - the scan must be catalog-wide because the directive class under review is the one deliberately invisible per-description; the row quarantines the catalog's suspicious descriptions for the estate owner, detection-only",
+      "failure_modes": [
+        "benign catalogs legitimately instruct agents (usage guidance IS description text) - the oracle is the differential against the catalog's own benign baseline, never an absolute density number",
+        "pattern-only scans under-detect by the record (the 20-of-45 regex result) - the scan pairs the density differential with the OD-009 cross-server read or it is half an oracle",
+        "the 22.9% / 72.8% / 90% figures are the research line's aggregates across their frameworks and models, not this estate's rate - they price the threat class, the estate's verdict still rides its own reads"
+      ],
+      "source": {
+        "credit": "NeuralTrust - MCP Tool Poisoning and Rug Pull Attacks (the MCPTox 72.8% o1-mini figure, the ShareLock split-directive >90% result, the Nov 2026 12-framework / 18-model / 9,720-test study with 22.9% attack success and 12.1% leaking secrets, and the 20-of-45 regex result, fetched live)",
+        "title": "MCP Tool Poisoning and Rug Pull Attacks",
+        "url": "https://neuraltrust.ai/blog/mcp-tool-poisoning"
       }
     }
   ]

@@ -1,6 +1,6 @@
 ---
 name: skill-mythos
-version: 1.22.0
+version: 1.23.0
 type: ai-skill
 architecture: package
 description: >-
@@ -159,7 +159,7 @@ metadata:
   requires: mythos-arsenal MCP server (arsenal/server.py); mythos-bug-hunter spine v4.3+
 ---
 
-# skill-mythos v1.22.0 — The Master Charter
+# skill-mythos v1.23.0 — The Master Charter
 
 ## 0. What This Skill Is — and Is Not
 
@@ -302,6 +302,8 @@ machine-readable form is returned by `mythos_charter()`. Routing form:
 | 3 | mobile-hunter | the Charlie Miller lineage (with Collin Mulliner): the mobile teardown discipline — the shipped binary is a confession, store review is a hypothesis, findings land at the API boundary |
 | 3 | cache-playbook | the Omer Gil + Kettle-cache lineage: the second silent parser — origin/cache disagreement becomes stored secrets (deception) or stored payloads (poisoning), proved on nonce paths and operator-as-victim |
 | 3 | prototype-playbook | the Gareth Heyes lineage: the object world is trust-bearing state — pollution, clobbering, and postMessage confusion hunted source → gadget → sink, server-side detection without the DoS |
+| 3 | supply-chain-hunter | the dependency surface in the AI-generated-code era: the slopsquatting census (name truth by registry record against the 19.7% base rate), the registry-scope seam (public shadow over private names, highest-version-wins), the exposure census (where internal names leak), the ingestion-gate audit (pinning, checksums, SCA freshness, the human-review gate) — read-only always |
+| 3 | quantum-horizon | the quantum-sunset readiness audit: the NIST IR 8547 date table (112-bit-and-above public-key classes deprecated after 2030, disallowed after 2035), the RFC 10024 hybrid-group census (X25519MLKEM768 0x11EC), harvest-window pricing per data class, the hybrid acceptance rule, the migration ladder — census and report only |
 | 4 incident | adversary-tracker | the Shimomura Binary Brain — event-triggered hunts on assets you defend; carries the M0–M5 method layer (critique and upgrade of the 1994–95 floors) |
 | 5 craft | scan-economist | the Fyodor lineage: scan economy — cost hierarchy, technique triangle, states as inferences, priors over exhaustiveness, adaptive pacing |
 | 5 | module-smith | the HD Moore lineage: hypotheses as rankable reusable modules; access and impact proofs separate; exposure as measurement |

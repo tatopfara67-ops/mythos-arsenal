@@ -1,0 +1,135 @@
+{
+  "corpus": "QH",
+  "organ": "quantum-horizon",
+  "vuln_class": "quantum_readiness",
+  "corpus_version": "1.0.0",
+  "house_rules": [
+    "Census-and-report corpus: every entry produces a priced readiness row for the estate owner; none produces an interception instrument, a decryption claim, or a quantum-attack speculation.",
+    "Every date, registry value, and guidance sentence below is transcribed from the public record - the NIST IR 8547 final text as carried, the EO/OMB frame as carried, the RFC 10024 registry rows - and attributed per entry.",
+    "The key-exchange census is differential: the estate's offered groups vs the ecosystem sibling's registered hybrid set; an absolute 'classical = broken' verdict is refused by doctrine.",
+    "Harvest rows are data-class rows: a cipher without its confidentiality horizon is an inventory line, not an exposure price.",
+    "failure_modes are mandatory reading BEFORE closing a readiness hypothesis as negative: a census that failed for a documented reason leaves the surface unmeasured, not classical-only."
+  ],
+  "entries": [
+    {
+      "id": "QH-001",
+      "technique": "TLS hybrid-group inventory detection (RFC 10024 supported-group census)",
+      "prerequisites": [
+        "the estate's transport endpoints are in scope for a census connection at engagement cadence (or the published handshake surface is otherwise readable)",
+        "the engagement's rate floors are respected on every census connection"
+      ],
+      "probe": "Census the TLS 1.3 supported groups the estate's endpoints offer (CONTROL-tagged census connections at engagement cadence, one per surface); diff the offered set against the RFC 10024 registered hybrids: X25519MLKEM768 (value 4588, 0x11EC, DTLS-OK Y, Recommended Y, combining X25519 ECDH with ML-KEM-768), SecP256r1MLKEM768 (4587, 0x11EB, Recommended N), SecP384r1MLKEM1024 (4589, 0x11ED, Recommended N).",
+      "oracle": "a surface whose offered groups include no registered hybrid family while the ecosystem sibling offers X25519MLKEM768 writes a classical-only gap row - the gap against the registered exit is the finding; a surface offering the Recommended-Y group writes an adopted row; adoption of a Recommended-N hybrid (SecP256r1MLKEM768 / SecP384r1MLKEM1024) writes a lead row",
+      "failure_modes": [
+        "middleboxes and older proxies strip unsupported groups from the handshake - a census client behind such a middlebox measures the middlebox, not the estate; the census row is void, not classical-only",
+        "TLS termination at a CDN edge serves the hybrid at the edge while the origin link stays classical - grade the segment that terminates, and write both rows",
+        "the census client's own group offering caps what the server will mirror back - use a census client whose offered set includes the RFC 10024 hybrids or the row is unmeasured"
+      ],
+      "source": {
+        "credit": "RFC 10024 - Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3 (the three registered Supported Groups rows with values, DTLS-OK and Recommended flags, and the combining comments, fetched live from the rfc-editor.org info page)",
+        "title": "RFC 10024: Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3",
+        "url": "https://www.rfc-editor.org/info/rfc10024"
+      }
+    },
+    {
+      "id": "QH-002",
+      "technique": "Harvest-window pricing row (harvest-now-decrypt-later exposure table)",
+      "prerequisites": [
+        "the estate's data-class table is available (which data classes ride which transport, and each class's required confidentiality horizon)",
+        "the cipher/key-exchange inventory from QH-001/QH-003 is on record"
+      ],
+      "probe": "Pair every censused transport row with the data classes it carries and each class's confidentiality horizon; compute which rows' horizons cross the 2030 deprecation date and the 2035 disallowance date. The IR's own guidance sentence sets the rule: it explicitly notes that for encryption and key exchange, we must account for the harvest-now-decrypt-later scenario when setting migration timelines, and urges organizations to start deploying PQC or hybrid solutions for confidentiality as soon as practical.",
+      "oracle": "a row whose carried data must stay confidential past the sunset dates while riding quantum-vulnerable key exchange carries harvest-now-decrypt-later exposure, priced by the confidentiality horizon against the clock - the exposure row is the finding; rows whose horizon ends before the dates price low and say so",
+      "failure_modes": [
+        "a data-class table without stated horizons cannot price anything - the row stays an inventory line, and the missing horizon is a Park with reason",
+        "long-lived signed artifacts (code signing, document signatures) have verification lifetimes, not confidentiality lifetimes - price them under the signature sunset, not the harvest window",
+        "the estate outsources transport to a provider that serves the hybrid while the estate's own keys stay classical - the row belongs to the key-material inventory (QH-003), not the transport census"
+      ],
+      "source": {
+        "credit": "NIST IR 8547 (final, October 2026) as carried by the postquantum.com IR 8547 page - the harvest-now-decrypt-later guidance sentence and the as-soon-as-practical deployment urging, fetched live",
+        "title": "NIST IR 8547: A Roadmap for Transitioning to Post-Quantum Cryptography (final)",
+        "url": "https://postquantum.com/security-pqc/nist-ir-8547-ipd"
+      }
+    },
+    {
+      "id": "QH-003",
+      "technique": "Quantum-vulnerable key-material sunset detection (112-bit deprecation audit)",
+      "prerequisites": [
+        "the estate's key-material inventory is readable (certificates, key classes in configuration, declared algorithms)",
+        "the sunset dates are on record from the corpus"
+      ],
+      "probe": "Census the estate's public-key classes (RSA-2048, RSA-3072, ECC P-224, P-256, P-384) and grade each against the IR's deprecation clock: algorithms providing ~112 bits of security (for example RSA-2048 or ECC P-224) are deprecated after 2030, and the final IR deprecates quantum-vulnerable public-key algorithms at 112 bits of security and above - P-256 and RSA-3072 included - after 2030, disallowing them after 2035.",
+      "oracle": "every key-material row carries its sunset date from the record (deprecated after 2030 for the ~112-bit class and the 112-and-above class alike; disallowed after 2035) - the dated inventory row is the finding; an unpriced key class is a defect in the census, not a negative verdict",
+      "failure_modes": [
+        "the inventory reads only leaf certificates while the CA hierarchy and pinned intermediates carry the real lifetimes - a row priced on the leaf alone is unmeasured",
+        "algorithm name and key size do not map to bits of security without the table (RSA-3072 is NOT 192-bit strength in the IR's frame - it sits at the 112-and-above deprecation line) - cite the record, never the folklore",
+        "HSM-backed or provider-managed keys may be migration-locked - the row prices the lock as a rung cost, not as an exception"
+      ],
+      "source": {
+        "credit": "NIST IR 8547 (final, October 2026) as carried by the postquantum.com IR 8547 page - the 112-bit deprecation sentences (RSA-2048 / ECC P-224 deprecated after 2030; P-256 and RSA-3072 included in the 112-and-above class; disallowed after 2035), fetched live",
+        "title": "NIST IR 8547: A Roadmap for Transitioning to Post-Quantum Cryptography (final)",
+        "url": "https://postquantum.com/security-pqc/nist-ir-8547-ipd"
+      }
+    },
+    {
+      "id": "QH-004",
+      "technique": "Hybrid acceptance-rule check (NIST-approved component verification)",
+      "prerequisites": [
+        "a proposed migration rung is on the table (a composite key-exchange or signature scheme the estate considers)",
+        "the composite's component algorithms are identified"
+      ],
+      "probe": "For every proposed composite, verify the IR's acceptance rule: hybrid solutions are typically acceptable if at least one component algorithm is NIST-approved, and NIST states it will accommodate hybrid modes in its validation programs (FIPS 140-3 cryptographic module validations) as long as the composite is put together properly with approved algorithms. The RFC 10024 groups are the worked example: ML-KEM (defined to withstand cryptanalytic attacks from quantum computers, per FIPS 203) combined with ECDHE.",
+      "oracle": "a composite with at least one NIST-approved component assembled per the guidance passes the acceptance row - the verified rung is the finding; a composite whose components are all outside the approved set fails the row and is priced as a custom-crypto risk, not dismissed as forbidden",
+      "failure_modes": [
+        "acceptance is not equivalence - a hybrid that passes the rule still carries the classical component's classical risks; the row states both sides",
+        "FIPS 140-3 validation status is a module property, not an algorithm property - a validated module running an approved composite and a hand-assembled composite of the same algorithms are different rows",
+        "the rule covers public-key algorithms - symmetric ciphers and hashes have their own lifetimes and stay out of this row's scope"
+      ],
+      "source": {
+        "credit": "NIST IR 8547 (final, October 2026) as carried by the postquantum.com IR 8547 page - the hybrid acceptance sentences (at least one component NIST-approved; accommodation in FIPS 140-3 validations when the composite is assembled properly), fetched live",
+        "title": "NIST IR 8547: A Roadmap for Transitioning to Post-Quantum Cryptography (final)",
+        "url": "https://postquantum.com/security-pqc/nist-ir-8547-ipd"
+      }
+    },
+    {
+      "id": "QH-005",
+      "technique": "Federal compliance-clock differential (EO 14412 / OMB M-26-15 readiness rows)",
+      "prerequisites": [
+        "the estate is under federal scope (federal high-value assets, high-impact systems, or a compliance frame that invokes the federal clock)",
+        "the dated inventory rows from QH-001/QH-003 are on record"
+      ],
+      "probe": "Price the estate's migration rows against the federal frame as carried: Executive Order 14412 effectively treats NIST IR 8547's proposed 2030 deprecation date as a compliance deadline for federal high-value assets and high-impact systems, and OMB M-26-15 explicitly directs agencies to align their migration plans with IR 8547 and sets 2035 as the full-migration date for remaining systems, consistent with the IR's proposed disallowance timeline.",
+      "oracle": "the compliance differential - the distance between the estate's dated inventory and the federal clock (2030 for high-value assets, 2035 full migration) - is the readiness verdict; every row cites the directive that prices it",
+      "failure_modes": [
+        "non-federal estates price against the IR dates alone - invoking the federal clock outside federal scope inflates the row and is corrected to the IR's own timeline",
+        "the directives' implementing details live in agency-specific plans - the row prices the clock, and hands the plan audit to the estate's own compliance process",
+        "a directive citation without the carried sentence is a hand-typed date defect (A19) - the corpus row, not memory, is the record"
+      ],
+      "source": {
+        "credit": "NIST IR 8547 (final, October 2026) as carried by the postquantum.com IR 8547 page - the EO 14412 and OMB M-26-15 sentences (2030 as compliance deadline for federal high-value assets; 2035 full-migration date), fetched live",
+        "title": "NIST IR 8547: A Roadmap for Transitioning to Post-Quantum Cryptography (final)",
+        "url": "https://postquantum.com/security-pqc/nist-ir-8547-ipd"
+      }
+    },
+    {
+      "id": "QH-006",
+      "technique": "Recommended-Y group-selection detection (IANA registry flag differential)",
+      "prerequisites": [
+        "the estate has adopted, or proposes to adopt, one of the RFC 10024 hybrid groups",
+        "the registry rows with their Recommended flags are on record from the corpus"
+      ],
+      "probe": "Compare the adopted or proposed hybrid group against the registry flags as registered: X25519MLKEM768 carries Recommended Y (value 4588, 0x11EC), while SecP256r1MLKEM768 (4587, 0x11EB) and SecP384r1MLKEM1024 (4589, 0x11ED) carry Recommended N - all three DTLS-OK Y, all three defined by the same RFC.",
+      "oracle": "an adoption row selecting a Recommended-N hybrid where a Recommended-Y alternative fits the estate's curve inventory writes a selection lead - the flag differential is the tell, and the lead cites the registry rows verbatim; a Recommended-Y adoption writes a clean rung row",
+      "failure_modes": [
+        "Recommended flags change with registry updates (a group's flag is a living registry property, not a permanent law) - the row cites the flag as fetched, and the corpus re-verifies on growth",
+        "curve-mandated estates (FIPS-bound secp256r1 deployments) may legitimately select SecP256r1MLKEM768 - the lead prices the mandate, it does not override it",
+        "multiple hybrids coexisting across segments (edge Recommended-Y, origin Recommended-N) write per-segment rows - a single blended verdict would hide both"
+      ],
+      "source": {
+        "credit": "RFC 10024 - Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3 (the three Supported Groups rows with their values, DTLS-OK flags, and Recommended flags Y/N/N, fetched live from the rfc-editor.org info page)",
+        "title": "RFC 10024: Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3",
+        "url": "https://www.rfc-editor.org/info/rfc10024"
+      }
+    }
+  ]
+}

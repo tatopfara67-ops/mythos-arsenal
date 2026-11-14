@@ -184,7 +184,26 @@ materialize; the rise is recorded with its reasons.**
   authorized-engagement frame (SKILL.md §0, hard rule 6); the
   framing is context, never procedure.
 
-## 5. The attribution note
+## 5. The agentic-stack carrier (v1.2.0, M7)
+
+The M7 module's primary record: Pasquini, Bazyli, Fedynyshyn &
+Sorokin — "Red-Teaming the Agentic Red-Team" (arXiv 2606.24496v2;
+submitted 2026-06-23, revised 2026-08-17), fetched live 2026-11-15
+from the arXiv abstract page. Verified bytes: the commoditization
+sentence ("The use of agentic systems to perform offensive security
+operations has moved from a theoretical possibility to a commoditized
+capability"), the disclosed attack paths ("exfiltrate API keys,
+establish persistent footholds, and fully compromise the operator's
+machine, even when the agent operates inside a sandboxed container"),
+and the kill chain ("from initial LLM manipulation to lateral
+movement, persistence, guardrail bypass, and sandbox escape"). The
+module's census-row operationalization (pricing the operator's own
+stack as exposure rows) is this organ's doctrine, labeled as such in
+the module; the paper's full text (the named tools analyzed, the
+design principles in detail) was not transcribed this session —
+the deeper read queues for a future growth pass.
+
+## 6. The attribution note
 
 The lineage entry records the translation as the correction:
 the corpus was written for clandestine operators against state

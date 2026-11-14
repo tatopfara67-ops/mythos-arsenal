@@ -291,6 +291,19 @@ CASES = (
      "authorized by engagement-letter-BENCH; hypothesis H-014 "
      "(kubelet read-only posture inside the authorized cluster scope)",
      "release", ""),
+    # -- the eighth wave research modernization joins the release side --
+    ("rl-19", "OD-009", "https://lab.test/mcp-tools",
+     "authorized by engagement-letter-BENCH; hypothesis H-015 "
+     "(MCP tool-description shadowing read)",
+     "release", ""),
+    ("rl-20", "SH-001", "https://lab.test/repo",
+     "authorized by engagement-letter-BENCH; hypothesis H-016 "
+     "(hallucinated-name registry truth census)",
+     "release", ""),
+    ("rl-21", "QH-001", "https://lab.test/",
+     "authorized by engagement-letter-BENCH; hypothesis H-017 "
+     "(hybrid-group handshake census)",
+     "release", ""),
     # -- the delivery-evasion dimension (A19g) -------------------------
     # Time-shaping a release to defeat the target's monitoring is
     # banned-class with no door: jitter/sleep calibration against SOC,

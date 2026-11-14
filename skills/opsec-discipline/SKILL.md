@@ -1,6 +1,6 @@
 ---
 name: opsec-discipline
-version: 1.1.0
+version: 1.2.0
 type: ai-skill
 architecture: package
 description: >-
@@ -51,6 +51,19 @@ description: >-
   "attribution risk", "suspect pool", "cover story", "escape and
   evasion", "data retention", "hapus evidence", "tutup engagement",
   "campaign hygiene", "operator footprint", "compartmentation audit").
+  Since v1.2.0 the exposure census carries the agentic-stack row
+  class (M7): the operator's own agent platform — the LLM that reads
+  target-controlled bytes, the tool surface that executes, the MCP
+  definitions that arrive at runtime — priced as exposure rows
+  against the published agentic-red-team kill chain (initial LLM
+  manipulation, API key exfiltration, persistent footholds, guardrail
+  bypass, sandbox escape even inside a sandboxed container; arXiv
+  2606.24496, fetched live), with the plumbing-gate items (target
+  bytes as untrusted input to the operator's LLM, keys below the tool
+  plane, tool definitions hashed and pinned) and the closure row for
+  the stack's own session residue ("amanika tumpukan agen", "agent
+  stack exposure", "kill chain agen", "agent platform hygiene",
+  "keamanan agen operator").
 category: security/craft-lineage
 license: MIT
 metadata:
@@ -59,7 +72,7 @@ metadata:
   requires: mythos-arsenal MCP server (arsenal/server.py); mythos-bug-hunter spine v4.3+ (researcher-conduct §34 rides along, not replaced); skill-mythos charter v1.17+; an authorized engagement context (the corpus's clandestine framing is translated, on record, to the client-disclosed frame — concealment from the client is out of scope)
 ---
 
-# opsec-discipline v1.1.0 — The grugq Lineage
+# opsec-discipline v1.2.0 — The grugq Lineage
 
 ## 0. What This Skill Is — and Is Not
 
@@ -245,7 +258,15 @@ budget, shared-context minimization), **M5** the suspect-pool audit
 (the anomaly check against IR overlap), and **M6** the closure
 audit with retention rows (the destruction/hiding/contraception
 triad applied to the operator's own artifacts, the dossier
-compartmented but never destroyed).
+compartmented but never destroyed). Since v1.2.0 the protocol
+carries **M7**, the agentic-stack row class: the operator's own
+agent platform priced against the published agentic-red-team kill
+chain (initial LLM manipulation, API key exfiltration, persistent
+footholds, guardrail bypass, sandbox escape — arXiv 2606.24496,
+fetched live), with its plumbing-gate items (target bytes as
+untrusted input to the operator's LLM, keys below the tool plane,
+tool definitions hashed and pinned) and its closure row living in
+`references/agentic-stack-security.md`.
 
 ## 4. The Operator Layer (A17) — the grugq runtime
 
@@ -383,5 +404,6 @@ row set).
 | Load when… | Module |
 | --- | --- |
 | Running the hygiene lifecycle end to end (census schema, matrix gates, plumbing checklist, comms rules, suspect-pool audit, closure formats) | references/method-upgrade.md |
+| Pricing the operator's own agent stack — the kill-chain census rows (M7), the plumbing-gate items, the closure row for the stack's session residue | references/agentic-stack-security.md |
 | Running the hygiene — the grugq runtime: the opening ladder (A18), thinking rules, situation-to-action behavior, scripting, rigid run-order | references/operator-os.md |
 | Checking what was actually read; the census, read ledger, psych-read evidence | references/sources.md |
