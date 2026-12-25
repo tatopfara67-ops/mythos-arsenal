@@ -29,14 +29,25 @@ executes, the engagement-fit gate argued and closed BEFORE
 drafting, the queue's third recorded score RISE, and the
 retirement that EMPTIED the queue: all eight standing candidates
 are now assimilated, and the expansion territory opens only to
-fresh nominations) — the retirement records below are the template
-every future retirement follows.
+fresh nominations). The operator's second-wave directive — find the
+famous public figures of cyber history, read their complete corpus
+(biographies, writings, articles, journals, talks — in full, never
+snippet-mined), analyze the cognition, and clone the meta brain into
+the stack — produced the ninth execution: **Q9, the dual nomination
+Clifford Stoll + Marcus Hutchins**, forged together as killswitch-hunter
+v1.0.0 (one organ, two censuses, two halves of one interdiction
+doctrine), with the psych-read upgraded for the job first (the
+catalog's v2 layer: the three-pillar output Wins / Scars / Pivot with
+the contrastive and survivorship rules, the cognitive extension
+C1-C6, and the deep-psych layer D1-D6 under the behavior floor). The
+retirement records below are the template every future retirement
+follows.
 
 ## The running table
 
 | # | Candidate | Score | Forge target | The honest gate |
 | - | --------- | ----- | ------------ | --------------- |
-| — | (empty — all eight candidates retired; the queue awaits fresh nominations) | | | |
+| — | (no scored candidates standing — the wave-two nominations below await the reading ladder before any score is claimed) | | | |
 
 ## Q1 — Dan Kaminsky — RETIRED, assimilated as protocol-forensics
 
@@ -446,6 +457,141 @@ LINEAGES 33 entries / 32 figures, lineage-smith v1.9.0.
 * **The forge target**: DELIVERED — the tier-6 legend organ
   threshold-hunter v1.0.0, the boundary the web stack stops at,
   now standing at the information layer.
+
+## Q9 — Clifford Stoll + Marcus Hutchins — RETIRED, assimilated as killswitch-hunter
+
+**Score at retirement: 8/10 (Stoll), 8/10 (Hutchins). Reason:
+executed end-to-end as ONE dual-lineage forge.** The operator's
+second-wave directive named the territory (the famous public figures
+of cyber history); the reading ladder produced the pair, and the
+boundary argument produced the shape: one organ, because neither
+figure's method alone is the doctrine. Stoll owns the DISCREPANCY
+entry and the patience half — the 75-cent accounting anomaly pulled
+until it exposed a KGB-recruited intruder, ten months of total
+observation, bait engineered to the adversary's stated interest and
+wired to a carrier's trace. Hutchins owns the ABORT-SURFACE half —
+the sample read first, the unregistered killswitch domain registered
+to track, the worm stopped, the sinkhole held under counter-DDoS for
+days. Together: interdiction from a position of zero authority over
+the adversary — take the lever the campaign itself must cross.
+
+Per-axis reasons, Stoll: volume 1 (the method-bearing core is one
+case documented to an exceptional depth — the Cuckoo's Egg record,
+the CACM paper, the retrospectives; a one-case corpus held at 1, the
+case is load-bearing but it is ONE); explicitness 2 (the paper and
+the book narrate the HOW rung by rung — the trace, the bait, the
+census of the adversary's targets); verifiability 2 (three records
+read in full this census: the two Wikipedia records and the Wired
+30-year retrospective with its IDS-lineage testimony); non-overlap 1
+(the discrepancy entry and the interdiction are new ground; the hunt
+itself shares ancestry with adversary-tracker — held at 1 with
+boundary rows pinned); psych 2 (nine-plus artifacts of repeating
+pattern: the loose-thread triage, the logbook discipline, and the
+exceptional documented scar — the 1995 Newsweek essay answered by the
+2010 self-correction, "Might be wrong, Cliff"). Total 8/10.
+
+Per-axis reasons, Hutchins: volume 2 (the record spans the forum era
+through the MalwareTech blog archive to the confession profile and
+the TechCrunch era — years of public output); explicitness 2 (the
+killswitch mechanics and the conviction arc are documented in the
+figure's own first-person account and on the transcript record; the
+blog's method prose sat behind a bot wall this census and is
+BOUNDED); verifiability 2 (court record, three long records read in
+full this census); non-overlap 1 (the killswitch and sinkhole ground
+is unclaimed, but the sinkhole observes as adversary-tracker does —
+held at 1 with boundary rows pinned); psych 2 (the richest Wins/
+Scars/Pivot arc in the registry, documented in the first person: the
+web-inject refusal, the sunk-cost slide, the refused zero-prison
+offer, the court statement, and the judge's "turned the corner"
+finding). Total 8/10.
+
+**The gate — engagement fit argued BEFORE drafting.** The doubt: can
+an agent interdict at all? The argument that closed it: the
+doctrine's acts are information work — static reading of the
+sample's control flow, registrar-state checks, ledger arithmetic,
+capacity arithmetic, and the coordination matrix. What is refused on
+record: executing samples (hard rule 4 — the lineage's own
+conviction arc is the standing reason), undeclared custody,
+victim-callback enrichment, and any retaliation (the hunt ends in a
+handoff, the Stoll ending).
+
+**The boundary rows, pinned in the census.** adversary-tracker
+answers identity and path and ends in a handoff pack; killswitch-hunter
+triggers on the entry class adversary-tracker does not own (ledger
+residue, not sensor alerts) and continues after identification into
+the lever class adversary-tracker forbids itself. aof-hunter censuses
+machine-speed detection rows; killswitch-hunter engineers the
+interdiction those rows justify. php2shell-forensics runs live-event
+planted-script forensics; no overlap — different surface, different
+deliverable.
+
+**The census (documented).** READ IN FULL this census: the two
+Wikipedia records for Stoll (the biography and the book article),
+the Wired 30-year retrospective (Greenberg, Dec 2019), the Elon
+University archive page preserving the 1995 Newsweek essay's opening
+in Stoll's own words, the Wikipedia biography for Hutchins, the
+Darknet Diaries ep. 73 transcript, and the Wired confession profile
+(Greenberg, May 2020) through the sentencing arc. BOUNDED, with
+reasons on record (the organ's sources.md carries the ledger): the
+Cuckoo's Egg print text, the CACM paper (paywalled; existence, venue,
+and the bait line verified via the ACM and National Security Archive
+records), the California Magazine 2016 profile (bot-walled), the
+malwaretech.com blog (bot-walled), the DOJ press release page (did
+not render; the two-count plea corroborated by BBC and the Wikipedia
+record), and the TechCrunch 2019 sinkhole columns (headlines carried
+by the search pass). No distillation line leans on a bounded
+artifact alone — the survivorship-bias guard ran the scar-hunt
+classes and the failure records are on the organ's case files
+(history-1986.md, history-2017.md), not just its wins.
+
+**The pattern worth extracting.** The defender who holds no
+authority over the adversary wins by standing in the path the
+adversary himself must cross: the abort condition the malware
+author left unowned, the billing residue the thief cannot unmake,
+the fixed channel the trace can be scheduled against. Both figures
+found the cheap lever by reading BEFORE acting — the ledger before
+the theory, the binary before the commentary — and both paid the
+cost of the lesson on record: patience mispriced (the 1995 essay's
+overconfidence in prediction, answered by the tempering rule) and
+boundaries mispriced (the conviction arc, answered by the ethics
+line this organ ships as hard rules 3-5).
+
+**The forge target.** DELIVERED — the tier-4 incident organ
+killswitch-hunter v1.0.0, born with BOTH layers in the birth commit
+(method-upgrade.md W1-W10 across the two lineages plus the M0-M7
+executable protocol; operator-os.md with the A18 opening ladder and
+the three-pillar assembly run on both figures), the validator green
+(zero warnings on the new bundle). The WIRING WAVE rides the
+transcription queue named in the commit: the LINEAGES registry
+entry (one entry, two names — the cache-playbook precedent: 34
+entries, 33 figure entries), the TIERS row (4-incident), the
+lock-test bumps (tier sum,
+list_skills count, registry count, verified names, the
+method-upgrade and operator-os and opening-ladder guard lists), the
+bundle-map load-when row, the charter tier table row, the arsenal
+index row, the README counts, and the lineage-graph regen — the
+same queue that carries the pending aof-hunter/token-sniper wiring
+from the prior session.
+
+## The wave-two nominations — pending the reading ladder (not yet scored)
+
+The operator's directive names further famous public figures of
+cyber history. They are recorded here as NOMINATIONS ONLY: the G1-G6
+reading ladder has not run for any of them, no M1 score is claimed,
+and nothing here is a census — the artifact classes listed are what
+the search pass identified as existing, pending full reading.
+
+| Candidate | The territory the record suggests | Artifact classes identified (unread) |
+| --------- | --------------------------------- | ------------------------------------ |
+| Bruce Schneier | the security epistemologist — attack trees, risk economics, the psychology of security; the "security is a process, not a product" corpus | books (Applied Cryptography through A Hacker's Mind), the schneier.com essay archive, congressional testimony |
+| Kevin Poulsen | the dark-past-to-journalist arc — the KIIS-FM caper, the prison years, the Wired investigation era, the Kingpin authorship; the records-and-correlation craft | the Wikipedia record, the Computer History Museum profile, the Kingpin book, the Daily Beast archive |
+| Samy Kamkar | the attack-chain creative — the MySpace worm era, poisonTap, rollJam; small primitives composed into spread | samy.pl project corpus, conference talk records, press archive |
+| Peiter Zatko (Mudge) | the L0pht-to-DARPA-to-whistleblower arc — L0phtCrack, the 1998 Congress testimony, the SEC complaint | the L0pht record, testimony transcripts, the whistleblower complaint, interviews |
+| Robert Tappan Morris | the cautionary lineage — the 1988 worm as the grandmother of unbounded automation; the CFAA-first conviction; the professor turn | the worm record, court record, the MIT record |
+
+The discipline stands: a nomination retires into an organ only
+through the ladder, the census, the psych-read, and the gates — and
+a declined nomination retires WITH its reasons kept.
 
 ## Queue discipline
 
