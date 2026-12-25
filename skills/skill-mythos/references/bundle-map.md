@@ -42,7 +42,8 @@ activation — verified by behavior, never by self-report.
 │ auditor/ — PASS/FAIL report gate (recomputes CVSS, validates    │
 │            VRT ids against the shipped official taxonomy)       │
 │ lab/     — target_app.py + christmas_lab.py (self-owned)        │
-│ examples/— worked-engagement/ + adversary-hunt/ (audited PASS)  │
+│ examples/— worked-engagement/ + adversary-hunt/ +               │
+│           field-validation/ (audited PASS)                      │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
@@ -153,6 +154,9 @@ work.
   transcript, ledger, dossier, audited report.
 * **examples/adversary-hunt/** — a captured Binary Brain hunt: engine
   state, ledger, audited handoff.
+* **examples/field-validation/** — the first authorized live-fire
+  run: a sanitized field-benchmark record and the sloppy-dozen
+  engagement-review grade (the transplant's scored baseline).
 
 ## 5. What "extreme expertise" means here
 

@@ -131,7 +131,7 @@ python3 auditor/audit_report.py \
 ```
 
 A captured run — transcript, engine state, ledger, and the audited
-handoff pack — lives in `examples/adversary-hunt/`.
+handoff pack — lives in `examples/adversary-hunt/`. The field record — the first authorized live-fire run (sanitized per the program's no-disclosure rule) with the sloppy-dozen engagement-review grade — lives in `examples/field-validation/`.
 
 ## Tests
 
@@ -154,7 +154,7 @@ auditor/         audit_report.py — PASS/FAIL report gate (recomputes CVSS,
                  grounds citations: fabricated, borrowed, misdirected, or
                  non-evidence-tag citations fail the report)
 lab/             target_app.py + christmas_lab.py (self-owned)
-examples/        worked-engagement/ + adversary-hunt/ (audited PASS)
+examples/        worked-engagement/ + adversary-hunt/ + field-validation/
 ```
 
 The full repo map (skills, agent, prompts) is in the root `README.md`.

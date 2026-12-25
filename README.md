@@ -127,7 +127,7 @@ Reproduce the numbers from a fresh checkout:
 | A worked engagement ships a 550-record ledger | `wc -l examples/worked-engagement/ledger/records.md` | `550` |
 | White-box audit is calibrated on real CVEs | [worked example](skills/mythos-code-audit/example/worked-example.md) | CVE-2024-33663 / CVE-2024-33664 rediscovered |
 
-The worked examples are audited end to end: a 550-record engagement ledger and a closed adversary hunt in [examples/](examples/), two self-owned labs in [lab/](lab/) (`target_app.py`, `christmas_lab.py`).
+The worked examples are audited end to end: a 550-record engagement ledger, a closed adversary hunt, and a sanitized authorized field-validation run with the sloppy-dozen engagement-review grade in [examples/](examples/), two self-owned labs in [lab/](lab/) (`target_app.py`, `christmas_lab.py`).
 
 ## Installation
 

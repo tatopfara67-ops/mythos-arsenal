@@ -57,4 +57,8 @@ correction is.
 * **At engagement review**: grade the session against the table, row
   by row, from the ledger — this is the proving-ground hook: the
   transplant is scoreable, and its score is the stack's only honest
-  self-assessment.
+  self-assessment. The first scored run — a pre-transplant authorized
+  field session, 12 rows held, 2 untriggered, 0 unnamed relapses, with
+  the honest gaps queued — is recorded in
+  `examples/field-validation/README.md`; the next field session must
+  beat it with the cortex installed.
