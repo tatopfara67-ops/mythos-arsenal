@@ -6,7 +6,7 @@ Load at install time or when wiring the arsenal into a new workspace.
 
 ```bash
 pip install "mcp>=1.2.0"        # the FastMCP SDK
-python3 arsenal/server.py --selftest   # must list 25 tools
+python3 arsenal/server.py --selftest   # must list 36 tools
 ```
 
 ## 2. Wiring the MCP server
@@ -79,7 +79,7 @@ fix the map in `arsenal/tools/mythos.py`, not the test.
 ## 7. What "installed" means
 
 A tier-0 install is real when all of this is true: the selftest lists
-25 tools including `mythos_charter`, `cvss3_score`, `vrt_classify`;
+36 tools including `mythos_charter`, `cvss3_score`, `vrt_classify`;
 `mythos_charter()` shows every organ green under its tier; the
 auditor passes both shipped examples; and the operator's activation
 phrase — "activate Skill Mythos" — triggers the bootstrap sequence

@@ -81,3 +81,53 @@ The plan note for every routing decision states: state snapshot
 (driver + supports), why those and not the neighbors, and the exit
 condition for the selection. If you cannot write the "why not the
 neighbors" clause, you have not assessed — you have guessed.
+
+## 7. Stuck-signal self-activation (mid-flight, non-interrupting)
+
+The routing table answers the standing state; the stuck signal is the
+realtime third axis — the state INSIDE a step can demand an organ the
+table never routed for. The pull protocol serves it without
+interrupting the engagement: no phase restarts, no queue rewrite, no
+operator ping. The agent reads a book at its desk; it does not leave
+the building.
+
+The stuck signals (any one triggers a pull):
+
+1. **Classification failure** — the observation note cannot classify
+   the step as expected / anomaly / dead end / new surface class; the
+   OODA ORIENT step fails on fresh output.
+2. **Re-derivation urge** — the same question is being reasoned a
+   second time with no new ledger record between the attempts (the
+   regression guard's step-level form, autonomous-operation.md §8).
+3. **Method gap** — the next step needs a method, oracle, or
+   vocabulary the driver organ does not carry.
+4. **Complexity trip** — the step's variables have outgrown the
+   driver's hypothesis grammar (the Illusion of Thinking threshold:
+   split or delegate, never elaborate in place).
+
+The pull (step-scoped, one loop):
+
+```
+signal → list_skills() metadata (triggers field)
+       → get_skill(<candidate>) body
+       → get_skill_reference(<candidate>, <one reference>) at most
+       → apply to the CURRENT step
+       → ledger the pull as an organ-selection record (why this
+         organ, what it changed)
+       → resume the interrupted step
+```
+
+The driver keeps ownership: a pull lends method, it does not transfer
+command. Budgets and boundaries:
+
+- At most TWO pulls per stuck event. A third signal on the same step
+  escalates to the operator with a specific question, or parks the
+  step with a cue line — never a third pull.
+- A pull that does not change the next action is a wasted pull; the
+  next one must name what the first missed, or it does not happen.
+- If the pull reveals the STATE changed (new surface class, phase
+  boundary, scope edit), that is a §4 re-assessment — park note +
+  resume note, and the driver may change. The line between a pull
+  (step-scoped, driver retains) and a re-route (state-scoped, driver
+  may change) is the line between helping a step and hijacking an
+  engagement.

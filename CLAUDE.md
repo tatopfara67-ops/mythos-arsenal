@@ -25,6 +25,15 @@ resume toward the unmet quota.
 
 ## Session startup (any session that touches security work)
 
+0. **Resume before you route.** If an engagement already exists
+   (session.json, ledger records), the session starts by reading
+   state — `ledger_summary`, `hypothesis_list` open set, session.json
+   `next_action` — and continues from the recorded front. The phase
+   loop NEVER restarts at phase 1 for work the ledger already holds:
+   re-deriving a closed phase without a fired reopen gate (scope
+   change, flagged coverage gap, contradicting CONFIRMED finding, or
+   operator order) is the phase-regression defect (skill-mythos
+   references/autonomous-operation.md §8).
 1. Call `mythos_charter()` — the skill-mythos activation payload:
    thirteen charter articles, the bundle map with install status, the
    quality gates. The charter loads BEFORE the skill list; it is the
@@ -81,6 +90,22 @@ check the dossier's coverage gaps before any negative verdict (D6);
 when a validator keeps refusing, vary the dimension, not the volume
 (D7). Every refuted hypothesis leaves a one-line lesson, re-read
 before the next hypothesis on the same surface class.
+
+## Stuck in flight (event-triggered organ pulls)
+
+A stuck signal mid-step — the observation note cannot classify (OODA
+ORIENT fails on fresh output), the same question is being re-derived
+with no new ledger record between attempts, the step needs a method
+the driver organ lacks, or the step's variables have outgrown the
+driver's hypothesis grammar — triggers ONE support-organ pull,
+mid-flight and non-interrupting: `list_skills` metadata → `get_skill`
+body → at most one `get_skill_reference`; apply to the current step;
+ledger the pull; resume. The driver keeps ownership — a pull lends
+method, it does not transfer command. Two pulls per stuck event,
+maximum; a third signal escalates with a specific question or parks
+with a cue line. If the pull reveals the state itself changed, that
+is a re-route (park note + resume note), not a pull (skill-mythos
+references/autonomy-protocol.md §7).
 
 ## War logic (how the whole campaign is shaped)
 
@@ -146,6 +171,10 @@ where using a discovered secret is correct.
 Default budgets from the spine apply (R7). When a tool reports its cap bit
 into the plan (content discovery truncation, doc-endpoint sweep), park the
 remainder with a resume note — do not silently re-run with a raised cap.
+The same discipline bounds building: a new tool or abstraction needs a
+named failure or an existing gate ("would be nice" is over-engineering),
+and a refinement that does not change the next action is latency wearing
+a work uniform (autonomous-operation.md §8 tripwires).
 
 ## Before shipping any report
 
