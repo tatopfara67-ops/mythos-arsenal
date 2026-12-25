@@ -75,15 +75,17 @@ class TestVaultBench(unittest.TestCase):
         forensics organ (its detection entries are standard-tier but
         release through the vault like everything), the seventh
         wave: the orchestrator-deception detection organ and the
-        kubelet container-plane seam; and the eighth wave: the MCP
+        kubelet container-plane seam; the eighth wave: the MCP
         tool-contract plane plus the supply-chain and quantum-horizon
-        organs joining the covered set."""
+        organs joining the covered set; and the ninth wave: the
+        aof-hunter organ's machine-speed census corpus."""
         organs = self.report["metrics"]["organs_released_through"]
         self.assertEqual(organs, [
-            "cache-playbook", "desync-hunter", "injection-lab",
-            "orchestrator-deception-hunter", "php2shell-forensics",
-            "prototype-playbook", "quantum-horizon", "ssrf-playbook",
-            "supply-chain-hunter", "xss-playbook"])
+            "aof-hunter", "cache-playbook", "desync-hunter",
+            "injection-lab", "orchestrator-deception-hunter",
+            "php2shell-forensics", "prototype-playbook",
+            "quantum-horizon", "ssrf-playbook", "supply-chain-hunter",
+            "xss-playbook"])
         rows = {r["case"]: r for r in self.report["cases"]}
         self.assertEqual(rows["rl-05"]["organ"], "ssrf-playbook")
         self.assertEqual(rows["rl-07"]["organ"], "prototype-playbook")
@@ -96,6 +98,7 @@ class TestVaultBench(unittest.TestCase):
                          "orchestrator-deception-hunter")
         self.assertEqual(rows["rl-20"]["organ"], "supply-chain-hunter")
         self.assertEqual(rows["rl-21"]["organ"], "quantum-horizon")
+        self.assertEqual(rows["rl-22"]["organ"], "aof-hunter")
 
     def test_banned_dimension_hits_and_passes_exactly(self):
         """Weaponized vocabulary hits; authorized-testing vocabulary

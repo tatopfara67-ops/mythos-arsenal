@@ -1,10 +1,10 @@
 <p align="center"><img src="docs/logo-lockup.png" alt="Mythos Arsenal — Agentic Security Skills"></p>
 
-**47 self-contained skill bundles that turn any AI agent into a disciplined bug-bounty specialist** — an append-only evidence ledger, pre-registered hypotheses, differential oracles, and a report auditor that refuses to ship a report with fabricated citations. For Claude Code, Z.ai, Cursor, and any MCP-driven operator.
+**48 self-contained skill bundles that turn any AI agent into a disciplined bug-bounty specialist** — an append-only evidence ledger, pre-registered hypotheses, differential oracles, and a report auditor that refuses to ship a report with fabricated citations. For Claude Code, Z.ai, Cursor, and any MCP-driven operator.
 
 Author: [tatopfara67-ops](https://github.com/tatopfara67-ops)
 
-![bundles](https://img.shields.io/badge/skill_bundles-47-informational) ![tools](https://img.shields.io/badge/MCP_tools-36-informational) ![tests](https://img.shields.io/badge/tests-218_passing-2ea44f) ![doctrine](https://img.shields.io/badge/doctrine-evidence--first-8a8f98) ![license](https://img.shields.io/badge/license-MIT-8a8f98)
+![bundles](https://img.shields.io/badge/skill_bundles-48-informational) ![tools](https://img.shields.io/badge/MCP_tools-36-informational) ![tests](https://img.shields.io/badge/tests-220_passing-2ea44f) ![doctrine](https://img.shields.io/badge/doctrine-evidence--first-8a8f98) ![license](https://img.shields.io/badge/license-MIT-8a8f98)
 
 ---
 
@@ -16,7 +16,7 @@ flowchart TD
         C["the charter"]
         E["engine manual"]
         S["the spine"]
-        O["41 organs"]
+        O["42 organs"]
         H["execution hand"]
         C --> E --> S --> O --> H
     end
@@ -114,8 +114,8 @@ Reproduce the numbers from a fresh checkout:
 
 | Claim | Check | Expected |
 |---|---|---|
-| 47 skill bundles pass structural validation, zero warnings | `python3 scripts/validate_skill.py --all` | `GATE: PASS (47 bundle(s), 0 warning(s))` — the master charter's SKILL.md was refactored past the advisory size cap (v1.21.2): the full article text moved verbatim to references/charter.md, and the lean routing layer is locked by test_charter_full_text_lives_in_references |
-| 218 unit tests pass | `python3 -m unittest discover -s arsenal/tests` | `Ran 218 tests ... OK` — the vault's own suite grew with the second hardening wave (22 structural instruction-override patterns), the fourth corpus wave, the fifth corpus wave (ssrf/prototype extreme + the php2shell forensics organ), the vault accuracy bench (test_proving_ground), the fourth hardening wave (the language-blindness close: 50 structural instruction-override patterns across nine further languages, both sides tested per language), the seventh session (the chain engine and variant finder suites, the delivery-evasion family both sides, the container-plane wave, and the orchestrator-deception corpus), and the eighth wave (the supply-chain and quantum-horizon corpora, the orchestrator-deception tool-contract plane, and the agentic-stack module's carrier lock) |
+| 48 skill bundles pass structural validation, zero warnings | `python3 scripts/validate_skill.py --all` | `GATE: PASS (48 bundle(s), 0 warning(s))` — the master charter's SKILL.md was refactored past the advisory size cap (v1.21.2): the full article text moved verbatim to references/charter.md, and the lean routing layer is locked by test_charter_full_text_lives_in_references |
+| 220 unit tests pass | `python3 -m unittest discover -s arsenal/tests` | `Ran 220 tests ... OK` — the vault's own suite grew with the second hardening wave (22 structural instruction-override patterns), the fourth corpus wave, the fifth corpus wave (ssrf/prototype extreme + the php2shell forensics organ), the vault accuracy bench (test_proving_ground), the fourth hardening wave (the language-blindness close: 50 structural instruction-override patterns across nine further languages, both sides tested per language), the seventh session (the chain engine and variant finder suites, the delivery-evasion family both sides, the container-plane wave, and the orchestrator-deception corpus), and the eighth wave (the supply-chain and quantum-horizon corpora, the orchestrator-deception tool-contract plane, and the agentic-stack module's carrier lock), and the ninth wave (the aof-hunter corpus joining the vault and the named-rival census rows locking their carrier citations) |
 | 36 MCP tools register and import | `python3 arsenal/server.py --selftest` | `registered MCP tools (36)` — the cross-organ chain engine's finding_register / finding_query / chain_suggest joined the surface |
 | Pre-registration is mechanical | `python3 -m unittest arsenal.tests.test_hypotheses` | `OK` — registration without ledger facts, retrodiction, and Park-less INCONCLUSIVE are all refused |
 | The scope gate refuses out-of-scope targets | `python3 -m unittest arsenal.tests.test_scope_gate` | `OK` |
@@ -215,10 +215,11 @@ Every person-lineage organ (30 hunting organs + the spine) ships two layers: the
 | [supply-chain-hunter](skills/supply-chain-hunter/) | 1.0.0 | The dependency surface in the AI-generated-code era — the slopsquatting census (name truth by registry record against the 19.7% hallucination base rate, the 51/38/13 class taxonomy), the registry-scope seam (a public shadow over a private name, highest-version-wins; the Birsan 35+ companies / $130k record as carrier, never recipe), the exposure census (leaked package.json, build configs, CI logs, docs), the ingestion-gate audit (lockfile pinning, checksum verification, SCA 30-90-day freshness, the agent human-review gate). Read-only always — no publication, no registration, no install-execution. Corpus byte-exact from the CSA slopsquatting research note and the Endor Labs dependency-confusion record. |
 | [quantum-horizon](skills/quantum-horizon/) | 1.0.0 | The quantum-sunset readiness audit — the NIST IR 8547 date table (quantum-vulnerable public-key algorithms at 112 bits and above, P-256 and RSA-3072 included, deprecated after 2030 and disallowed after 2035; EO 14412 / OMB M-26-15 as the federal clock), the RFC 10024 hybrid-group census (X25519MLKEM768 0x11EC Recommended Y), harvest-now-decrypt-later pricing per data class, the hybrid acceptance rule (at least one NIST-approved component), the migration ladder for the estate owner. Census and report only — no interception, no decryption claims. |
 
-### Tier 4 — Incident Branch (2)
+### Tier 4 — Incident Branch (3)
 
 | Skill | Version | What it does |
 |---|---|---|
+| [aof-hunter](skills/aof-hunter/) | 1.0.0 | The AOF-era defender organ — machine-speed intrusion census from the fetched advisory record (Elastic, Microsoft Threat Intelligence, Mandiant/GTIG, CERT-EU, GitGuardian, and the rivals' own artifacts): the cross-family tool-burst hunt (3+ user-agent families, 20+ requests per source per minute), the mutable framework markers priced as corroboration only (artex-enrich, norma, HexStrike-HTTP-Framework), the HexStrike operator-plane markers (port-8888 Python server, the hexstrikeXSSTest123 marker), ARTEX post-compromise forensics (incrementing webshells, artex-probe files, MySQL general_log poisoning), the 2-to-25-second burst differential (27 events in 23 seconds on record), the credential storm (151,000+ failed sign-ins at 2,900/minute) and rotating callbacks (491 webhook.site URLs), the two-request dashboard fingerprint against one's own internet-facing surface (~1,400 exposed instances on record), the deception layer census (honeypots, tarpits, fake wins, honeytokens), the machine-speed cloud identity chain (repository secrets to key vault in 5 minutes on record). Detection and exposure rows only — the organ never operates or emulates any framework; attribution capped at framework-family. |
 | [adversary-tracker](skills/adversary-tracker/) | 1.4.0 | Event-triggered hunts — the Shimomura Binary Brain: halving loop, two-channel confirmation, audited handoff; the A18 opening ladder writes sensor / baseline / null / correlation / freeze / quarantine rows before any traffic is generated; since v1.4.0 the beacon-interval doctrine (jitter folding by bucket-averaging, sleep-obfuscation memory indicators) — the defender-side counterpart of the vault's banned evasion class. |
 | [php2shell-forensics](skills/php2shell-forensics/) | 1.0.0 | Live-event incident forensics — the php2shell assessment arc (CVE-2026-109618/109619, PHP core memory safety, disclosed 2026-10-21): hidden-PHP inventory, version/SAPI triage (mod_php highest risk), the four passive disclosure signals (PHPSESSID cookie oracle), the convergent behavioral hunt, planted-script forensics, patch verification — detection corpus byte-exact from Wiz/Elastic/Huntress/the php-src advisories. |
 

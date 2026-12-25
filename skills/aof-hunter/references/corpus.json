@@ -1,0 +1,195 @@
+{
+  "corpus": "AH",
+  "organ": "aof-hunter",
+  "vuln_class": "agentic_offensive_framework_activity_detection",
+  "corpus_version": "1.0.0",
+  "house_rules": [
+    "Defender-side census only: every entry produces a detection row from telemetry the estate already owns (access logs, EDR, identity-provider, process trees); none operates, emulates, or deploys an agentic offensive framework - the advisory record is the carrier, not the kit.",
+    "Every artifact, statistic, and mechanism sentence below is transcribed from the fetched public record - the Elastic Security Labs detection research, the Microsoft Threat Intelligence ARTEX report, the Mandiant/GTIG analysis, the CERT-EU note, the GitGuardian research, and the two rivals' own public artifacts - and attributed per entry.",
+    "Telemetry reads are the oracle: a machine-speed verdict cites the windowed event set (counts, timestamps, family set, source address), never the operator's impression of 'fast'.",
+    "Attribution stays at framework-family: a marker row says what the bytes match, never who runs the framework - forks and commercial variants (ScopeWeaver, ARTEX PRO, the ThreatBook offering) share the core artifacts.",
+    "failure_modes are mandatory reading BEFORE closing an AOF hypothesis as negative: mutable indicators (user agent, source IP) prove nothing by absence, and a noisy single-tool scanner can imitate one axis of the tempo - the verdict is convergence across axes, never a single artifact."
+  ],
+  "entries": [
+    {
+      "id": "AH-001",
+      "technique": "Cross-family tool-burst detection on access telemetry (the machine-speed request census)",
+      "prerequisites": [
+        "the estate's HTTP access logs, WAF, or CDN telemetry carry user agent, source IP, and timestamps",
+        "a defender-side mandate exists (this is a census of the estate's own telemetry, not an external scan)"
+      ],
+      "probe": "Window the telemetry by source address and one-minute buckets, normalize each user agent into a tool family (boto3*/aws-cli* to aws, python* to python, curl* to curl, norma* to norma, mozilla/5.0* to browser), and flag a bucket when at least 3 distinct families and at least 20 requests share one source address. Exclude the non-attributable ranges before the verdict: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 127.0.0.0/8, 169.254.0.0/16, 100.64.0.0/10, 0.0.0.0/8, 224.0.0.0/4, 255.255.255.255/32, ::1/128, fc00::/7, fe80::/10, ff00::/8.",
+      "oracle": "a bucket meeting both thresholds writes a machine-tempo row citing the exact family set, the request count, and the window - three families or more means one operator is driving several tool classes at once, which is the agentic signature the carrier's hunt rule encodes; buckets under either threshold write clean rows",
+      "failure_modes": [
+        "legitimate CI/CD, uptime monitors, and SDK-driven traffic also burst - the row prices family diversity plus volume, never intent, and never names a framework by itself",
+        "a single well-tuned scanner using one family dodges the family axis (the volume axis still prices it); a patient operator pacing under 20 requests per minute dodges both - the row is one axis of the convergence, not the whole verdict",
+        "the thresholds are the carrier's published hunt values, transcribed as the starting calibration; an estate with heavy legitimate automation retunes them on its own baseline before any verdict ships"
+      ],
+      "source": {
+        "credit": "Elastic Security Labs - the ES|QL hunt for tool-family bursts (at least 3 distinct user-agent families and at least 20 requests per source IP in a 1-minute window, private/loopback/link-local/CGNAT/multicast ranges excluded; families boto3/aws-cli, python, curl, norma, browser; fetched live)",
+        "title": "Inside the loop: Five AI attack frameworks that never ask (agentic offensive frameworks detection)",
+        "url": "https://www.elastic.co/security-labs/threat-command/agentic-offensive-frameworks-detection-artex"
+      }
+    },
+    {
+      "id": "AH-002",
+      "technique": "Agentic framework user-agent census (mutable markers priced as corroboration only)",
+      "prerequisites": [
+        "access telemetry with full user-agent strings is in hand",
+        "a machine-tempo row (the AH-001 census) or another convergence axis is already on the table - a user agent never stands alone"
+      ],
+      "probe": "Read the user agents against the transcribed framework census: artex-enrich/* (ARTEX - a short GET request to each newly discovered web asset that does not follow redirects, closes the connection, and reads only enough of the response to extract the page title), norma/* (ARTEX - requests made directly by agents through their built-in web-fetch tool), HexStrike-HTTP-Framework/1.0 and HexStrike-BrowserAgent/1.0 (HexStrike's HTTP framework and browser agent). The carrier's exact observed instances on record: artex-enrich/1.0, norma/0.4.",
+      "oracle": "a match writes a corroboration row that must cite its convergence axis - the framework-family bytes are named (which framework, which tool) and the verdict stays 'corroborated machine-tempo activity', never an attribution",
+      "failure_modes": [
+        "both carriers state the mutability plainly - threat actors and the agents themselves vary source IP and user agent to defeat static and simple signature-based detection, so absence of these strings proves nothing",
+        "the durable signal is behavioral, not lexical: the carrier's own law is that the most reliable evidence is the pattern - a wide variety of requests in a brief time with machine-speed retries - so this row can only corroborate, never convict",
+        "the artex-enrich title-only GET (no redirect follow, connection close, title-only read) is the stronger byte-level artifact of the pair - a custom UA without the behavior pattern prices lower"
+      ],
+      "source": {
+        "credit": "Elastic Security Labs (the observed instances artex-enrich/1.0, norma/0.4, HexStrike-HTTP-Framework/1.0, HexStrike-BrowserAgent/1.0) and Microsoft Threat Intelligence (the artex-enrich request behavior, the norma attribution, and the mutability warning - fetched live)",
+        "title": "What defenders need to know about ARTEX, the agentic AI framework threat actors abuse (plus the Elastic five-framework detection research)",
+        "url": "https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse"
+      }
+    },
+    {
+      "id": "AH-003",
+      "technique": "HexStrike operator-plane detection marker census (the framework's own exposed control plane)",
+      "prerequisites": [
+        "an estate-wide process and network-listener inventory exists (EDR or asset telemetry)",
+        "the census question is 'is any host in our estate running the framework's control plane' - defender-side, not an external scan"
+      ],
+      "probe": "Walk the listener and process-tree inventory for the transcribed markers: a Python server listening on port 8888 by default on all interfaces; security tools whose parent process is that Python server; and in application or WAF logs, the cross-site scripting test marker <hexstrikeXSSTest123> left by the framework's testing.",
+      "oracle": "any marker hit writes an operator-plane row - a host in the estate running the framework's server on all interfaces is an internet-facing management-plane finding regardless of who runs it; the XSS marker in logs writes a testing-footprint row for the asset that received it",
+      "failure_modes": [
+        "port 8888 is the default, not a law - the framework's own configuration shows the server address is operator-supplied, so the census prices the Python-server-with-tool-children pattern, not the port alone",
+        "other services use 8888; the verdict cites the parent-process relationship (tools spawned by one Python server) which is the discriminant artifact",
+        "the marker string can be reused by any scanner or copied into custom tooling - the row names the bytes matched, attribution stays at framework-family"
+      ],
+      "source": {
+        "credit": "Elastic Security Labs (the port 8888 default on all interfaces, the Python server as parent process of the tools, the <hexstrikeXSSTest123> marker; fetched live) corroborated by the framework's own public artifact (the MCP configuration binding to http://localhost:8888)",
+        "title": "Inside the loop: Five AI attack frameworks that never ask (the HexStrike indicators)",
+        "url": "https://www.elastic.co/security-labs/threat-command/agentic-offensive-frameworks-detection-artex"
+      }
+    },
+    {
+      "id": "AH-004",
+      "technique": "ARTEX post-compromise artifact census (incrementing web shells, probe files, MySQL log poisoning)",
+      "prerequisites": [
+        "compromise forensics is authorized on the host in question (this entry reads evidence of an attack already landed, it does not scan)",
+        "web-server file telemetry, process trees, and database audit logs are collectable"
+      ],
+      "probe": "Read the host and database telemetry for the transcribed artifacts: several short-lived web shells with incrementing names, each running a different command, as the agents correct errors until one runs cleanly (the record's instances: cl1217.jsp, f1219a.jsp, z1219.jsp); files named artex-probe-* carrying five-digit somewhat-incremental numbers; incremental numeric markers repeated across dropped file names, created account names, passwords (the ArtexProbe naming convention), and email subjects; and the MySQL log-poisoning chain - SET GLOBAL general_log_file set to a web-accessible path, SET GLOBAL general_log = 1, then SELECT statements of the form SELECT '<% [web shell content] %>' whose text lands in the log file and is compiled when the servlet serves it.",
+      "oracle": "each artifact found writes its row with the exact bytes (file names, statement sequence); the convergence of several artifacts on one host upgrades the row set to high-confidence framework-family forensics",
+      "failure_modes": [
+        "incrementing file names and throwaway web shells are also human brute-force habits - single artifacts price low; the differential is the cadence and the error-correcting rewrite loop (each shell running a different command until one executes cleanly)",
+        "the MySQL general_log chain is a classic technique that predates the framework by years - the row prices the chain's presence as compromise evidence regardless of who or what drove it",
+        "the five-digit increment is 'somewhat-incremental' in the carrier's own words - the numbers are a naming habit, not a counter to be solved"
+      ],
+      "source": {
+        "credit": "Mandiant / Google Threat Intelligence Group (the web shell names, the artex-probe naming record, the ArtexProbe password convention, the general_log_file poisoning sequence, transcribed from the Weaver OA case; fetched live), corroborated by Microsoft Threat Intelligence (the short-lived incrementing web shells as agents correct errors)",
+        "title": "ARTEX and Friends: Enter Agentic Offensive Frameworks",
+        "url": "https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks"
+      }
+    },
+    {
+      "id": "AH-005",
+      "technique": "Machine-speed burst differential detection (the 2-to-25-second execution signature)",
+      "prerequisites": [
+        "time-ordered event telemetry exists for the session or account under question (cloud audit logs, EDR, authentication logs)",
+        "a baseline of human-operator activity exists or can be sampled for the same event classes"
+      ],
+      "probe": "Window the event stream and read the tempo against the transcribed record: individual execution sequences compressed into bursts of roughly 2 to 25 seconds with extended pauses between operational phases; 27 events inside 23 seconds of active burst time while probing AWS permissions across security groups; a test blob written and immediately deleted in roughly 330 to 400 ms; an 8-second deployments/validate dry-run sweep across 11 Azure resource types; error-adaptive relaunch (a script-too-large failure answered by trimming the script and redeploying a 17-snapshot instance in about 10 seconds); two or three attack chains active at once with renewed attempts through new paths after containment; and on the timeline, first compromised account to deep system access in around four hours, one recorded case in 15 minutes.",
+      "oracle": "a session whose event windows match the burst cadence AND carry the adaptive-retry signature (error, correction, different approach) writes a machine-tempo row citing the counted events and the window widths - the differential against the human baseline is the verdict, speed alone is not",
+      "failure_modes": [
+        "batch scripts and schedulers also burst - the discriminant this row requires is the adaptive retry (an error answered by a corrected, different attempt), which scripted runs lack",
+        "the carrier's own assessment cuts both ways: the framework trades stealth for velocity and is forensically noisy by design, which is why this row works now and may weaken as frameworks learn to pace",
+        "extended pauses between phases are part of the signature, not evidence against it - the burst, not the session length, is the unit of analysis"
+      ],
+      "source": {
+        "credit": "Mandiant / Google Threat Intelligence Group (the 2-25 second bursts, 27 events in 23 seconds, the 330-400 ms write-delete, the 8-second 11-resource-type dry run, the script-too-large adaptation, the 4-hour and 15-minute timelines, transcribed from incident response engagements; fetched live)",
+        "title": "ARTEX and Friends: Enter Agentic Offensive Frameworks",
+        "url": "https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks"
+      }
+    },
+    {
+      "id": "AH-006",
+      "technique": "Credential-storm and rotating-callback census (machine-speed identity attack telemetry)",
+      "prerequisites": [
+        "identity-provider sign-in logs (failure counts per minute, per identity) are available",
+        "outbound connection or DNS telemetry from web-facing servers is collectable"
+      ],
+      "probe": "Read the identity and egress telemetry for the transcribed patterns: a sign-in failure storm at more than 151,000 failed sign-ins peaking at 2,900 failures per minute against the estate; web-server processes spawning curl to pull dynamically generated PowerShell and batch scripts and post command results back across rotating ephemeral webhook endpoints (the record's case: 491 rotating webhook.site URLs); and failed cloud API calls answered by self-correction and retry within about a minute, without human intervention.",
+      "oracle": "failure rates in the thousands-per-minute range write an identity-storm row; the rotation pattern (many short-lived callback destinations from one web-facing host) writes a callback-rotation row - each cites its counted windows and destination set",
+      "failure_modes": [
+        "rotating ephemeral webhook services are also used by human operators and commodity malware - the row prices the rotation-plus-volume pattern from a web-facing origin, not the service name alone",
+        "legitimate integrations use fixed webhook destinations, which is the discriminant; a single fixed webhook is not this row",
+        "the self-correcting retry (failed call, corrected call, roughly a minute apart) needs the API error events retained to be visible - check log retention before closing this row negative"
+      ],
+      "source": {
+        "credit": "Microsoft Threat Intelligence (the Storm-0940 storm - more than 151,000 failed sign-ins peaking at 2,900 failures per minute; fetched live), Mandiant / Google Threat Intelligence Group (the 491 rotating webhook.site URLs carrying generated scripts and command output; fetched live), GitGuardian (the self-correcting retry within about a minute; fetched live)",
+        "title": "What defenders need to know about ARTEX, the agentic AI framework threat actors abuse",
+        "url": "https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse"
+      }
+    },
+    {
+      "id": "AH-007",
+      "technique": "ARTEX dashboard exposure census (the two-request fingerprint on internet-facing surfaces)",
+      "prerequisites": [
+        "the census question is the estate's own internet-facing surface (authorized external inventory, or a defender reading their own attack surface)",
+        "an HTTP prober can reach the estate's internet-facing addresses within the engagement's scope letter"
+      ],
+      "probe": "Against each internet-facing management endpoint in the authorized inventory, issue the two transcribed fingerprint reads: GET /api/health, which on an exposed instance answers {\"ok\":true,\"service\":\"artex\",\"version\":\"...\"}; and GET /api/auth/status, which answers {\"initialized\":true} or {\"initialized\":false}. The exposure scale is on record: roughly 1,400 publicly exposed ARTEX instances across approximately 800 distinct deployments as of November 4, 2026.",
+      "oracle": "a /api/health answer carrying \"service\":\"artex\" writes an exposed-management-plane row citing the version string returned - the row is exposure, not compromise; the auth-status read prices whether an operator has initialized the instance",
+      "failure_modes": [
+        "any service may serve /api/health - the verdict reads the body's service field, never the path alone",
+        "forks and commercial variants (the record names ScopeWeaver, ARTEX PRO, and the ThreatBook offering) may differ in version or initialization shape - the row cites the service-field bytes actually returned, and fork attribution stays out of the verdict",
+        "the deployment counts are the carrier's census as of its date, carried as scale context - they are not a live count and are never cited as the estate's own exposure"
+      ],
+      "source": {
+        "credit": "GitGuardian research (the two-request fingerprint - GET /api/health returning the artex service body and GET /api/auth status returning the initialized state - and the roughly 1,400 exposed instances across approximately 800 deployments as of November 4, 2026; fetched live)",
+        "title": "The agents have now found your secrets on GitHub - ARTEX is abusing public secrets right now",
+        "url": "https://blog.gitguardian.com/the-agents-have-now-found-your-secrets-on-github-artex-is-abusing-public-secrets-right-now"
+      }
+    },
+    {
+      "id": "AH-008",
+      "technique": "Agent-directed deception layer census (honeypots, tarpits, fake wins, honeytokens)",
+      "prerequisites": [
+        "the estate owner accepts a deception deployment (or one is already deployed and this is a coverage census)",
+        "instrumentation exists to observe agent interaction with the deception surfaces"
+      ],
+      "probe": "Census the four transcribed countermeasure layers and their instrumentation: defensive honeypots and decoy surfaces that present the autonomous agent attractive but worthless targets; tarpits that consume the agent's time and budget; fake wins that present convincing evidence the agent's objective is complete, causing it to stop on a false success; and honeytokens that provide early warning of AI compute hijacking. The carrier's testing record: these controls helped reduce the attack traffic reaching real assets and produced high-confidence, attribution-quality signal.",
+      "oracle": "each live and instrumented layer writes a defense-coverage row; a layer deployed but unobserved writes a partial row with the gap named - the census verdict is 'which layers are live AND instrumented', never 'which are realistic'",
+      "failure_modes": [
+        "deception works because autonomous agents pursue what they are pointed at - a human reviewing an agent's results may relaunch past a fake win, so the row prices time-and-budget consumption, not permanent stop",
+        "obvious decoys can be recognized and steered around by better-prompted agents; the carrier's guidance is deployment with instrumentation, not decoy realism claims",
+        "this row is the countermeasure side of the convergence - it never runs an attacker to prove the layer; the coverage census and the incident record are the only evidence it cites"
+      ],
+      "source": {
+        "credit": "Microsoft Threat Intelligence (the honeypot / decoy / tarpit / fake-win / honeytoken guidance and the testing outcome - reduced attack traffic reaching real assets and high-confidence attribution-quality signal; fetched live)",
+        "title": "What defenders need to know about ARTEX, the agentic AI framework threat actors abuse",
+        "url": "https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse"
+      }
+    },
+    {
+      "id": "AH-009",
+      "technique": "Machine-speed cloud identity chain census (secrets search to privileged persistence)",
+      "prerequisites": [
+        "identity-provider and cloud audit telemetry is retained at event granularity (service-principal sign-ins, app credential changes, role assignments, directory reads)",
+        "public-repository monitoring or secret-scanning alerts are available for the organization's namespaces"
+      ],
+      "probe": "Read the identity telemetry for the transcribed chain stages: large volumes of code-repository queries combining the target's company names with secret keywords and cloud/AI service names; found OAuth application secrets answered by sign-ins as service principals; one observed case moving from repository scanning to exfiltrating key-vault data in five minutes; application credentials added to existing apps and an application assigning itself the global-administrator role; more than 110,000 directory objects enumerated from a domain controller with the domain-admins group retrieved; Kerberoasting and DCSync scripts harvesting the krbtgt key, cloud AD-sync credentials, and domain-controller machine hashes; and legitimate-feature abuse - a notification system forced to broadcast test emails to more than 1,300 internal users.",
+      "oracle": "each stage observed in the telemetry writes a chain-stage row with its timestamps; the differential verdict requires tempo convergence - stages minutes apart that a human operator works in hours - and the five-minute record prices the response clock the estate must assume",
+      "failure_modes": [
+        "every stage in this chain is established human tradecraft - the machine-speed differential is the only thing this row adds, and it needs the timestamps to show it",
+        "service-principal sign-ins and app credential changes are also routine administration - the row prices the sequence (new credential, then privilege self-assignment, then mass reads), never any single event",
+        "the five-minute case is a recorded instance, not a universal clock - slower chains are still this row when the convergence holds"
+      ],
+      "source": {
+        "credit": "GitGuardian research (the repository search patterns, the service-principal sign-ins, the five-minute repository-to-key-vault case; fetched live), Microsoft Threat Intelligence (the app credential additions, the global-administrator self-assignment, the 110,000+ object enumeration, the 1,300+ user notification abuse; fetched live), Mandiant / Google Threat Intelligence Group (the Kerberoasting and DCSync stages; fetched live)",
+        "title": "The agents have now found your secrets on GitHub - ARTEX is abusing public secrets right now (with the Microsoft and Mandiant ARTEX records)",
+        "url": "https://blog.gitguardian.com/the-agents-have-now-found-your-secrets-on-github-artex-is-abusing-public-secrets-right-now"
+      }
+    }
+  ]
+}

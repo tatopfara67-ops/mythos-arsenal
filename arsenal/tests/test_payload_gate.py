@@ -437,6 +437,34 @@ class TestPayloadGate(unittest.TestCase):
         self.assertEqual(result.corpus_version, "1.0.0")
         self.assertIn("X25519MLKEM768", result.probe)
 
+    def test_aof_hunter_corpus_joins_the_vault(self):
+        """The aof-hunter organ (the AOF-era defender organ — the
+        machine-speed intrusion census) ships corpus 1.0.0 with the
+        nine detection entries; its entries resolve and release
+        through the same door — detection classes tier T1 by hint,
+        census entries default conservatively. Carriers: the Elastic
+        detection research, the Microsoft Threat Intelligence ARTEX
+        report, Mandiant/GTIG, CERT-EU, GitGuardian, and the two
+        rivals' own public artifacts, all fetched live."""
+        corpora = payload_gate.load_corpora()
+        ah = {eid: (organ, ver, entry) for eid, (organ, ver, entry)
+              in corpora.items() if organ == "aof-hunter"}
+        self.assertEqual(len(ah), 9, sorted(ah))
+        for eid in ("AH-001", "AH-002", "AH-003", "AH-004", "AH-005",
+                    "AH-006", "AH-007", "AH-008", "AH-009"):
+            self.assertIn(eid, ah)
+            self.assertEqual(ah[eid][1], "1.0.0", eid)
+        result = payload_gate.release_payload(
+            "AH-001", "https://lab.test/telemetry",
+            operator_note="authorized by engagement-letter-E12; "
+                          "hypothesis H-018 (cross-family tool-burst "
+                          "census on the estate's own telemetry)",
+            scope_path=self.scope_path)
+        self.assertTrue(result.released, result.reason)
+        self.assertEqual(result.organ, "aof-hunter")
+        self.assertEqual(result.corpus_version, "1.0.0")
+        self.assertIn("3", result.probe)  # family threshold on record
+
     def test_php2shell_forensics_corpus_joins_the_vault(self):
         """The php2shell-forensics organ (the live-event organ for
         CVE-2026-109618/109619) ships corpus 1.0.0 with the eight

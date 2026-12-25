@@ -31,6 +31,7 @@ root `README.md`'s skill catalog.
 | 3 | supply-chain-hunter | Phase 1/3 — the dependency surface in the AI-generated-code era: slopsquatting truth rows, registry-scope seams, exposure census, ingestion-gate audit — read-only always |
 | 3 | quantum-horizon | Phase 1/2 — the quantum-readiness census against the NIST IR 8547 sunset dates, the RFC 10024 hybrid-group census, harvest-window pricing, the migration ladder |
 | 4 Incident branch | adversary-tracker | event-triggered, any phase — the Shimomura Binary Brain: freeze, halve, two-channel fix, handoff |
+| 4 | aof-hunter | event-triggered or census-ordered — the AOF-era defender organ: machine-speed intrusion census (tool-family bursts, framework markers, operator-plane fingerprints, post-compromise forensics, burst differential, credential storms, the dashboard fingerprint, the deception layer, the cloud identity chain) from the fetched advisory record; detection and exposure rows only |
 | 4 | php2shell-forensics | event-triggered — the php2shell assessment arc (CVE-2026-109618/109619): hidden-PHP inventory, SAPI triage, the four passive disclosure signals, the convergent behavioral hunt, patch verification |
 | 5 Craft lineage | scan-economist | Fyodor — scan economy: cost hierarchy, priors, adaptive timing |
 | 5 | module-smith | HD Moore — hypotheses as rankable modules; access/impact proofs separate |

@@ -182,13 +182,14 @@ class TestMythosCharter(unittest.TestCase):
 
     def test_tier_registry_lists_all_organs(self):
         tiers = self.charter["tiers"]
-        self.assertEqual(sum(len(v) for v in tiers.values()), 43)
+        self.assertEqual(sum(len(v) for v in tiers.values()), 44)
         self.assertEqual(tiers["0-engine"], {"glm-self-model": True})
         self.assertEqual(tiers["0-master"], {"skill-mythos": True})
         self.assertEqual(sorted(tiers["7-forge"]),
                          ["lineage-smith", "rival-playbook"])
         self.assertEqual(sorted(tiers["4-incident"]),
-                         ["adversary-tracker", "php2shell-forensics"])
+                         ["adversary-tracker", "aof-hunter",
+                          "php2shell-forensics"])
         self.assertEqual(sorted(tiers["3-deep-technical"]), [
             "cache-playbook", "cloud-config-auditor", "injection-lab",
             "mobile-hunter", "prototype-playbook", "quantum-horizon",
@@ -227,7 +228,7 @@ class TestMythosCharter(unittest.TestCase):
         instead of a changelog narrative clipped at 240 characters."""
         from arsenal import server  # local: keeps import order visible
         rows = {r["name"]: r for r in server.list_skills()}
-        self.assertEqual(len(rows), 47)
+        self.assertEqual(len(rows), 48)
         without = {"glm-self-model", "skill-mythos"}
         for name, row in rows.items():
             self.assertIn("triggers", row, name)
@@ -1076,6 +1077,47 @@ Risk: high — unauthorized actor with valid credentials — R-009
 """
         fails = self._fails(sneaky)
         self.assertEqual(fails, [], fails)
+
+
+class TestNamedRivalCensus(unittest.TestCase):
+    """The rival-playbook organ's first real census rows (v1.3.0):
+    HexStrike AI and ARTEX graded on the same axes, every row citing
+    only fetched public artifacts. The lock: the census module exists,
+    both named rivals carry rows, the axes grade both sides, the
+    performance claims are carried as claims (not findings), and the
+    hollows the census declares are the ones the corpus owns
+    mechanically."""
+
+    def test_census_module_ships_both_rivals_with_carrier_pins(self):
+        path = os.path.join(_TREE_ROOT, "skills", "rival-playbook",
+                            "references", "named-rival-census.md")
+        self.assertTrue(os.path.isfile(path),
+                        "named-rival-census.md missing")
+        with open(path, encoding="utf-8") as fh:
+            body = fh.read()
+        # both named rivals carry real rows
+        for rival in ("HexStrike", "ARTEX"):
+            self.assertIn("## Row", body)
+            self.assertIn(rival, body)
+        # graded on the same axes as the organ's own protocol
+        for axis in ("Evidence discipline", "Falsifiers",
+                     "Scope gates", "Method layers",
+                     "Reproducible output", "Audited closure"):
+            self.assertIn(axis, body, axis)
+        # the performance numbers are claims on record, never findings
+        self.assertIn("claims on record, not findings", body)
+        self.assertIn("no methodology", body)
+        # the scope-gate hollow is priced by CERT-EU's independent
+        # record, not by this corpus's own opinion
+        self.assertIn("no hard technical enforcement", body)
+        # the census names its fetch date and its honest-queue rule
+        self.assertIn("2026-12-25", body)
+        self.assertIn("NOT fetched", body)
+        # the conceded segments are named as conceded (Tian Ji)
+        self.assertIn("conceded", body)
+        # the hollows are mechanically owned, not claimed
+        self.assertIn("aof-hunter", body)
+        self.assertIn("payload gate", body)
 
 
 if __name__ == "__main__":

@@ -36,7 +36,7 @@ from .. import paths
 # --------------------------------------------------------------- the charter
 
 MODULE = "skill-mythos"
-MODULE_VERSION = "1.15.0"
+MODULE_VERSION = "1.16.0"
 
 SPINE = "mythos-bug-hunter"
 
@@ -51,7 +51,8 @@ TIERS = {
                          "cloud-config-auditor", "mobile-hunter",
                          "cache-playbook", "prototype-playbook",
                          "supply-chain-hunter", "quantum-horizon"],
-    "4-incident": ["adversary-tracker", "php2shell-forensics"],
+    "4-incident": ["adversary-tracker", "aof-hunter",
+                   "php2shell-forensics"],
     "5-craft": ["scan-economist", "module-smith", "pipeline-smith",
                 "feedback-fuzzer", "template-scanner",
                 "packet-orchestrator", "protocol-forensics",
