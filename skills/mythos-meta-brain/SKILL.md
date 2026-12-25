@@ -2,6 +2,7 @@
 name: mythos-meta-brain
 version: "1.0"
 type: cognitive-kernel
+description: "Cognitive operating system for security agents. Core axioms, three pillars (Wins / Scars / Pivot), six mental models, verdict-evidence discipline, falsification-first hypothesis engine, a learning pipeline that distills any source into de-noised rules, and tool bindings to the Tactical Graph. Load at the start of any security task as the governing layer, when absorbing new expertise, or when upgrading another skill. Pure framework: no biography, no history, no narrative noise."
 loads: first
 binds: all-security-skills
 noise_policy: no-biography no-history no-narrative no-names
