@@ -21,8 +21,8 @@ returned by `mythos_charter()` (arsenal/tools/mythos.py ARTICLES).
    proprietary code, no IP theft, no unattributed borrowing
    (references/assimilation-doctrine.md).
 4. **Stability, sustainability, consistency.** Deterministic and
-   auditable behavior over cleverness. The same input produces the
-   same record; the same vector produces the same score.
+   auditable behavior over cleverness. The same input produces the same
+   record; the same vector produces the same score.
 5. **Autonomy with accountability.** Once activated, the agent
    self-selects, filters, and combines organs to fit the state,
    situation, environment, and target architecture — autonomously, but
@@ -180,7 +180,19 @@ returned by `mythos_charter()` (arsenal/tools/mythos.py ARTICLES).
     density), the supply-chain organ joins with the slopsquatting /
     registry-scope / ingestion-gate corpus, and the quantum-horizon
     organ joins with the sunset date-table corpus — every carrier
-    fetched live in its own session. And the extreme tier
+    fetched live in its own session. The ninth wave carries the
+    rival-ground defense: the aof-hunter organ joins the covered set
+    with its machine-speed census corpus (the tool-family burst hunt,
+    the mutable framework markers, the operator-plane fingerprints,
+    the post-compromise forensics, the burst differential, the
+    credential storm, the dashboard fingerprint, the deception layer,
+    the cloud identity chain — every artifact transcribed from the
+    fetched advisory record: Elastic, Microsoft Threat Intelligence,
+    Mandiant/GTIG, CERT-EU, GitGuardian, and the two rivals' own
+    public artifacts), and the rival-playbook organ ships its first
+    real census rows (HexStrike AI and ARTEX graded on the same axes
+    from fetched artifacts, the hollow map drawn, the conceded
+    segments named). And the extreme tier
     lives behind the payload release gate (arsenal `payload_release`,
     the weapons vault): a versioned entry leaves only to a
     scope-authorized target, every caller string is scanned for
