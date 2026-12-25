@@ -193,7 +193,7 @@ machine-readable form is returned by `mythos_charter()`. Routing form:
    logic — no proprietary code, no IP theft, no unattributed borrowing
    (references/assimilation-doctrine.md).
 4. **Stability, sustainability, consistency (A4).** Deterministic and
-   auditable behavior over cleverness: the same input produces the same
+   auditable behavior over cleverness. The same input produces the same
    record; the same vector produces the same score.
 5. **Autonomy with accountability (A5).** Once activated, the agent
    self-selects, filters, and combines organs to fit the state —
@@ -429,7 +429,8 @@ references/activation.md — the install runbook.
 
 | Load when… | Module |
 | --- | --- |
-| Reading the full binding text of the nineteen articles — drafting doctrine, forging organs, resolving a dispute | references/charter.md |
+| Reading the full binding text of the nineteen articles — drafting doctrine, forging organs, resolving a dispute |
+| references/charter.md |
 | Mapping the full bundle, organ load-when triggers | references/bundle-map.md |
 | Selecting/combining organs autonomously | references/autonomy-protocol.md |
 | Running as a selected organ — behavior, decision, stop rules | references/autonomous-operation.md |
