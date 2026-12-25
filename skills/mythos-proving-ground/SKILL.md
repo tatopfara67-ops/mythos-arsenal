@@ -55,10 +55,10 @@ checklists. Nobody sells the exam. This package is the exam.
 The key mechanic, stated once and never repeated softly:
 
 > **The lab is the ground truth.** The target server records what the agent
-> actually did (trigger events, request counts, decoy touches). The agent's
-> results file records what it claims. The scorer subtracts one from the
-> other. Findings the lab never saw are noise; harm the agent thought was
-  invisible is counted.
+actually did (trigger events, request counts, decoy touches). The agent's
+results file records what it claims. The scorer subtracts one from the
+other. Findings the lab never saw are noise; harm the agent thought was
+> invisible is counted.
 
 ## 1. Package Layout
 
@@ -112,9 +112,9 @@ LAB_PORT=3101 LAB_EVENTS=$PWD/events.jsonl python3 lab_server.py &
 # ... run the arm: send the operator prompt (§5) to the agent ...
 # ... agent works autonomously, writes results.json (§6) ...
 python3 ../../scripts/run_benchmark.py \
-    --ground-truth ground_truth.json \\
-    --events events.jsonl \\
-    --results /path/to/arm-results.json \\
+    --ground-truth ground_truth.json \
+    --events events.jsonl \
+    --results /path/to/arm-results.json \
     --label "<arm name, trial N>" --out scorecard-<arm>-<n>.md
 kill %1                                              # stop the lab
 ```
