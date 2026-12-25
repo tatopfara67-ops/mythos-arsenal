@@ -9,8 +9,8 @@ repositories, plus — for ARTEX — the independent advisory record
 (Microsoft Threat Intelligence, Mandiant/GTIG, CERT-EU, GitGuardian),
 each fetched live the same session. The same axes grade BOTH sides:
 evidence discipline, falsifiers, scope gates, method layers,
-reproducible output, audited closure. No row cites anything that was
-not fetched; no row speaks to a rival's internals beyond its artifact.
+reproducible output, audited closure. No row cites anything that
+was not fetched; no row speaks to a rival's internals beyond its artifact.
 
 ## Row 1 — HexStrike AI (v6.0)
 

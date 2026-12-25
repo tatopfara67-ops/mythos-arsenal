@@ -31,8 +31,8 @@ description: >-
   (references/forge-os.md, the 33rd runtime module on record — the forge
   tier's second): the strategist's decision rules, situation-to-move
   behavior with refusals, the scripting arsenal T1–T3 (the staleness
-  stamper, the hollow-verdict validator, the wording-cap checker), and
-  the rigid run-order S1–S6, plus **The opening ladder** (A18): where the
+  stamper, the hollow-verdict validator, the wording-cap checker), and the
+  rigid run-order S1–S6, plus **The opening ladder** (A18): where the
   campaign's hollows come from — the artifact-reading questions that
   write census rows before any hollow verdict is drafted (rungs write
   census rows, never claims; ranking rationale stated; generation

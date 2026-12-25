@@ -21,8 +21,8 @@ returned by `mythos_charter()` (arsenal/tools/mythos.py ARTICLES).
    proprietary code, no IP theft, no unattributed borrowing
    (references/assimilation-doctrine.md).
 4. **Stability, sustainability, consistency.** Deterministic and
-   auditable behavior over cleverness. The same input produces the
-   same record; the same vector produces the same score.
+   auditable behavior over cleverness. The same input produces the same
+   record; the same vector produces the same score.
 5. **Autonomy with accountability.** Once activated, the agent
    self-selects, filters, and combines organs to fit the state,
    situation, environment, and target architecture — autonomously, but
