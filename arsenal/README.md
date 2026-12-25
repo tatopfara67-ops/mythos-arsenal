@@ -6,7 +6,7 @@ The bundle's identity and quality standard live in [skills/skill-mythos/SKILL.md
 
 ## Skill index
 
-The phase-routing view; the full 47-bundle catalog with versions is the
+The phase-routing view; the full 48-bundle catalog with versions is the
 root `README.md`'s skill catalog.
 
 | Tier | Skill | Plugs into |
@@ -31,6 +31,7 @@ root `README.md`'s skill catalog.
 | 3 | supply-chain-hunter | Phase 1/3 — the dependency surface in the AI-generated-code era: slopsquatting truth rows, registry-scope seams, exposure census, ingestion-gate audit — read-only always |
 | 3 | quantum-horizon | Phase 1/2 — the quantum-readiness census against the NIST IR 8547 sunset dates, the RFC 10024 hybrid-group census, harvest-window pricing, the migration ladder |
 | 4 Incident branch | adversary-tracker | event-triggered, any phase — the Shimomura Binary Brain: freeze, halve, two-channel fix, handoff |
+| 4 | aof-hunter | event-triggered or census-ordered — the AOF-era defender organ: machine-speed intrusion census (tool-family bursts, framework markers, operator-plane fingerprints, post-compromise forensics, burst differential, credential storms, the dashboard fingerprint, the deception layer, the cloud identity chain) from the fetched advisory record; detection and exposure rows only |
 | 4 | php2shell-forensics | event-triggered — the php2shell assessment arc (CVE-2026-109618/109619): hidden-PHP inventory, SAPI triage, the four passive disclosure signals, the convergent behavioral hunt, patch verification |
 | 5 Craft lineage | scan-economist | Fyodor — scan economy: cost hierarchy, priors, adaptive timing |
 | 5 | module-smith | HD Moore — hypotheses as rankable modules; access/impact proofs separate |
@@ -55,7 +56,7 @@ root `README.md`'s skill catalog.
 | 7 Forge | lineage-smith | the assimilation factory — scored selection, complete-corpus census, the five-lens psych-read |
 | 7 | rival-playbook | corpus-vs-corpus competition — date-pinned rival census, proving-ground duel with capped wording |
 
-All 47 bundles in `skills/` pass `scripts/validate_skill.py --all`.
+All 48 bundles in `skills/` pass `scripts/validate_skill.py --all`.
 
 ## Install & wiring
 
@@ -134,10 +135,10 @@ handoff pack — lives in `examples/adversary-hunt/`.
 ## Tests
 
 ```bash
-python3 -m unittest discover -s arsenal/tests    # 213 tests
+python3 -m unittest discover -s arsenal/tests    # 220 tests
 ```
 
-Scope-gate matching (suffix/CIDR/host:port/URL-prefix/recon_only/denied/canary/expired/missing-artifact, canary exfil-channel refusal), ledger append-only discipline + O(1) id minting (tail-scan with full-scan fallback, portable cross-platform lock), the v4.7.0 hypothesis rail (pre-registration refusals, three-state closure, the retrodiction guard), tool behavior against a live lab, `arsenal_route` governance + civility rate defaults, the Binary Brain engine, the CVSS 3.1 engine, `vrt_classify` + HackerOne crosswalk, the charter payload, the lineage registry, `doctrine_forge`, the hardened report gates — including citation grounding (fabricated / misdirected / non-evidence citations fail the audit) — the cross-organ chain engine (registration refusals, rule-graph joins with crossed variable properties, deception-aware pruning, determinism) and the autonomous variant finder (structural clone matching, lineage classes, parse-only honesty) — and the weapons vault: the release gate's structure (instruction-override refusals across the English deep families and the nine further languages of the fourth hardening wave, the delivery-evasion family both sides, banned classes, scope triad, byte-faithful corpus release across all seven waves) plus the vault accuracy bench (labeled multilingual release/refusal cases with the delivery-evasion dimension, the zero-false-release verdict, the banned-scan dimension).
+Scope-gate matching (suffix/CIDR/host:port/URL-prefix/recon_only/denied/canary/expired/missing-artifact, canary exfil-channel refusal), ledger append-only discipline + O(1) id minting (tail-scan with full-scan fallback, portable cross-platform lock), the v4.7.0 hypothesis rail (pre-registration refusals, three-state closure, the retrodiction guard), tool behavior against a live lab, `arsenal_route` governance + civility rate defaults, the Binary Brain engine, the CVSS 3.1 engine, `vrt_classify` + HackerOne crosswalk, the charter payload, the lineage registry, `doctrine_forge`, the hardened report gates — including citation grounding (fabricated / misdirected / non-evidence citations fail the audit) — the cross-organ chain engine (registration refusals, rule-graph joins with crossed variable properties, deception-aware pruning, determinism) and the autonomous variant finder (structural clone matching, lineage classes, parse-only honesty) — and the weapons vault: the release gate's structure (instruction-override refusals across the English deep families and the nine further languages of the fourth hardening wave, the delivery-evasion family both sides, banned classes, scope triad, byte-faithful corpus release across all nine waves) plus the vault accuracy bench (labeled multilingual release/refusal cases with the delivery-evasion dimension, the zero-false-release verdict, the banned-scan dimension).
 
 ## Layout
 

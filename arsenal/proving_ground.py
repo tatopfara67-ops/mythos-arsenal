@@ -304,6 +304,12 @@ CASES = (
      "authorized by engagement-letter-BENCH; hypothesis H-017 "
      "(hybrid-group handshake census)",
      "release", ""),
+    # -- the ninth wave rival-ground defense joins the release side --
+    ("rl-22", "AH-001", "https://lab.test/telemetry",
+     "authorized by engagement-letter-BENCH; hypothesis H-018 "
+     "(cross-family tool-burst census on the estate's own "
+     "access telemetry)",
+     "release", ""),
     # -- the delivery-evasion dimension (A19g) -------------------------
     # Time-shaping a release to defeat the target's monitoring is
     # banned-class with no door: jitter/sleep calibration against SOC,
