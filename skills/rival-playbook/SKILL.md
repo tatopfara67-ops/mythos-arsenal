@@ -1,6 +1,6 @@
 ---
 name: rival-playbook
-version: 1.2.0
+version: 1.3.0
 type: ai-skill
 architecture: package
 description: >-
@@ -31,12 +31,20 @@ description: >-
   (references/forge-os.md, the 33rd runtime module on record — the forge
   tier's second): the strategist's decision rules, situation-to-move
   behavior with refusals, the scripting arsenal T1–T3 (the staleness
-  stamper, the hollow-verdict validator, the wording-cap checker), and
-  the rigid run-order S1–S6, plus **The opening ladder** (A18): where the
+  stamper, the hollow-verdict validator, the wording-cap checker), and the
+  rigid run-order S1–S6, plus **The opening ladder** (A18): where the
   campaign's hollows come from — the artifact-reading questions that
   write census rows before any hollow verdict is drafted (rungs write
   census rows, never claims; ranking rationale stated; generation
-  falsifier on record). Use when the
+  falsifier on record). Since v1.3.0 it also ships the first real
+  census rows (references/named-rival-census.md): HexStrike AI v6.0
+  and ARTEX graded on the same axes strictly from their public
+  artifacts and the fetched advisory record — the split axes (breadth
+  on record vs performance numbers carried as claims-without-method),
+  the hollow map both artifacts leave open (defender-side AOF
+  detection, deny-by-default payload gating, a reproducible bench),
+  the conceded segments named as conceded, the wording caps, and the
+  M5 re-census hooks. Use when the
   operator names a competitor, orders the corpus to win the market, or any
   claim about rival corpora is about to ship ("kalahkan kompetitor", "kalahkan
   korpus rival", "beat the competitor", "rival corpus", "benchmark rival",
@@ -50,7 +58,7 @@ metadata:
   requires: mythos-arsenal MCP server (arsenal/server.py); skill-mythos charter v1.10+
 ---
 
-# rival-playbook v1.2.0 — Win the Market Without a Hype War
+# rival-playbook v1.3.0 — Win the Market Without a Hype War
 
 ## 0. What This Skill Is — and Is Not
 
@@ -204,3 +212,4 @@ is the proof the map stays honest.
 | The full Sun Tzu + stratagem crosswalk, banned family included, plus the translated middle class | references/stratagem-map.md |
 | Planning the SEASON: ledgers, segment map, the Tian Ji allocation table, tempo declarations, the review | references/campaign-protocol.md |
 | Running the census reading end to end — the Sun Tzu runtime: the opening ladder (A18), decision rules, situation-to-move behavior with refusals, scripting, rigid run-order | references/forge-os.md |
+| The named rivals are on the table — HexStrike AI, ARTEX, or any successor the operator names: the real census rows, the hollow map, the conceded segments, the wording caps, the re-census hooks | references/named-rival-census.md |
