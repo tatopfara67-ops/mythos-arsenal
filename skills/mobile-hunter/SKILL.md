@@ -1,6 +1,6 @@
 ---
 name: mobile-hunter
-version: 1.3.0
+version: 1.3.1
 type: ai-skill
 architecture: package
 description: >-
@@ -10,24 +10,13 @@ description: >-
   The shipped binary is treated as a confession read in full before the device
   is ever touched (manifest, exported components, deep links, bundled strings
   and secrets, ghost endpoints), store review and code-signing are treated as
-  hypotheses about attacker effort rather than walls, and every finding lands
-  at a boundary — the API differential behind the app, or the runtime
-  observation on an operator-owned device. Carries the WWH registers (WHAT the
-  mobile attack surface is, WHY each class exists mechanically, HOW it is
-  hunted step by step), the static-before-dynamic ladder, and the evidence law
-  that every claim cites file:line from the artifact. Since v1.1.0 the organ
-  carries the executable method layer (A16) — a mechanical critique of the
-  Miller/Mulliner art's floors (one-shot exploit narratives, dumb mutational
-  fuzzing, the bench-to-field gap unmeasured, reversing as expert narration,
-  demo theater as proof) shipped as protocol M1–M5: the device baseline
-  inventory, coverage-gated harness discipline with budget tables, the crash
-  signature-hash triage protocol, the exploit reliability differential (n ≥ 10
-  with condition lists), and the fleet-gap statement. Use when the target
-  ships a mobile app in scope, when the operator provides an APK/IPA, when
-  mobile-only endpoints or ghost APIs are suspected, or when the operator says
-  to audit the app ("audit APK ini", "uji aplikasi mobile mereka", "cari celah
-  di app-nya", "mobile app testing", "iOS app hunting", "ada endpoint yang
-  cuma app yang manggil").
+  hypotheses about attacker effort rather than walls, and every finding lands at
+  a boundary — the API differential behind the app, or the runtime observation
+  on an operator-owned device. Use when the target ships a mobile app in scope,
+  when the operator provides an APK/IPA, when mobile-only endpoints or ghost
+  APIs are suspected, or when the operator says to audit the app ("audit APK
+  ini", "uji aplikasi mobile mereka", "cari celah di app-nya", "mobile app
+  testing", "iOS app hunting", "ada endpoint yang cuma app yang manggil").
 category: security/deep-technical
 license: MIT
 metadata:
@@ -276,3 +265,21 @@ seed kit fires only inside T4's bounded lab runs).
 | Verifying the Miller/Mulliner lineage and its sources | `references/sources.md` |
 | Grading the published method, running harness budgets, triaging crashes, claiming reliability | `references/method-upgrade.md` |
 | Running the hunt — the Charlie Miller runtime: the opening ladder (A18), thinking rules, situation-to-action behavior, scripting, rigid run-order | references/operator-os.md |
+
+## Description depth (carried from the frontmatter)
+
+The routing description above keeps the organ's role and
+its activation clause; the depth it carried in the
+frontmatter lives here, unchanged.
+
+Carries the WWH registers (WHAT the mobile attack surface is, WHY each class
+exists mechanically, HOW it is hunted step by step), the static-before-dynamic
+ladder, and the evidence law that every claim cites file:line from the
+artifact. Since v1.1.0 the organ carries the executable method layer (A16) — a
+mechanical critique of the Miller/Mulliner art's floors (one-shot exploit
+narratives, dumb mutational fuzzing, the bench-to-field gap unmeasured,
+reversing as expert narration, demo theater as proof) shipped as protocol
+M1–M5: the device baseline inventory, coverage-gated harness discipline with
+budget tables, the crash signature-hash triage protocol, the exploit
+reliability differential (n ≥ 10 with condition lists), and the fleet-gap
+statement.

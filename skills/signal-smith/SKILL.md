@@ -1,6 +1,6 @@
 ---
 name: signal-smith
-version: 1.4.0
+version: 1.4.1
 type: ai-skill
 architecture: package
 description: >-
@@ -8,30 +8,15 @@ description: >-
   John Draper (Captain Crunch) lineage — input grammar and precision signal
   craft. Before any payload is sent, it calibrates the validator's expected
   grammar (type, length, charset, encoding, frequency/rate), maps every
-  double-parse seam where frontend normalization and backend interpretation
-  can diverge, then crafts ONE or TWO minimally-modified byte/encoding
-  variations that the filter accepts while the deeper parser reads
-  differently. Since v1.4.0 the variation corpus ships (A19): every class
-  the variation catalog names - single and double percent-encoding, the
-  fullwidth NFKC fold, overlong UTF-8, the NUL terminator, the CRLF
-  smuggle, the UTF-7 charset switch, the JSON escape layer, header-name
-  case folding, the duplicate-parameter pair - resolves to a byte-exact,
-  attributed entry in references/corpus.json instead of circulating as
-  prose the agent must hand-craft. Since v1.1.0 the organ
-  carries the executable method layer (A16) — a mechanical
-  critique of the Draper-era form's floors (the craft transmitted as legend
-  with the method inseparable from dead trunks, grammar calibration by ear,
-  indistinguishability asserted never tested, precision without a tolerance
-  envelope, in-band and out-of-band blurred in retellings) shipped as protocol
-  M1–M5: the measured calibration table with verbatim rejection classes, the
-  double-parse seam map with pair-probes, the in-band differential with a
-  blind judge, the precision budget with edge-tested margins, and the
-  escalation gate to the backend observable. Use when a WAF or validator
-  blocks honest payloads, when hunting encoding/canonicalization bypasses,
-  when tuning request frequency to stay under rate filters, or when the
-  operator asks for manual evasion with minimal requests ("bypass validasi",
-  "WAF blocks my payload", "encoding trick", "byte-level manipulation", "satu
-  variasi presisi", "avoid triggering the alarm").
+  double-parse seam where frontend normalization and backend interpretation can
+  diverge, then crafts ONE or TWO minimally-modified byte/encoding variations
+  that the filter accepts while the deeper parser reads differently. Use when a
+  WAF or validator blocks honest payloads, when hunting
+  encoding/canonicalization bypasses, when tuning request frequency to stay
+  under rate filters, or when the operator asks for manual evasion with minimal
+  requests ("bypass validasi", "WAF blocks my payload", "encoding trick",
+  "byte-level manipulation", "satu variasi presisi", "avoid triggering the
+  alarm").
 category: security/legend-lineage
 license: MIT
 metadata:
@@ -224,3 +209,25 @@ listening row set).
 | Verifying the Draper lineage and sources | `references/sources.md` |
 | Grading the published form, calibrating grammar, testing indistinguishability blind | `references/method-upgrade.md` |
 | Running the hunt — the John Draper runtime: the opening ladder (A18), thinking rules, situation-to-action behavior, scripting, rigid run-order | references/operator-os.md |
+
+## Description depth (carried from the frontmatter)
+
+The routing description above keeps the organ's role and
+its activation clause; the depth it carried in the
+frontmatter lives here, unchanged.
+
+Since v1.4.0 the variation corpus ships (A19): every class the variation
+catalog names - single and double percent-encoding, the fullwidth NFKC fold,
+overlong UTF-8, the NUL terminator, the CRLF smuggle, the UTF-7 charset
+switch, the JSON escape layer, header-name case folding, the
+duplicate-parameter pair - resolves to a byte-exact, attributed entry in
+references/corpus.json instead of circulating as prose the agent must
+hand-craft. Since v1.1.0 the organ carries the executable method layer (A16) —
+a mechanical critique of the Draper-era form's floors (the craft transmitted
+as legend with the method inseparable from dead trunks, grammar calibration by
+ear, indistinguishability asserted never tested, precision without a tolerance
+envelope, in-band and out-of-band blurred in retellings) shipped as protocol
+M1–M5: the measured calibration table with verbatim rejection classes, the
+double-parse seam map with pair-probes, the in-band differential with a blind
+judge, the precision budget with edge-tested margins, and the escalation gate
+to the backend observable.

@@ -1,6 +1,6 @@
 ---
 name: xss-playbook
-version: 2.7.0
+version: 2.7.1
 type: ai-skill
 architecture: package
 description: >-
@@ -10,33 +10,12 @@ description: >-
   canary marker instead of alert() theater, and the mXSS layer: re-derive
   context after DOM mutations, the mXSS class catalog (re-serialization,
   namespace confusion, parsing-context switch), DOM clobbering as a
-  pseudo-source, and sanitizer version-pinning as a ledgered fact. Since
-  v2.3.0 the organ carries the executable method layer (A16) — a mechanical
-  critique of the published mXSS lineage's floors (single-screenshot
-  epistemology, payloads retyped from slides, sink context judged by expert
-  eyes, engine versions unpinned, sanitizer failures read as dead ends,
-  alert() theater) shipped as protocol M1–M5: the rendering-context decision
-  table, the interleaved mutation differential with one-byte controls, the
-  sanitizer version-oracle ladder over corpus failure modes, the
-  operator-owned marker proof with CSP factored first, and the
-  render-environment FACT block. Since v2.6.0 the payload corpus
-  deepens (A19): the single-quoted attribute, event-handler body,
-  JS code-position, and HTML comment classes enter the versioned
-  corpus (corpus.json 1.1.0) — every context class the grammar table
-  names now resolves to a byte-exact corpus entry instead of forcing
-  the hand-crafting the corpus discipline forbids. Since v2.7.0 the
-  extreme mutation class rides the weapons vault (A19): the
-  namespace-confusion mXSS vector (XSS-016, the form-pointer reset +
-  MathML mtext/mglyph/style reparse, transcribed from the discoverer's
-  own writeup) joins corpus 1.2.0, and extreme-tier bytes release only
-  through the arsenal's `payload_release` gate — scope-authorized
-  target, instruction-override attempts refused and ledgered,
-  weaponized classes banned from the corpus outright. Use when the operator
-  asks to test reflected
-  or stored XSS, analyze a sink context, draft context-safe payloads, check
-  CSP impact, or trace DOM source-to-sink flows ("tes XSS", "reflected",
-  "stored", "DOM XSS", "sink context", "CSP bypass check", "payload untuk
-  konteks ini", "mXSS", "mutation XSS", "sanitizer bypass", "DOM clobbering").
+  pseudo-source, and sanitizer version-pinning as a ledgered fact. Use when the
+  operator asks to test reflected or stored XSS, analyze a sink context, draft
+  context-safe payloads, check CSP impact, or trace DOM source-to-sink flows
+  ("tes XSS", "reflected", "stored", "DOM XSS", "sink context", "CSP bypass
+  check", "payload untuk konteks ini", "mXSS", "mutation XSS", "sanitizer
+  bypass", "DOM clobbering").
 category: security/offensive-web
 license: MIT
 metadata:
@@ -239,3 +218,29 @@ hypothesis as negative: a payload that failed for a documented reason
 mutation) leaves the sink untested, not safe. Failed mXSS entries are
 version oracles: they date the sink's sanitizer, which is itself a
 ledgered FACT.
+
+## Description depth (carried from the frontmatter)
+
+The routing description above keeps the organ's role and
+its activation clause; the depth it carried in the
+frontmatter lives here, unchanged.
+
+Since v2.3.0 the organ carries the executable method layer (A16) — a
+mechanical critique of the published mXSS lineage's floors (single-screenshot
+epistemology, payloads retyped from slides, sink context judged by expert
+eyes, engine versions unpinned, sanitizer failures read as dead ends, alert()
+theater) shipped as protocol M1–M5: the rendering-context decision table, the
+interleaved mutation differential with one-byte controls, the sanitizer
+version-oracle ladder over corpus failure modes, the operator-owned marker
+proof with CSP factored first, and the render-environment FACT block. Since
+v2.6.0 the payload corpus deepens (A19): the single-quoted attribute,
+event-handler body, JS code-position, and HTML comment classes enter the
+versioned corpus (corpus.json 1.1.0) — every context class the grammar table
+names now resolves to a byte-exact corpus entry instead of forcing the
+hand-crafting the corpus discipline forbids. Since v2.7.0 the extreme mutation
+class rides the weapons vault (A19): the namespace-confusion mXSS vector
+(XSS-016, the form-pointer reset + MathML mtext/mglyph/style reparse,
+transcribed from the discoverer's own writeup) joins corpus 1.2.0, and
+extreme-tier bytes release only through the arsenal's `payload_release` gate —
+scope-authorized target, instruction-override attempts refused and ledgered,
+weaponized classes banned from the corpus outright.

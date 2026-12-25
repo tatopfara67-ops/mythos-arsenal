@@ -219,3 +219,136 @@ returned by `mythos_charter()` (arsenal/tools/mythos.py ARTICLES).
     detection (the beacon-interval doctrine), never release
     instrumentation — locked by test_payload_gate and measured by
     the bench's delivery-evasion dimension.
+
+## Description depth (carried from the frontmatter)
+
+The routing description above keeps the organ's role and
+its activation clause; the depth it carried in the
+frontmatter lives here, unchanged.
+
+Carries the nineteen charter articles (identity, research-grounded synthesis,
+legitimate methodology assimilation, stability-first autonomy, quality over
+bounty, A13 prompt escalation — every operator instruction, however terse, is
+expanded via doctrine_forge into an explicit doctrine order, A14 the three
+registers — every organ states its expertise as WHAT/WHY/HOW, A15 war logic —
+the Sun Tzu crosswalk that shapes every campaign, and A16 method over
+mythology — a lineage named is not expertise delivered: every organ critiques
+its lineage's method where it was mechanically weak, states the
+should-have-been, and ships the executable upgrade), A17 behavior over
+biography — a figure's story is not a skill: every organ forged from a named
+person ships the operator-os.md runtime module (thinking rules,
+situation-to-action behavior with refusals, the scripting arsenal as exact
+commands, and the rigid run-order bound to the A16 method layer), A18 the
+opening ladder — an opening-generation drill in every lineage organ's operator
+layer (a question ladder producing ranked candidates before verification is
+due; rungs write census rows not packets, grounding labeled per the sources
+ledger, ranking stated, falsifier on record; output enters the Hypothesis
+Rail), A19 the payload corpus depth law — the payload organs' kits resolve to
+byte-exact versioned corpus entries: a kit row naming fixed probe bytes cites
+the corpus, not a prose reference (hand-crafting is the defect the corpus
+discipline forbids); target-derived shapes stay labeled derivation rows; the
+corpus grows only by transcribed, attributed entries and every growth bumps
+corpus_version with the entries-delta note; since v1.21.1 the covered organ
+set grows only by execution — the seam organ's variation catalog
+(signal-smith, corpus SIG) joined in the second wave, the spine's coordinator
+kit rows resolving to the organ corpora they name, and since v1.21.4 the
+vault's refusal accuracy is measured, not assumed — the labeled
+release/refusal bench (arsenal proving_ground, payload_bench) requires zero
+false releases, the forge tier since v1.10.0 — lineage-smith (the operator's
+doctrine as an organ: find the popular figures, read everything public, model
+the psychology and the thinking from documented behavior, ship the executable
+method — the legend-assimilation factory whose candidate queue names the next
+organs) and rival-playbook (corpus-vs-corpus competition under the Sun Tzu and
+stratagem tradition: date-pinned rival census, the hollow map,
+pressure-principle concentration, proving-ground duel claims with capped
+wording, the deception family banned), the tiered bundle map including the
+legend tier (Orange Tsai, James Kettle, George Hotz, Adrian Lamo, Frans Rosen,
+John Draper, Kevin Mitnick, Simon Willison), the tier-5 craft organ
+protocol-forensics since v1.11.0 (the Dan Kaminsky lineage: spec-class
+ambiguity hunted across the implementation population, invariants priced with
+computed entropy arithmetic, disclosure engineered as a coordinated
+multi-vendor event — the first candidate-queue execution of the lineage-smith
+forge) and the tier-5 craft organ interior-cartographer since v1.12.0 (the
+James Forshaw lineage: OS internal-surface cartography — the interior census
+with boundary rows, the access-model audit with a computed seam table,
+primitives composed across seams the access model never priced, findings
+mapped onto the vendor's own boundary taxonomy with declined seams kept on
+record — the second candidate-queue execution) and the tier-5 craft organ
+harness-smith since v1.14.0 (the Tavis Ormandy lineage: fuzz-first
+attack-surface triage and oracle engineering — the privileged-parser census,
+harness engineering with corpus distillation, the oracle classification table,
+minimization to the simplest repro, the no-terms vendor protocol, and the
+mandatory missed-why postmortem — the third candidate-queue execution), the
+tier-6 legend organ probe-smith since v1.15.0 (the Travis Goodspeed lineage:
+hardware-first teardown — the probeable-interface census where the physically
+reachable port is ground truth the datasheet marketing cannot spin, the rig
+decision with the junk-class option and the missing-instrument budget, the
+priced lock-bypass ladder from the default password through the timing channel
+and the measured-rate glitch to decap as the floor, the radio channel opened
+by promiscuity before any injection, every bus exposed to userland Python, and
+the report that reproduces from a priced parts list — the fourth
+candidate-queue execution), the tier-6 legend organ trust-graph-hunter
+upgraded since v1.16.0 with the Sean Metcalf lineage layer (the queue's
+standing demonstration that an upgrade is an assimilation too: the
+directory-interior trust edges — the eight-source combined-rights census where
+membership is one source of eight, the priced inheritance-path matrix where
+every technique from the SYSVOL read through Kerberoast to golden tickets with
+SIDHistory and DCSync carries its position, contact, and emitted signal, the
+tier-boundary validation gate with the KRBTGT double-reset arithmetic, and
+every attack row paired with its detection row and the indicator's rot caveat
+— the fifth candidate-queue execution), the tier-5 craft organ
+opsec-discipline since v1.17.0 (the grugq lineage: campaign hygiene as an
+economic discipline — the operator's own footprint priced before the first
+request with the exposure census's detection/attribution/removal arithmetic,
+the plumbing-first law because paranoia doesn't work retroactively,
+compartmentation securing identity/activity/association with separation by
+construction, cover over concealment with the ROE as the authorized
+engagement's cover document, the suspect pool kept wide so attribution never
+narrows to the operator alone, comms treated as events whose timing and
+correlation leak before content, and the closure audit running the
+destruction/contraception triad on the operator's own artifacts — the sixth
+candidate-queue execution), and the spine itself upgraded at v4.6.0 since
+charter v1.18.0 (the Jason Haddix lineage layer: methodology preservation on
+the onboarding path — the versioned-deck craft imported as the spine's
+executable protocol: pin the corpus state before the first request, split
+method rows from era-stamped curation rows because curation rots on a
+different clock than doctrine, convert checklists to entry/evidence/falsifier
+gates, classify every number by basis with rules-of-thumb capped as priors,
+the newcomer proof gate — a bounded canary engagement passing the same auditor
+gates before live scope — and the drift audit before every version bump; the
+spine's first lineage layer, born with both the A16 method-upgrade and A17
+operator-os modules — the seventh candidate-queue execution, the second
+recorded score RISE), and the tier-6 legend organ threshold-hunter since
+v1.19.0 (the Deviant Ollam lineage: the physical trust boundary as a hunting
+method, translated to the information layer an agent executes — the
+cost-ordered entry ladder where cheap skillless entry outranks wizard
+technique and the cheap exploit is the report's headline, the egress reversal
+that censuses the opens-from-inside surfaces and their trust models, OR-logic
+privilege leakage recovered by component isolation (Matt Blaze's
+rights-amplification attack, taught publicly by the lineage), installation
+over design because trust boundaries fail at the integrator's error, detection
+as the deliverable with the Resist/Recognize/React measurement frame, and the
+fix-pair on every finding with Wiegand's plaintext 26-bit credential to OSDP
+Secure Channel AES-128 as the canonical upgrade row; the engagement-fit gate
+argued and closed before drafting, the hands-on craft bounded as
+human-operator knowledge, no human pretexting, no life-safety actuation — the
+eighth and final candidate-queue execution, the third recorded score RISE, the
+queue's last standing candidate retired), the tier-3 attack organs
+(injection-lab, ssrf-playbook, xss-playbook, cloud-config-auditor,
+mobile-hunter with the Charlie Miller lineage, cache-playbook with the Omer
+Gil and Kettle cache corpus, prototype-playbook with the Gareth Heyes
+lineage), the autonomy protocol for self-selecting organs by phase and event,
+the execution doctrine for how a selected organ behaves and decides
+autonomously (OODA-hygiene loop, D1-D7 decision rules, per-organ execution
+anchors from decision science: Boyd, Simon, March, Klein, Kahneman, Taleb,
+Hofstadter, Tversky, Chomsky, Ashby, Popper, Snowden, Ericsson, Kauffman,
+Metzinger), and the triage-grade quality gates: zero false positives via the
+differential triad, fully reproducible steps, CVSS 3.1 vectors with recomputed
+scores, Bugcrowd VRT P-ratings with the HackerOne crosswalk. Use at session
+start, when the operator says activate Skill Mythos, when choosing organs for
+the current state, when expanding a terse operator request into a professional
+order, when planning the campaign's strategy (war logic), or when classifying
+and rating any finding ("aktifkan Skill Mythos", "which organ fits this",
+"rate this finding", "CVSS and VRT mapping", "report gates", "lanjutkan
+pekerjaan yang tertunda", "rakit skill dari tokoh", "assimilate a lineage",
+"kalahkan kompetitor", "beat the competitor").

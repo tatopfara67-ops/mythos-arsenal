@@ -1,47 +1,22 @@
 ---
 name: trust-graph-hunter
-version: 1.4.0
+version: 1.4.1
 type: ai-skill
 architecture: package
 description: >-
   Legend-tier organ (Tier B — The Human & Signal Manipulators) built from the
   Kevin Mitnick lineage, translated to systems — context deception and
-  trust-graph auditing — upgraded at v1.3.0 with the Sean Metcalf lineage
-  layer: the DIRECTORY-INTERIOR trust edges (Active Directory and LDAP-analog
-  estates). Enumerates the trust edges between components (what each boundary
-  trusts: IP allowlists, Referer/Origin checks, internal headers, webhook
-  signatures, server-to-server tokens, shared secrets) and inside the
-  directory (membership nesting, ACL delegation, SIDHistory, GPO rights,
-  credential-cache LSASS/ntds.dit edges, Kerberos protocol keys), draws the
-  one trust graph across the estate, then pre-registers deception hypotheses
-  — can the context a system trusts be FORGED from outside it — and prices
-  every directory inheritance path (golden/silver ticket, DCSync, Kerberoast,
-  the credential shuffle) by precondition, contact, and detection signal.
-  Since v1.1.0 the organ carries the executable method layer (A16) — a
-  mechanical critique of the source material's floors as translated (trust
-  edges narrated per-vignette and never assembled into a graph, forgery
-  demonstrated without a differential against absent or legitimate context,
-  no completeness accounting, third-party humans as instruments in the source
-  practice, no falsifier anywhere) shipped as protocol M1–M5: the edge
-  protocol with observed-behavior evidence, the three-condition context
-  differential, the census gate that forbids claims on gapped boundaries, the
-  operator-owned identity law, and the mechanical ethics gate. Since v1.3.0
-  the method layer extends with the Metcalf critique (techniques stated
-  per-post but never assembled into one priced path graph; the attacker's
-  starting position never a formal census step; mitigations as prose, never
-  a mechanical checklist; detection shipped apart from the attack row) and
-  protocol M6–M9: the eight-source directory-edge census, the priced
-  inheritance-path matrix, the tier-boundary validation gate with the KRBTGT
-  double-reset arithmetic, and the paired detection row with its rot caveat.
+  trust-graph auditing — upgraded at v1.3.0 with the Sean Metcalf lineage layer:
+  the DIRECTORY-INTERIOR trust edges (Active Directory and LDAP-analog estates).
   Use when auditing trust between a main server and third-party APIs, when
   hunting internal-header spoofing, webhook signature bypass, referer-based
-  authorization, SSRF-as-trust-confusion, server-to-server privilege
-  escalation, or the directory interior — AD attack paths, privileged-group
-  mapping, Kerberos ticket trust, DCSync rights, tiered-administration
-  validation ("trust relationship", "context deception", "internal header
-  spoof", "webhook signature bypass", "hubungan antar sistem", "privilege
-  escalation via trust", "AD attack path", "who is really Domain Admin",
-  "golden ticket", "kerberoast", "DCSync", "tier model", "admin SD holder").
+  authorization, SSRF-as-trust-confusion, server-to-server privilege escalation,
+  or the directory interior — AD attack paths, privileged-group mapping,
+  Kerberos ticket trust, DCSync rights, tiered-administration validation ("trust
+  relationship", "context deception", "internal header spoof", "webhook
+  signature bypass", "hubungan antar sistem", "privilege escalation via trust",
+  "AD attack path", "who is really Domain Admin", "golden ticket", "kerberoast",
+  "DCSync", "tier model", "admin SD holder").
 category: security/legend-lineage
 license: MIT
 metadata:
@@ -355,3 +330,34 @@ the pinned desk row set).
 | Verifying the Metcalf census and the attribution ledger | `references/sources.md` (the Metcalf layer section) |
 | Grading the source translation, enumerating edges, running the context differential | `references/method-upgrade.md` |
 | Running the hunt — the Mitnick + Metcalf runtime: the opening ladder (A18), thinking rules, situation-to-action behavior, scripting, rigid run-order | references/operator-os.md |
+
+## Description depth (carried from the frontmatter)
+
+The routing description above keeps the organ's role and
+its activation clause; the depth it carried in the
+frontmatter lives here, unchanged.
+
+Enumerates the trust edges between components (what each boundary trusts: IP
+allowlists, Referer/Origin checks, internal headers, webhook signatures,
+server-to-server tokens, shared secrets) and inside the directory (membership
+nesting, ACL delegation, SIDHistory, GPO rights, credential-cache
+LSASS/ntds.dit edges, Kerberos protocol keys), draws the one trust graph
+across the estate, then pre-registers deception hypotheses — can the context a
+system trusts be FORGED from outside it — and prices every directory
+inheritance path (golden/silver ticket, DCSync, Kerberoast, the credential
+shuffle) by precondition, contact, and detection signal. Since v1.1.0 the
+organ carries the executable method layer (A16) — a mechanical critique of the
+source material's floors as translated (trust edges narrated per-vignette and
+never assembled into a graph, forgery demonstrated without a differential
+against absent or legitimate context, no completeness accounting, third-party
+humans as instruments in the source practice, no falsifier anywhere) shipped
+as protocol M1–M5: the edge protocol with observed-behavior evidence, the
+three-condition context differential, the census gate that forbids claims on
+gapped boundaries, the operator-owned identity law, and the mechanical ethics
+gate. Since v1.3.0 the method layer extends with the Metcalf critique
+(techniques stated per-post but never assembled into one priced path graph;
+the attacker's starting position never a formal census step; mitigations as
+prose, never a mechanical checklist; detection shipped apart from the attack
+row) and protocol M6–M9: the eight-source directory-edge census, the priced
+inheritance-path matrix, the tier-boundary validation gate with the KRBTGT
+double-reset arithmetic, and the paired detection row with its rot caveat.

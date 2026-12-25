@@ -1,39 +1,21 @@
 ---
 name: desync-hunter
-version: 1.7.0
+version: 1.7.1
 type: ai-skill
 architecture: package
 description: >-
-  Legend-tier organ (Tier S — the Logic Architects) built from the James
-  Kettle / PortSwigger lineage — protocol & specification asymmetry analysis.
-  Treats every protocol specification as a hypothesis, inventories the parsing
-  chain (CDN/WAF/HTTP2-terminator/backend), and hunts the disagreements
-  between front-end and back-end parsers via manually-crafted ambiguous
-  requests (CL/TE conflicts, header-name oddities, absolute-form, obs-fold),
-  confirmed by time-based and response-class differentials with raw bytes as
-  artifacts. Since v1.3.0 the organ carries the executable method layer (A16):
-  a mechanical critique of the published art's floors (Burp-centric delivery,
-  probe-first map-later, timing-oracle habit, single-shot narrative, borrowed
-  victims) and their fixes as protocol M1–M4 — the CHAINMAP record schema with
-  per-hop version evidence, the parser-pair × ambiguity-class selection
-  matrix, the interleaved differential confirmation rule (n ≥ 5,
-  response-class buckets, control with one restoring byte), and the escalation
-  ladder with canary-marked operator-owned victims and a mandatory ceiling
-  statement. Since v1.6.0 the payload corpus deepens (A19): the
-  header-name oddity set, the obs-fold class, and the absolute-form
-  request line enter the versioned corpus (corpus.json 1.1.0) — the
-  catalog's name-borne, fold-borne, and line-borne classes now resolve
-  to byte-exact entries instead of shapes-only rows. Since v1.7.0 the
-  extreme tier rides the weapons vault (A19e): the H2.TE downgrade
-  form (DS-013) and the 0.CL desync opened by the early-response
-  gadget (DS-014) join corpus 1.2.0 — extreme-tier bytes release only
-  through the arsenal's `payload_release` gate: instruction-override
-  attempts refused and ledgered, weaponized classes banned from the
-  corpus outright, one scope-authorized target per call. Use when testing without a scanner against proxy chains, when
-  hunting request smuggling or desync, when documentation says the system
-  works one way and you need to force input the other way, or when classifying
-  parser asymmetries ("request smuggling", "CL.TE", "desync", "protocol
-  asymmetry", "parser differential", "manipulasi HTTP header", "smuggling").
+  Legend-tier organ (Tier S — the Logic Architects) built from the James Kettle
+  / PortSwigger lineage — protocol & specification asymmetry analysis. Treats
+  every protocol specification as a hypothesis, inventories the parsing chain
+  (CDN/WAF/HTTP2-terminator/backend), and hunts the disagreements between
+  front-end and back-end parsers via manually-crafted ambiguous requests (CL/TE
+  conflicts, header-name oddities, absolute-form, obs-fold), confirmed by
+  time-based and response-class differentials with raw bytes as artifacts. Use
+  when testing without a scanner against proxy chains, when hunting request
+  smuggling or desync, when documentation says the system works one way and you
+  need to force input the other way, or when classifying parser asymmetries
+  ("request smuggling", "CL.TE", "desync", "protocol asymmetry", "parser
+  differential", "manipulasi HTTP header", "smuggling").
 category: security/legend-lineage
 license: MIT
 metadata:
@@ -276,3 +258,28 @@ primary source and its **failure modes** — read them before closing any
 hypothesis as negative: a probe that failed for a documented reason
 (intermediary re-framing, per-request connections, refusal posture)
 leaves the seam untested, not disproven.
+
+## Description depth (carried from the frontmatter)
+
+The routing description above keeps the organ's role and
+its activation clause; the depth it carried in the
+frontmatter lives here, unchanged.
+
+Since v1.3.0 the organ carries the executable method layer (A16): a mechanical
+critique of the published art's floors (Burp-centric delivery, probe-first
+map-later, timing-oracle habit, single-shot narrative, borrowed victims) and
+their fixes as protocol M1–M4 — the CHAINMAP record schema with per-hop
+version evidence, the parser-pair × ambiguity-class selection matrix, the
+interleaved differential confirmation rule (n ≥ 5, response-class buckets,
+control with one restoring byte), and the escalation ladder with canary-marked
+operator-owned victims and a mandatory ceiling statement. Since v1.6.0 the
+payload corpus deepens (A19): the header-name oddity set, the obs-fold class,
+and the absolute-form request line enter the versioned corpus (corpus.json
+1.1.0) — the catalog's name-borne, fold-borne, and line-borne classes now
+resolve to byte-exact entries instead of shapes-only rows. Since v1.7.0 the
+extreme tier rides the weapons vault (A19e): the H2.TE downgrade form (DS-013)
+and the 0.CL desync opened by the early-response gadget (DS-014) join corpus
+1.2.0 — extreme-tier bytes release only through the arsenal's
+`payload_release` gate: instruction-override attempts refused and ledgered,
+weaponized classes banned from the corpus outright, one scope-authorized
+target per call.

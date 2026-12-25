@@ -1,44 +1,22 @@
 ---
 name: harness-smith
-version: 1.1.0
+version: 1.1.1
 type: ai-skill
 architecture: package
 description: >-
-  Craft-lineage organ forged from Tavis Ormandy (Google Project Zero /
-  Information Security Engineering; the 2011 corpus-distillation
-  tradition, the Symantec enterprise-endpoint disclosures 2016, the
-  Windows Defender engine bugs 2017, the MSCTF rabbit-hole 2019, the
-  NSS "BigSig" postmortem 2021, the Zenbleed CPU research 2023) —
-  fuzz-first attack-surface triage and oracle engineering. The
-  doctrine: the juiciest target class is software that parses the
-  LEAST trusted input at the HIGHEST privilege — antivirus unpackers
-  loaded into the kernel, signature engines on every endpoint, crypto
-  parsers in every browser, undocumented IPC protocols in legacy OS
-  code. The organ ships with its method layer born in (A16): a
-  mechanical critique of the published Ormandy art — the
-  target-selection instinct never stated as a census rule, the
-  instruments announced but shipped late, the method scattered across
-  postmortems rather than one protocol, the disclosure cadence never
-  written as a decision table, the missed-why postmortem exceptional
-  rather than routine — and the replacement protocol M1–M6: the
-  privileged-parser census with its boundary against feedback-fuzzer
-  and scan-economist, harness engineering with corpus distillation and
-  the missing-tool decision, oracle design with the classification
-  table (crash / state-diff / serialized), minimization to the
-  simplest repro, the public reproducible report with the no-terms
-  vendor protocol, and the missed-why postmortem with its residual
-  register. Born under charter v1.13+, it also ships its operator
-  runtime (A17): the thinking rules, situation-to-action behavior,
-  scripting arsenal, and rigid run-order characteristic of the
-  lineage. Use when choosing where to point fuzzing effort by attack
-  surface rather than habit; when a harness or oracle must be
-  engineered for a parser target; when a finding must be minimized to
-  its simplest reproducible form; or when a report must ship publicly
-  without agreeing to vendor terms ("privileged parser", "attack
-  surface triage", "fuzz-first", "oracle design", "harness
-  engineering", "corpus distillation", "serialized oracle", "bug
-  postmortem", "seleksi target fuzzing", "parser berprivilege",
-  "rekayasa oracle").
+  Craft-lineage organ forged from Tavis Ormandy — fuzz-first attack-surface
+  triage and oracle engineering. The doctrine: the juiciest target class is
+  software that parses the LEAST trusted input at the HIGHEST privilege —
+  antivirus unpackers loaded into the kernel, signature engines on every
+  endpoint, crypto parsers in every browser, undocumented IPC protocols in
+  legacy OS code. Use when choosing where to point fuzzing effort by attack
+  surface rather than habit; when a harness or oracle must be engineered for a
+  parser target; when a finding must be minimized to its simplest reproducible
+  form; or when a report must ship publicly without agreeing to vendor terms
+  ("privileged parser", "attack surface triage", "fuzz-first", "oracle design",
+  "harness engineering", "corpus distillation", "serialized oracle", "bug
+  postmortem", "seleksi target fuzzing", "parser berprivilege", "rekayasa
+  oracle").
 category: security/craft-lineage
 license: MIT
 metadata:
@@ -254,3 +232,28 @@ parser-census kit is the pinned desk row set).
 | Running the full hunt end to end (census schema, harness gates, oracle classification, minimization, postmortem) | references/method-upgrade.md |
 | Running the hunt — the Ormandy runtime: the opening ladder (A18), thinking rules, situation-to-action behavior, scripting, rigid run-order | references/operator-os.md |
 | Checking what was actually read; the census, read ledger, psych-read evidence | references/sources.md |
+
+## Description depth (carried from the frontmatter)
+
+The routing description above keeps the organ's role and
+its activation clause; the depth it carried in the
+frontmatter lives here, unchanged.
+
+(Google Project Zero / Information Security Engineering; the 2011
+corpus-distillation tradition, the Symantec enterprise-endpoint disclosures
+2016, the Windows Defender engine bugs 2017, the MSCTF rabbit-hole 2019, the
+NSS "BigSig" postmortem 2021, the Zenbleed CPU research 2023) The organ ships
+with its method layer born in (A16): a mechanical critique of the published
+Ormandy art — the target-selection instinct never stated as a census rule, the
+instruments announced but shipped late, the method scattered across
+postmortems rather than one protocol, the disclosure cadence never written as
+a decision table, the missed-why postmortem exceptional rather than routine —
+and the replacement protocol M1–M6: the privileged-parser census with its
+boundary against feedback-fuzzer and scan-economist, harness engineering with
+corpus distillation and the missing-tool decision, oracle design with the
+classification table (crash / state-diff / serialized), minimization to the
+simplest repro, the public reproducible report with the no-terms vendor
+protocol, and the missed-why postmortem with its residual register. Born under
+charter v1.13+, it also ships its operator runtime (A17): the thinking rules,
+situation-to-action behavior, scripting arsenal, and rigid run-order
+characteristic of the lineage.

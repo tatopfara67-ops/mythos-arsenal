@@ -1,39 +1,22 @@
 ---
 name: interior-cartographer
-version: 1.2.0
+version: 1.2.1
 type: ai-skill
 architecture: package
 description: >-
-  Craft-lineage organ forged from James Forshaw (Google Project Zero; listed
-  #1 researcher for MSRC; Pwn2Own and Microsoft Mitigation Bypass bounty
-  winner — the program's first 100,000 dollar payout, 2013; author of
-  Attacking Network Protocols, 2017, and Windows Security Internals, 2024) —
-  OS internal-surface cartography. The OS interior is treated as perimeter:
-  once low-privileged code runs, every local interface — RPC endpoints, ALPC
-  ports, COM activation objects, services and their binary paths, the
-  registry, the object-manager namespace — is a mappable, reviewable attack
-  surface, and the census IS the research. The organ ships with its method
-  layer born in (A16): a mechanical critique of the published Forshaw art —
-  the census embodied in tools rather than a numbered procedure, the
-  boundary taxonomy argued per-issue in prose, the tool-surface growth left
-  unmeasured, composition knowledge scattered across posts and issue
-  threads, declined findings living in threads instead of a register, and
-  books that teach humans rather than agents — and the replacement protocol
-  M1–M6: the interior census with its boundary argument against
-  api-surface-mapper and surface-cartographer, the access-model audit with
-  the computed ACCESS_MASK budget and the seam table, the primitive
-  inventory with the availability matrix (3 of 4 documented link types
-  user-creatable), the composition hunt with one variable per step, the
-  boundary report mapped onto the vendor's own taxonomy with declined seams
-  filed as residual risk, and the post-fix census regression. Use when a
-  foothold exists on an OS-class target and the local attack surface is
-  unmapped; when a local elevation chain must be argued against the vendor's
-  boundary taxonomy; when interior interface classes must be enumerated as a
-  census before any attack; or when a declined seam must stay on record
-  ("interior attack surface", "local attack surface census", "trust boundary
-  mapping", "uncovered seam", "RPC enumeration", "primitive composition",
-  "peta permukaan internal", "enumerasi interior OS", "batas kepercayaan
-  vendor", "rantai primitif lokal").
+  Craft-lineage organ forged from James Forshaw — OS internal-surface
+  cartography. The OS interior is treated as perimeter: once low-privileged code
+  runs, every local interface — RPC endpoints, ALPC ports, COM activation
+  objects, services and their binary paths, the registry, the object-manager
+  namespace — is a mappable, reviewable attack surface, and the census IS the
+  research. Use when a foothold exists on an OS-class target and the local
+  attack surface is unmapped; when a local elevation chain must be argued
+  against the vendor's boundary taxonomy; when interior interface classes must
+  be enumerated as a census before any attack; or when a declined seam must stay
+  on record ("interior attack surface", "local attack surface census", "trust
+  boundary mapping", "uncovered seam", "RPC enumeration", "primitive
+  composition", "peta permukaan internal", "enumerasi interior OS", "batas
+  kepercayaan vendor", "rantai primitif lokal").
 category: security/craft-lineage
 license: MIT
 metadata:
@@ -245,3 +228,26 @@ recomputes the documented constants per engagement).
 | Grading the lineage, running M1–M6, holding the thresholds | references/method-upgrade.md |
 | Running the hunt — the James Forshaw runtime: the opening ladder (A18), thinking rules, situation-to-action behavior, scripting, rigid run-order | references/operator-os.md |
 | Checking what was actually consulted; the census, read ledger, psych-read evidence | references/sources.md |
+
+## Description depth (carried from the frontmatter)
+
+The routing description above keeps the organ's role and
+its activation clause; the depth it carried in the
+frontmatter lives here, unchanged.
+
+(Google Project Zero; listed #1 researcher for MSRC; Pwn2Own and Microsoft
+Mitigation Bypass bounty winner — the program's first 100,000 dollar payout,
+2013; author of Attacking Network Protocols, 2017, and Windows Security
+Internals, 2024) The organ ships with its method layer born in (A16): a
+mechanical critique of the published Forshaw art — the census embodied in
+tools rather than a numbered procedure, the boundary taxonomy argued per-issue
+in prose, the tool-surface growth left unmeasured, composition knowledge
+scattered across posts and issue threads, declined findings living in threads
+instead of a register, and books that teach humans rather than agents — and
+the replacement protocol M1–M6: the interior census with its boundary argument
+against api-surface-mapper and surface-cartographer, the access-model audit
+with the computed ACCESS_MASK budget and the seam table, the primitive
+inventory with the availability matrix (3 of 4 documented link types
+user-creatable), the composition hunt with one variable per step, the boundary
+report mapped onto the vendor's own taxonomy with declined seams filed as
+residual risk, and the post-fix census regression.

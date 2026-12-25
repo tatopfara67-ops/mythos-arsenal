@@ -178,3 +178,56 @@ an anchor earns its row.
   operator). The finding registry is to the chain engine what the
   evidence ledger is to the report: the shared state organs write so
   other organs can read.
+
+## 8. The regression guard — phase lock, re-derivation, over-engineering tripwires
+
+The most expensive agent failure in a long engagement is not the
+wrong probe — it is the RE-RUN: phase-4 impact work re-reasoning
+phase-1 recon from zero because the context that carried it decayed
+(Lost in the Middle, §1). The guard is mechanical, not aspirational:
+
+**Phase lock.** A phase closes with its numbers-at-exit summary in
+the ledger (CLAUDE.md non-negotiable 5). That record IS the phase's
+verdict. Every later phase CITES it (R-NNN); none re-derives it.
+Re-running a closed phase's reasoning without a fired reopen gate is
+the named defect **PHASE REGRESSION** — the observation note that
+catches one says so, cites the closed record, and continues.
+
+**Reopen gates (exhaustive — anything else is regression):**
+
+1. scope.csv changed (new rows, new classes, expiries);
+2. the closed phase's own summary flagged a coverage gap that now
+   matters;
+3. a CONFIRMED finding contradicts the closed record;
+4. the operator instructs it (an A13 forged order).
+
+No gate fired, no re-derivation. A hunch is not a gate.
+
+**Session resume.** A resumed session reads state BEFORE it reasons:
+session.json `next_action`, `ledger_summary`, `hypothesis_list` open
+set — then the first plan note cites them and the work continues from
+the recorded front. Session startup never re-enters phase 1 for work
+the ledger already holds; the ledger, not the conversation, is the
+engagement's memory. Context exhaustion is a pause (34.8), never a
+restart.
+
+**Step-level form.** Reasoning twice about a question whose answer
+sits in a record is the same defect at step scale: cite R-NNN and
+move. Two thoughts about one unanswered question is a hypothesis
+forming; two thoughts about an answered one is a loop.
+
+**Over-engineering tripwires** (the complement — knowing when NOT to
+build):
+
+1. A new tool, protocol, or abstraction needs a named failure that
+   already occurred or a gate that already exists; "would be nice" is
+   not a reason (Kauffman's adjacent possible, §5 — doctrine composes
+   neighboring existing ones, never speculative leaps).
+2. A plan that grows a step's variables beyond the driver's grammar
+   splits the step; it never elaborates it (Illusion of Thinking —
+   chains collapse past the threshold, §1).
+3. A refinement that does not change the next action is not a
+   refinement; it is latency wearing a work uniform.
+4. The queue is the answer to both victory and confusion: after a
+   hit or a stall, the next queued item (34.8) moves — not a re-plan
+   of the whole campaign.

@@ -253,6 +253,55 @@ class TestMythosCharter(unittest.TestCase):
         self.assertIn("fake, canned, or guardrail-generated",
                       rows["orchestrator-deception-hunter"]["triggers"])
 
+    def test_skill_descriptions_stay_routable(self):
+        """The routing-tax lock: every installed SKILL.md description
+        lands in [40, 1024] chars. The routing-tax repair found 44/48
+        descriptions past 1024 chars (96,706 chars, ~24k tokens of
+        always-loaded context) with the activation clause buried
+        thousands of characters in — trigger-matching degrades and
+        host agents pay the tax on every session. Depth belongs in
+        the body (the 'Description depth' carryover sections), never
+        in the frontmatter."""
+        import yaml as _yaml
+        skills_root = os.path.join(_TREE_ROOT, "skills")
+        worst = []
+        for entry in sorted(os.listdir(skills_root)):
+            skill_md = os.path.join(skills_root, entry, "SKILL.md")
+            if not os.path.isfile(skill_md):
+                continue
+            with open(skill_md, encoding="utf-8") as fh:
+                raw = fh.read()
+            m = re.match(r"^---\n(.*?)\n---", raw, re.S)
+            self.assertIsNotNone(m, entry)
+            fm = _yaml.safe_load(m.group(1)) or {}
+            desc = str(fm.get("description") or "").strip()
+            self.assertGreaterEqual(
+                len(desc), 40,
+                "%s: description too short to fire" % entry)
+            self.assertLessEqual(
+                len(desc), 1024,
+                "%s: description is %d chars (> 1024) — move depth into "
+                "the SKILL.md body, the frontmatter is the routing "
+                "surface" % (entry, len(desc)))
+            worst.append((len(desc), entry))
+        self.assertEqual(len(worst), 48)
+        worst.sort(reverse=True)
+        # and the carried depth is not silently deleted: every bundle
+        # that was restructured keeps its carryover section in the body
+        carried = 0
+        for entry in sorted(os.listdir(skills_root)):
+            skill_md = os.path.join(skills_root, entry, "SKILL.md")
+            if not os.path.isfile(skill_md):
+                continue
+            with open(skill_md, encoding="utf-8") as fh:
+                if "## Description depth" in fh.read():
+                    carried += 1
+        self.assertEqual(carried, 43,
+                         "the routing-tax repair moved depth into body "
+                         "carryover sections — 43 organ bundles carry "
+                         "them (skill-mythos carries its digest in "
+                         "references/charter.md)")
+
     def test_bundle_map_load_when_table_covers_every_organ(self):
         """Audit finding 2 lock: the bundle-map atlas and the installed
         organ set cannot drift apart again — every tier-map organ carries
@@ -809,7 +858,7 @@ class TestMythosLineages(unittest.TestCase):
         with open(os.path.join(spine, "SKILL.md"),
                   encoding="utf-8") as fh:
             text = fh.read()
-        self.assertIn("version: 4.8.1", text)
+        self.assertIn("version: 4.8.", text)
         self.assertIn("Jason Haddix", text)
         for module in ("references/method-upgrade.md",
                        "references/operator-os.md",
@@ -861,7 +910,7 @@ class TestMythosLineages(unittest.TestCase):
         with open(os.path.join(organ, "SKILL.md"),
                   encoding="utf-8") as fh:
             text = fh.read()
-        self.assertIn("version: 1.1.0", text)
+        self.assertIn("version: 1.1.", text)
         self.assertIn("Deviant Ollam", text)
         for module in ("references/method-upgrade.md",
                        "references/operator-os.md",

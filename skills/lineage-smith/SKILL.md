@@ -1,41 +1,23 @@
 ---
 name: lineage-smith
-version: 1.10.0
+version: 1.10.1
 type: ai-skill
 architecture: package
 description: >-
   Forge-tier organ — the legend-assimilation factory. Turns a named public
   security figure into a shipped skill bundle under the operator's standing
-  doctrine — find the popular figures, observe them, study their COMPLETE
-  public corpus (talks, papers, journal publications, blogs, tools,
-  advisories, post-mortems — read in full, never snippet-mined), model the
-  psychology and the way of thinking from documented behavior only, extract
-  the decision logic as a distillation, and forge the executable method into
-  an organ that is BORN with its method layer and wired through the charter,
-  the lineage registry, and the validation gates. Runs the scored selection
-  gate against the candidate queue, the corpus census with a read-in-full
-  ledger, the five-lens psych-read, the distillation record, the forge
-  checklist, and the wiring gate. Since v1.1.0 the psych-read carries its
-  evidence-class catalog (references/psychology-catalog.md): per lens
-  dimension, which evidence is admissible and which is not (mythology-class
-  exclusions on record), the OPINION quarantine gate that keeps unartifacted
-  readings out of distillation, and the assembly crosswalk that pairs lens
-  lines into organ design traits (confirmation rigor, unit of work, pacing,
-  record shapes). Since v1.10.0 it also ships the forge tier's runtime
-  layer (references/forge-os.md, the 32nd runtime module on record — the
-  forge tier's first): the doctrine's decision rules, situation-to-move
-  behavior with refusals, the scripting arsenal T1–T3 (the score-ledger
-  validator, the census read-ledger gate, the quarantine scanner), and
-  the rigid run-order S1–S6, plus **The opening ladder** (A18): where the
-  doctrine's candidates come from — the nomination-reading questions that
-  write census rows before the M1 score runs (rungs write census rows,
-  never distillations; ranking rationale stated; generation falsifier on
-  record). Use when the operator nominates a figure for assimilation,
-  orders corpus growth, or asks for the next organ ("rakit skill dari tokoh",
-  "pelajari tokoh hacker", "analisis psikologi tokoh", "asimilasi lineage",
-  "assimilate a lineage", "forge a new organ", "skill baru dari metodologi",
-  "bangun organ baru", "the next legend", "korpus makin besar", "corpus
-  growth").
+  doctrine — find the popular figures, observe them, study their COMPLETE public
+  corpus (talks, papers, journal publications, blogs, tools, advisories,
+  post-mortems — read in full, never snippet-mined), model the psychology and
+  the way of thinking from documented behavior only, extract the decision logic
+  as a distillation, and forge the executable method into an organ that is BORN
+  with its method layer and wired through the charter, the lineage registry, and
+  the validation gates. Use when the operator nominates a figure for
+  assimilation, orders corpus growth, or asks for the next organ ("rakit skill
+  dari tokoh", "pelajari tokoh hacker", "analisis psikologi tokoh", "asimilasi
+  lineage", "assimilate a lineage", "forge a new organ", "skill baru dari
+  metodologi", "bangun organ baru", "the next legend", "korpus makin besar",
+  "corpus growth").
 category: security/craft-forge
 license: MIT
 metadata:
@@ -218,3 +200,27 @@ behavior, and behavior leaves artifacts.
 | Screening the next legends; the scored queue with one standing candidate (Q1, Q2, Q5, Q3, Q7, Q4, and Q6 executed — retired into protocol-forensics, interior-cartographer, harness-smith, probe-smith, the trust-graph-hunter upgrade carrying the Sean Metcalf lineage layer, opsec-discipline carrying the grugq lineage with the queue's first recorded score rise, and the mythos-bug-hunter spine upgrade carrying the Jason Haddix lineage — the queue's second recorded rise and the spine's first lineage layer) | references/candidate-queue.md |
 | Evidence classes per lens dimension; the OPINION quarantine; the assembly crosswalk | references/psychology-catalog.md |
 | Running the forge end to end — the operator-doctrine runtime: the opening ladder (A18), decision rules, situation-to-move behavior with refusals, scripting, rigid run-order | references/forge-os.md |
+
+## Description depth (carried from the frontmatter)
+
+The routing description above keeps the organ's role and
+its activation clause; the depth it carried in the
+frontmatter lives here, unchanged.
+
+Runs the scored selection gate against the candidate queue, the corpus census
+with a read-in-full ledger, the five-lens psych-read, the distillation record,
+the forge checklist, and the wiring gate. Since v1.1.0 the psych-read carries
+its evidence-class catalog (references/psychology-catalog.md): per lens
+dimension, which evidence is admissible and which is not (mythology-class
+exclusions on record), the OPINION quarantine gate that keeps unartifacted
+readings out of distillation, and the assembly crosswalk that pairs lens lines
+into organ design traits (confirmation rigor, unit of work, pacing, record
+shapes). Since v1.10.0 it also ships the forge tier's runtime layer
+(references/forge-os.md, the 32nd runtime module on record — the forge tier's
+first): the doctrine's decision rules, situation-to-move behavior with
+refusals, the scripting arsenal T1–T3 (the score-ledger validator, the census
+read-ledger gate, the quarantine scanner), and the rigid run-order S1–S6, plus
+**The opening ladder** (A18): where the doctrine's candidates come from — the
+nomination-reading questions that write census rows before the M1 score runs
+(rungs write census rows, never distillations; ranking rationale stated;
+generation falsifier on record).

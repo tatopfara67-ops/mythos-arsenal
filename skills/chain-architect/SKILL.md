@@ -1,6 +1,6 @@
 ---
 name: chain-architect
-version: 1.4.0
+version: 1.4.1
 type: ai-skill
 architecture: package
 description: >-
@@ -8,30 +8,13 @@ description: >-
   lineage — the compound kill-chain doctrine. Maps the target's component
   architecture from the dossier, inventories low/informational findings as
   chainable primitives, and designs pre-registered attack chains that compose
-  3-4 individually-harmless gaps into a critical whole (the ProxyLogon
-  pattern). Severity floors stay honest per link while the chain carries the
-  real impact. Since v1.1.0 the organ carries the executable method layer
-  (A16) — a mechanical critique of the Tsai art's floors (chains told after
-  the fact, per-link confidence never tracked, endpoint lineage narrated as
-  insight, single-path demos, impact ceilings conflated) shipped as protocol
-  M1–M5: the pre-hunt chain candidate schema, the surface-diff protocol, the
-  chain tree with evidenced prunes, the weakest-link differential gate, and
-  the proven/demonstrated/claimed ceiling statement. Use when hunting without
-  a scanner, when low-severity findings pile up and the operator wants them
-  weaponized legitimately, when composing SSRF + auth bypass + file write into
-  escalation, or when the operator asks for chained bugs ("bug chaining",
-  "rangkai celah kecil jadi kritis", "compose findings", "ProxyLogon style",
-  "impact amplification", "chain low findings"). Since v1.4.0 the
-  organ carries the automated correlation layer (M6 — the cross-organ
-  chain engine): an organ-tagged, evidence-cited findings registry
-  (finding_register / finding_query — any organ writes, every organ
-  reads, no operator relay) plus a rule graph (chain_suggest) that
-  joins findings across organs into candidate chains with their
-  variable properties crossed — a GraphQL fragment-bypass from
-  api-surface-mapper composed with a custom auth header from
-  mobile-hunter becomes an injection-lab candidate — confidence capped
-  by the weakest link, deception-flagged routes pruned, and execution
-  still gated through the hypothesis rail with operator approval.
+  3-4 individually-harmless gaps into a critical whole (the ProxyLogon pattern).
+  Severity floors stay honest per link while the chain carries the real impact.
+  Use when hunting without a scanner, when low-severity findings pile up and the
+  operator wants them weaponized legitimately, when composing SSRF + auth bypass
+  + file write into escalation, or when the operator asks for chained bugs ("bug
+  chaining", "rangkai celah kecil jadi kritis", "compose findings", "ProxyLogon
+  style", "impact amplification", "chain low findings").
 category: security/legend-lineage
 license: MIT
 metadata:
@@ -241,3 +224,26 @@ a hand-designed chain would.
 | Verifying the Orange Tsai lineage and sources | `references/sources.md` |
 | Grading the published method, registering candidates, running link gates | `references/method-upgrade.md` |
 | Running the hunt — the Orange Tsai runtime: the opening ladder (A18), thinking rules, situation-to-action behavior, scripting, rigid run-order | references/operator-os.md |
+
+## Description depth (carried from the frontmatter)
+
+The routing description above keeps the organ's role and
+its activation clause; the depth it carried in the
+frontmatter lives here, unchanged.
+
+Since v1.1.0 the organ carries the executable method layer (A16) — a
+mechanical critique of the Tsai art's floors (chains told after the fact,
+per-link confidence never tracked, endpoint lineage narrated as insight,
+single-path demos, impact ceilings conflated) shipped as protocol M1–M5: the
+pre-hunt chain candidate schema, the surface-diff protocol, the chain tree
+with evidenced prunes, the weakest-link differential gate, and the
+proven/demonstrated/claimed ceiling statement. Since v1.4.0 the organ carries
+the automated correlation layer (M6 — the cross-organ chain engine): an
+organ-tagged, evidence-cited findings registry (finding_register /
+finding_query — any organ writes, every organ reads, no operator relay) plus a
+rule graph (chain_suggest) that joins findings across organs into candidate
+chains with their variable properties crossed — a GraphQL fragment-bypass from
+api-surface-mapper composed with a custom auth header from mobile-hunter
+becomes an injection-lab candidate — confidence capped by the weakest link,
+deception-flagged routes pruned, and execution still gated through the
+hypothesis rail with operator approval.

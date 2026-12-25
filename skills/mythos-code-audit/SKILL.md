@@ -1,6 +1,6 @@
 ---
 name: mythos-code-audit
-version: 1.1.0
+version: 1.1.1
 type: ai-skill
 architecture: package
 description: >-
@@ -9,19 +9,7 @@ description: >-
   audited for vulnerabilities, a dependency or library checked before use, a
   patch or version-pair diff analyzed, a silent patch mined for unfixed
   variants, crypto usage reviewed for misuse, or a hypothesis about code
-  behavior proven or falsified at runtime. Core doctrine: static analysis
-  proposes, the runtime disposes — no finding ships without a differential
-  oracle. Since v1.1.0 the audit loop is AI-native: a confirmed bug
-  triggers the autonomous variant analysis sweep (arsenal/variant_finder.py)
-  — the finding's normalized syntax-tree signature swept across the whole
-  repository, identifiers stripped, clones ranked and labeled with their
-  copy-paste lineage class (exact-copy / renamed-clone / modified-clone),
-  every clone a pre-registered variant hypothesis, confirmed variants
-  flowing into the cross-organ chain engine registry. Ships with a
-  calibration proof (rediscovery of CVE-2024-33663 and
-  CVE-2024-33664 plus two predicted variants, example/worked-example.md).
-  Use when the operator wants every copy of a known bug found too
-  ("find all clones of this bug", "carikan semua kloning bug ini").
+  behavior proven or falsified at runtime.
 category: security/white-box-audit
 license: MIT
 metadata:
@@ -430,3 +418,22 @@ canary in the claim      → regression control green  → audit dual control
 
 The receipt printer rule, inherited: a report line that cannot trace to a
 ledger record is not a weak line — it is an unprinted line.
+
+## Description depth (carried from the frontmatter)
+
+The routing description above keeps the organ's role and
+its activation clause; the depth it carried in the
+frontmatter lives here, unchanged.
+
+Core doctrine: static analysis proposes, the runtime disposes — no finding
+ships without a differential oracle. Since v1.1.0 the audit loop is AI-native:
+a confirmed bug triggers the autonomous variant analysis sweep
+(arsenal/variant_finder.py) — the finding's normalized syntax-tree signature
+swept across the whole repository, identifiers stripped, clones ranked and
+labeled with their copy-paste lineage class (exact-copy / renamed-clone /
+modified-clone), every clone a pre-registered variant hypothesis, confirmed
+variants flowing into the cross-organ chain engine registry. Ships with a
+calibration proof (rediscovery of CVE-2024-33663 and CVE-2024-33664 plus two
+predicted variants, example/worked-example.md). Use when the operator wants
+every copy of a known bug found too ("find all clones of this bug", "carikan
+semua kloning bug ini").

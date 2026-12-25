@@ -1,6 +1,6 @@
 ---
 name: mythos-bug-hunter
-version: 4.8.1
+version: 4.8.2
 type: ai-skill
 architecture: package
 description: >-
@@ -9,25 +9,7 @@ description: >-
   skill whenever the operator wants to hunt vulnerabilities on an authorized
   target, validate or refute a vulnerability hypothesis, analyze a suspicious
   HTTP response or status code, triage a finding, map an attack surface, or
-  draft a vulnerability report. Teaches the agent to behave as a security
-  researcher (moment loop, situation cards, communication contract) and ships
-  a phase-by-phase execution playbook from recon to report. Enforces
-  evidence-cited claims, pre-registered falsifiable hypotheses, reproducible
-  PoCs, canary-based impact proof, and zero AI slop. Operates only under
-  explicit authorization; every claim in a report must cite a ledger record.
-  Since v4.6.0 the onboarding path carries the Jason Haddix lineage layer —
-  the methodology-preservation craft (version-pinned corpus state,
-  method/curation split, checklists as gates, numbers with basis classes, the
-  newcomer proof run, the drift audit) learned from nine years of versioned
-  hunt playbooks. Since v4.7.0 the Hypothesis Contract (§5) is mechanized in
-  the arsenal server — hypothesis_register refuses registration whose
-  motivating facts are not ledger records; hypothesis_close refuses
-  retrodiction, non-three-state closure, and closure without evidence.
-  Since v4.8.0 the onboarding runtime carries **The opening ladder**
-  (A18): the corpus-reading questions — pin, split, rot, gate,
-  basis, proof — that write preservation rows before any engagement
-  state exists (rungs write rows, never requests; ranking rationale
-  stated; generation falsifier on record).
+  draft a vulnerability report.
 category: security/offensive-web
 license: MIT
 metadata:
@@ -504,3 +486,27 @@ how to act  → researcher-conduct.md §34 (moment loop, situation cards)
 what to run → phase-playbook.md §35 (phase-by-phase actions + methods)
 how to onboard → method-upgrade.md + operator-os.md (ladder first: pin, split, gate, prove)
 ```
+
+## Description depth (carried from the frontmatter)
+
+The routing description above keeps the organ's role and
+its activation clause; the depth it carried in the
+frontmatter lives here, unchanged.
+
+Teaches the agent to behave as a security researcher (moment loop, situation
+cards, communication contract) and ships a phase-by-phase execution playbook
+from recon to report. Enforces evidence-cited claims, pre-registered
+falsifiable hypotheses, reproducible PoCs, canary-based impact proof, and zero
+AI slop. Operates only under explicit authorization; every claim in a report
+must cite a ledger record. Since v4.6.0 the onboarding path carries the Jason
+Haddix lineage layer — the methodology-preservation craft (version-pinned
+corpus state, method/curation split, checklists as gates, numbers with basis
+classes, the newcomer proof run, the drift audit) learned from nine years of
+versioned hunt playbooks. Since v4.7.0 the Hypothesis Contract (§5) is
+mechanized in the arsenal server — hypothesis_register refuses registration
+whose motivating facts are not ledger records; hypothesis_close refuses
+retrodiction, non-three-state closure, and closure without evidence. Since
+v4.8.0 the onboarding runtime carries **The opening ladder** (A18): the
+corpus-reading questions — pin, split, rot, gate, basis, proof — that write
+preservation rows before any engagement state exists (rungs write rows, never
+requests; ranking rationale stated; generation falsifier on record).

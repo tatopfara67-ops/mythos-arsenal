@@ -1,46 +1,18 @@
 ---
 name: aof-hunter
-version: 1.0.0
+version: 1.0.1
 type: ai-skill
 architecture: package
 description: >-
-  Incident-tier defender organ for the agentic-offensive-framework (AOF)
-  era — the machine-speed intrusion class that crossed into the wild in
-  2026. When frameworks like ARTEX (autonomous multi-agent pentest
-  platform, publicly released July 2026, since abused by threat actors
-  Microsoft tracks as Storm-0940, Storm-3358, Onyx Sleet, Pearl Sleet,
-  Crystal Typhoon, and Salt Typhoon; Mandiant/GTIG tracks the UNC7228
-  overlap) and HexStrike AI (the 150-plus-tool MCP bridge, v6.0, Kali-
-  packaged) compress attack chains from hours to minutes — one recorded
-  case moved from a first compromised account to deep system access in
-  15 minutes, and from repository secret-scanning to key-vault
-  exfiltration in 5 minutes — this organ runs the defender-side census
-  from telemetry the estate already owns. Nine corpus entries, every
-  artifact byte-verified against the fetched public record (Elastic
-  Security Labs' five-framework detection research with its ES|QL
-  tool-family burst hunt, the Microsoft Threat Intelligence ARTEX
-  report, Mandiant/GTIG's "ARTEX and Friends" incident forensics, the
-  CERT-EU note, GitGuardian's exposure research, and the two rivals'
-  own public artifacts): the cross-family tool-burst census (3+ user-
-  agent families, 20+ requests per source per minute), the mutable
-  framework user-agent markers priced as corroboration only
-  (artex-enrich, norma, HexStrike-HTTP-Framework), the HexStrike
-  operator-plane markers (the port-8888 Python server parenting tools,
-  the hexstrikeXSSTest123 marker), ARTEX post-compromise forensics
-  (incrementing web shells, artex-probe files, MySQL general_log
-  poisoning), the 2-to-25-second burst differential, the credential-
-  storm and rotating-callback census (151,000+ failed sign-ins at
-  2,900/minute; 491 rotating webhook.site URLs), the two-request ARTEX
-  dashboard fingerprint against one's own internet-facing surface, the
-  agent-directed deception layer census (honeypots, tarpits, fake
-  wins, honeytokens), and the machine-speed cloud identity chain.
-  Doctrine: detection rows and exposure rows only — the organ never
-  operates, emulates, or deploys any offensive framework, and
-  attribution stays at framework-family. Use when agentic-offensive-
-  framework activity is suspected on the wire or on hosts (ARTEX,
-  HexStrike, PentAGI, Cairn), or the operator asks about machine-speed
-  intrusion detection, AOF abuse, or the AOF-era defender census
-  ("artex", "hexstrike", "AI agent attack", "machine speed attack",
+  Incident-tier defender organ for the agentic-offensive-framework (AOF) era —
+  the machine-speed intrusion class that crossed into the wild in 2026. When
+  frameworks like ARTEX (autonomous multi-agent pentest platform, publicly
+  released July 2026, since abused by threat actors Microsoft tracks as
+  Storm-0940, Storm-3358, Onyx Sleet, Pearl Sleet, Crystal Typhoon, and Salt
+  Typhoon; Use when agentic-offensive- framework activity is suspected on the
+  wire or on hosts (ARTEX, HexStrike, PentAGI, Cairn), or the operator asks
+  about machine-speed intrusion detection, AOF abuse, or the AOF-era defender
+  census ("artex", "hexstrike", "AI agent attack", "machine speed attack",
   "serangan AI otonom", "deteksi framework AI").
 category: security/defensive-ir
 license: MIT
@@ -190,3 +162,34 @@ Intelligence, Mandiant/GTIG, CERT-EU, and GitGuardian — each fetched,
 verified, and cited per entry. The census discipline itself (oracles
 from telemetry, convergence over single artifacts, attribution
 ceilings) is the arsenal's own law, applied to a new era.
+
+## Description depth (carried from the frontmatter)
+
+The routing description above keeps the organ's role and
+its activation clause; the depth it carried in the
+frontmatter lives here, unchanged.
+
+Mandiant/GTIG tracks the UNC7228 overlap) and HexStrike AI (the 150-plus-tool
+MCP bridge, v6.0, Kali- packaged) compress attack chains from hours to minutes
+— one recorded case moved from a first compromised account to deep system
+access in 15 minutes, and from repository secret-scanning to key-vault
+exfiltration in 5 minutes — this organ runs the defender-side census from
+telemetry the estate already owns. Nine corpus entries, every artifact
+byte-verified against the fetched public record (Elastic Security Labs'
+five-framework detection research with its ES|QL tool-family burst hunt, the
+Microsoft Threat Intelligence ARTEX report, Mandiant/GTIG's "ARTEX and
+Friends" incident forensics, the CERT-EU note, GitGuardian's exposure
+research, and the two rivals' own public artifacts): the cross-family
+tool-burst census (3+ user- agent families, 20+ requests per source per
+minute), the mutable framework user-agent markers priced as corroboration only
+(artex-enrich, norma, HexStrike-HTTP-Framework), the HexStrike operator-plane
+markers (the port-8888 Python server parenting tools, the hexstrikeXSSTest123
+marker), ARTEX post-compromise forensics (incrementing web shells, artex-probe
+files, MySQL general_log poisoning), the 2-to-25-second burst differential,
+the credential- storm and rotating-callback census (151,000+ failed sign-ins
+at 2,900/minute; 491 rotating webhook.site URLs), the two-request ARTEX
+dashboard fingerprint against one's own internet-facing surface, the
+agent-directed deception layer census (honeypots, tarpits, fake wins,
+honeytokens), and the machine-speed cloud identity chain. Doctrine: detection
+rows and exposure rows only — the organ never operates, emulates, or deploys
+any offensive framework, and attribution stays at framework-family.

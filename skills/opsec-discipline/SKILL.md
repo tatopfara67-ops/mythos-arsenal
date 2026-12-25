@@ -1,69 +1,23 @@
 ---
 name: opsec-discipline
-version: 1.2.0
+version: 1.2.1
 type: ai-skill
 architecture: package
 description: >-
-  Craft-tier organ forged from the grugq (pseudonymous counterintelligence
-  researcher; Phrack 59 "Defeating Forensic Analysis on Unix", Black Hat
-  Europe 2005 "The Art of Defiling", the Ekoparty 2012 "OPSEC for Hackers"
-  deck, the Kiwicon 2014 "COMSEC: Beyond Encryption" deck with Ben Nagy,
-  and the 2013 OPSEC blog cycle) — campaign hygiene as an economic
-  discipline. The doctrine: data is evidence, so the operator's own trail
-  is priced like any attack surface (detection risk, attribution risk,
-  removal cost); the plumbing goes in first because paranoia doesn't work
-  retroactively; compartmentation limits the blast radius when — not if —
-  a compartment fails, and the three things to secure are identity,
-  activity, and association; cover beats concealment because a hidden
-  presence is already evidence while an explainable presence ends
-  scrutiny; the suspect pool must stay wide — never be the only anomaly
-  that narrows attribution; and OPSEC is a practice priced in efficiency
-  ("OPSEC will get you through times of no crypto better than crypto
-  will get you through times of no OPSEC"). The organ ships with its
-  method layer born in (A16): a mechanical critique of the published
-  grugq art — the economics stated qualitatively but never tabled, the
-  Ten Commandments given as prohibitions without a recovery path for
-  contamination already happened, the case post-mortems (LulzSec, DPR,
-  Eldo Kim) run ad hoc per event instead of a reusable failure-class
-  taxonomy, the ops-platform/staging/launch-pad architecture described
-  for clandestine operations but never mapped to authorized engagements,
-  the anti-forensics era (destruction/hiding/contraception) and the
-  OPSEC era (cover/concealment/compartmentation) never unified into one
-  operator-side lifecycle, and the tool guidance era-bound (PORTAL
-  hardware, Pond) with no porting rule — and the replacement protocol
-  M1–M6: the operator exposure census with priced rows, the
-  adversary-and-secrets gate, the hygiene architecture and plumbing
-  gate, the communications-event discipline, the suspect-pool audit,
-  and the closure audit with retention rows. Born under charter v1.17+,
-  it also ships its operator runtime (A17): the thinking rules,
-  situation-to-action behavior with refusals, scripting arsenal, and
-  rigid run-order characteristic of the lineage. Use when an engagement
-  is about to start and the operator's footprint must be planned before
-  the first request; when engagement credentials, egress, or storage
-  must be separated from the operator's identity; when the target's
-  incident response could overlap the engagement and attribution must
-  be unambiguous; when client communications or disclosure timing leak
-  more than content; or when an engagement closes and raw evidence,
+  Craft-tier organ forged from the grugq — campaign hygiene as an economic
+  discipline. Use when an engagement is about to start and the operator's
+  footprint must be planned before the first request; when engagement
+  credentials, egress, or storage must be separated from the operator's
+  identity; when the target's incident response could overlap the engagement and
+  attribution must be unambiguous; when client communications or disclosure
+  timing leak more than content; or when an engagement closes and raw evidence,
   credentials, and infrastructure must be retired on record ("kebersihan
-  kampanye", "jaga jejak operator", "pisahkan kredensial engagement",
-  "OPSEC", "opsec", "hygiene kampanye", "compartmentation",
-  "kompartemen", "jangan pakai akun pribadi", "egress terpisah",
-  "attribution risk", "suspect pool", "cover story", "escape and
-  evasion", "data retention", "hapus evidence", "tutup engagement",
-  "campaign hygiene", "operator footprint", "compartmentation audit").
-  Since v1.2.0 the exposure census carries the agentic-stack row
-  class (M7): the operator's own agent platform — the LLM that reads
-  target-controlled bytes, the tool surface that executes, the MCP
-  definitions that arrive at runtime — priced as exposure rows
-  against the published agentic-red-team kill chain (initial LLM
-  manipulation, API key exfiltration, persistent footholds, guardrail
-  bypass, sandbox escape even inside a sandboxed container; arXiv
-  2606.24496, fetched live), with the plumbing-gate items (target
-  bytes as untrusted input to the operator's LLM, keys below the tool
-  plane, tool definitions hashed and pinned) and the closure row for
-  the stack's own session residue ("amanika tumpukan agen", "agent
-  stack exposure", "kill chain agen", "agent platform hygiene",
-  "keamanan agen operator").
+  kampanye", "jaga jejak operator", "pisahkan kredensial engagement", "OPSEC",
+  "opsec", "hygiene kampanye", "compartmentation", "kompartemen", "jangan pakai
+  akun pribadi", "egress terpisah", "attribution risk", "suspect pool", "cover
+  story", "escape and evasion", "data retention", "hapus evidence", "tutup
+  engagement", "campaign hygiene", "operator footprint", "compartmentation
+  audit").
 category: security/craft-lineage
 license: MIT
 metadata:
@@ -407,3 +361,51 @@ row set).
 | Pricing the operator's own agent stack — the kill-chain census rows (M7), the plumbing-gate items, the closure row for the stack's session residue | references/agentic-stack-security.md |
 | Running the hygiene — the grugq runtime: the opening ladder (A18), thinking rules, situation-to-action behavior, scripting, rigid run-order | references/operator-os.md |
 | Checking what was actually read; the census, read ledger, psych-read evidence | references/sources.md |
+
+## Description depth (carried from the frontmatter)
+
+The routing description above keeps the organ's role and
+its activation clause; the depth it carried in the
+frontmatter lives here, unchanged.
+
+(pseudonymous counterintelligence researcher; Phrack 59 "Defeating Forensic
+Analysis on Unix", Black Hat Europe 2005 "The Art of Defiling", the Ekoparty
+2012 "OPSEC for Hackers" deck, the Kiwicon 2014 "COMSEC: Beyond Encryption"
+deck with Ben Nagy, and the 2013 OPSEC blog cycle) The doctrine: data is
+evidence, so the operator's own trail is priced like any attack surface
+(detection risk, attribution risk, removal cost); the plumbing goes in first
+because paranoia doesn't work retroactively; compartmentation limits the blast
+radius when — not if — a compartment fails, and the three things to secure are
+identity, activity, and association; cover beats concealment because a hidden
+presence is already evidence while an explainable presence ends scrutiny; the
+suspect pool must stay wide — never be the only anomaly that narrows
+attribution; and OPSEC is a practice priced in efficiency ("OPSEC will get you
+through times of no crypto better than crypto will get you through times of no
+OPSEC"). The organ ships with its method layer born in (A16): a mechanical
+critique of the published grugq art — the economics stated qualitatively but
+never tabled, the Ten Commandments given as prohibitions without a recovery
+path for contamination already happened, the case post-mortems (LulzSec, DPR,
+Eldo Kim) run ad hoc per event instead of a reusable failure-class taxonomy,
+the ops-platform/staging/launch-pad architecture described for clandestine
+operations but never mapped to authorized engagements, the anti-forensics era
+(destruction/hiding/contraception) and the OPSEC era
+(cover/concealment/compartmentation) never unified into one operator-side
+lifecycle, and the tool guidance era-bound (PORTAL hardware, Pond) with no
+porting rule — and the replacement protocol M1–M6: the operator exposure
+census with priced rows, the adversary-and-secrets gate, the hygiene
+architecture and plumbing gate, the communications-event discipline, the
+suspect-pool audit, and the closure audit with retention rows. Born under
+charter v1.17+, it also ships its operator runtime (A17): the thinking rules,
+situation-to-action behavior with refusals, scripting arsenal, and rigid
+run-order characteristic of the lineage. Since v1.2.0 the exposure census
+carries the agentic-stack row class (M7): the operator's own agent platform —
+the LLM that reads target-controlled bytes, the tool surface that executes,
+the MCP definitions that arrive at runtime — priced as exposure rows against
+the published agentic-red-team kill chain (initial LLM manipulation, API key
+exfiltration, persistent footholds, guardrail bypass, sandbox escape even
+inside a sandboxed container; arXiv 2606.24496, fetched live), with the
+plumbing-gate items (target bytes as untrusted input to the operator's LLM,
+keys below the tool plane, tool definitions hashed and pinned) and the closure
+row for the stack's own session residue ("amanika tumpukan agen", "agent stack
+exposure", "kill chain agen", "agent platform hygiene", "keamanan agen
+operator").

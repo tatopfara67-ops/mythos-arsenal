@@ -1,6 +1,6 @@
 ---
 name: auth-boundary-mapper
-version: 2.4.0
+version: 2.4.1
 type: ai-skill
 architecture: package
 description: >-
@@ -8,23 +8,11 @@ description: >-
   builds the role-by-resource authorization matrix from evidence, then runs
   systematic IDOR/BOLA differentials (baseline own-object, treatment
   cross-object, control nonexistent-object) with two operator-provided test
-  accounts; v2 adds the IDOR field-guide layer — identifier-construction
-  analysis before any swap, swap testing across ALL parameter positions,
-  2nd-order IDOR sweeps, full response-body diffing, cloud multi-tenant
-  boundary emphasis, Since v2.2.0 the organ carries the executable method
-  layer (A16) — a mechanical critique of the published Rosen-era form's floors
-  (one-finding narratives with the mapping protocol implicit, identifier
-  intuition instead of a census, response-diff asserted without buckets or n,
-  the access matrix never assembled as data, second-order travel narrated as
-  eureka) shipped as protocol M1–M5: the identifier census with measured
-  predictability, the pre-registered role×resource access matrix, the
-  three-condition boundary differential (own/other/nonexistent ids,
-  marker-checked), the second-order marker round-trip map, and the
-  operator-owned-pair impact ceiling. Use when the operator asks to test IDOR
-  or BOLA, map who can access what, probe horizontal/vertical privilege
-  boundaries, audit access control on an API, or audit cloud multi-tenant
-  isolation ("tes IDOR", "BOLA", "akses kontrol", "privilege boundary", "role
-  matrix", "broken access control", "2nd-order IDOR", "tenant isolation").
+  accounts; Use when the operator asks to test IDOR or BOLA, map who can access
+  what, probe horizontal/vertical privilege boundaries, audit access control on
+  an API, or audit cloud multi-tenant isolation ("tes IDOR", "BOLA", "akses
+  kontrol", "privilege boundary", "role matrix", "broken access control",
+  "2nd-order IDOR", "tenant isolation").
 category: security/offensive-web
 license: MIT
 metadata:
@@ -237,3 +225,22 @@ identifier-census kit is the pinned desk row set).
 | Identifier classes / swap positions / 2nd-order flows / tenant slices (the Rosen field guide) | `references/idor-field-guide.md` |
 | Grading the published form, censusing identifiers, running the boundary differential | `references/method-upgrade.md` |
 | Running the hunt — the Frans Rosen runtime: the opening ladder (A18), thinking rules, situation-to-action behavior, scripting, rigid run-order | references/operator-os.md |
+
+## Description depth (carried from the frontmatter)
+
+The routing description above keeps the organ's role and
+its activation clause; the depth it carried in the
+frontmatter lives here, unchanged.
+
+v2 adds the IDOR field-guide layer — identifier-construction analysis before
+any swap, swap testing across ALL parameter positions, 2nd-order IDOR sweeps,
+full response-body diffing, cloud multi-tenant boundary emphasis, Since v2.2.0
+the organ carries the executable method layer (A16) — a mechanical critique of
+the published Rosen-era form's floors (one-finding narratives with the mapping
+protocol implicit, identifier intuition instead of a census, response-diff
+asserted without buckets or n, the access matrix never assembled as data,
+second-order travel narrated as eureka) shipped as protocol M1–M5: the
+identifier census with measured predictability, the pre-registered
+role×resource access matrix, the three-condition boundary differential
+(own/other/nonexistent ids, marker-checked), the second-order marker
+round-trip map, and the operator-owned-pair impact ceiling.

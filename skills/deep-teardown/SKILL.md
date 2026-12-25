@@ -1,6 +1,6 @@
 ---
 name: deep-teardown
-version: 1.3.0
+version: 1.3.1
 type: ai-skill
 architecture: package
 description: >-
@@ -10,20 +10,11 @@ description: >-
   image within scope), then dissects it LOCALLY down its teardown ladder
   (deobfuscation, sourcemaps, dex-to-source, strings/symbols) to reconstruct
   business logic and map how the app handles tokens, keys, and PII on-device
-  BEFORE anything is sent to the server. Since v1.1.0
-  the organ carries the executable method layer (A16) — a mechanical critique
-  of the Hotz-era form's floors (teardowns as unrecorded streams, the
-  where-to-look ladder in pattern memory, symbols trusted unbounded, artifact
-  version pinning an afterthought, read-it-all heroics without coverage
-  accounting) shipped as protocol M1–M5: the artifact pin as the claim's scope
-  contract, the gated ladder with per-rung outputs, the symbol-trust table
-  with three grades, the static-proposes-dynamic-disposes cross-check, and the
-  budget + coverage row that bounds every negative claim. Use when the
-  operator wants the app taken apart rather than probed, when hunting hidden
-  feature flags, admin-gated code shipped in clients, hardcoded internal
-  endpoints, or client-side secret storage ("bongkar aplikasi", "decompile
-  APK", "reverse engineer the client", "teardown", "analisa biner", "read the
-  minified JS logic").
+  BEFORE anything is sent to the server. Use when the operator wants the app
+  taken apart rather than probed, when hunting hidden feature flags, admin-gated
+  code shipped in clients, hardcoded internal endpoints, or client-side secret
+  storage ("bongkar aplikasi", "decompile APK", "reverse engineer the client",
+  "teardown", "analisa biner", "read the minified JS logic").
 category: security/legend-lineage
 license: MIT
 metadata:
@@ -204,3 +195,18 @@ confession-sweep kit is the pinned static-read row set).
 | Verifying the Hotz lineage and sources | `references/sources.md` |
 | Grading the published form, pinning artifacts, grading symbols, bounding coverage | `references/method-upgrade.md` |
 | Running the hunt — the George Hotz runtime: the opening ladder (A18), thinking rules, situation-to-action behavior, scripting, rigid run-order | references/operator-os.md |
+
+## Description depth (carried from the frontmatter)
+
+The routing description above keeps the organ's role and
+its activation clause; the depth it carried in the
+frontmatter lives here, unchanged.
+
+Since v1.1.0 the organ carries the executable method layer (A16) — a
+mechanical critique of the Hotz-era form's floors (teardowns as unrecorded
+streams, the where-to-look ladder in pattern memory, symbols trusted
+unbounded, artifact version pinning an afterthought, read-it-all heroics
+without coverage accounting) shipped as protocol M1–M5: the artifact pin as
+the claim's scope contract, the gated ladder with per-rung outputs, the
+symbol-trust table with three grades, the static-proposes-dynamic-disposes
+cross-check, and the budget + coverage row that bounds every negative claim.

@@ -1,32 +1,20 @@
 ---
 name: php2shell-forensics
-version: 1.0.0
+version: 1.0.1
 type: ai-skill
 architecture: package
 description: >-
-  Incident-forensics organ (tier 4, event-triggered) for php2shell — the
-  PHP core memory-safety event disclosed 2026-10-21 as CVE-2026-109618
-  (OOM longjmp leaves request memory invalid; request shutdown reads or
-  branches on it) and CVE-2026-109619 (request-owned global state
-  survives its backing memory; a later request consumes the stale state),
-  both CVSS v4.0 9.2, every PHP version of the last decade affected back
-  to 5.4, fixed in 8.5.12 / 8.4.27 / 8.3.36 / 8.2.35. The organ runs the
-  full assessment arc with a detection-first doctrine: hidden-PHP
-  inventory (process telemetry + on-disk queries), version/SAPI triage
-  with mod_php flagged highest risk, the temporary exposure-reduction
-  directives stated as never-a-fix, the four passive disclosure signals
-  (multipart + memory-limit errors, repeated 500s, malformed PHPSESSID
-  response cookies, worker churn), the convergent behavioral hunt
-  (web-server parent spawning shells, the published post-exploitation
-  sequence), planted-script forensics in the web root, and the honest
-  close-out with patch verification. Probes are byte-exact from the
-  public record (Wiz Research, Elastic Security Labs, Huntress, the
-  php-src advisories) in the versioned corpus. Use when the operator asks
-  about php2shell, CVE-2026-109618 / CVE-2026-109619, the viral PHP
-  critical RCE, whether their PHP estate is exposed or compromised, the
-  PHPSESSID memory leak, or a PHP webserver compromise assessment
-  ("php2shell", "CVE-2026-109618", "PHP emergency patch", "PHP memory
-  disclosure", "is my PHP patched", "webserver saya kena PHP RCE").
+  Incident-forensics organ (tier 4, event-triggered) for php2shell — the PHP
+  core memory-safety event disclosed 2026-10-21 as CVE-2026-109618 (OOM longjmp
+  leaves request memory invalid; request shutdown reads or branches on it) and
+  CVE-2026-109619 (request-owned global state survives its backing memory; a
+  later request consumes the stale state), both CVSS v4.0 9.2, every PHP version
+  of the last decade affected back to 5.4, fixed in 8.5.12 / 8.4.27 / 8.3.36 /
+  8.2.35. Use when the operator asks about php2shell, CVE-2026-109618 /
+  CVE-2026-109619, the viral PHP critical RCE, whether their PHP estate is
+  exposed or compromised, the PHPSESSID memory leak, or a PHP webserver
+  compromise assessment ("php2shell", "CVE-2026-109618", "PHP emergency patch",
+  "PHP memory disclosure", "is my PHP patched", "webserver saya kena PHP RCE").
 category: security/incident-forensics
 license: MIT
 metadata:
@@ -213,3 +201,20 @@ the question open, not answered. This organ tracks a live event: the
 corpus grows only by transcribed, attributed entries as the public
 record deepens, and every growth bumps `corpus_version` with the delta
 on record (A19).
+
+## Description depth (carried from the frontmatter)
+
+The routing description above keeps the organ's role and
+its activation clause; the depth it carried in the
+frontmatter lives here, unchanged.
+
+The organ runs the full assessment arc with a detection-first doctrine:
+hidden-PHP inventory (process telemetry + on-disk queries), version/SAPI
+triage with mod_php flagged highest risk, the temporary exposure-reduction
+directives stated as never-a-fix, the four passive disclosure signals
+(multipart + memory-limit errors, repeated 500s, malformed PHPSESSID response
+cookies, worker churn), the convergent behavioral hunt (web-server parent
+spawning shells, the published post-exploitation sequence), planted-script
+forensics in the web root, and the honest close-out with patch verification.
+Probes are byte-exact from the public record (Wiz Research, Elastic Security
+Labs, Huntress, the php-src advisories) in the versioned corpus.
