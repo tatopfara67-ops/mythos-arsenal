@@ -37,6 +37,9 @@ REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CORE_MAX_BYTES = 131072    # SKILL.md above this = FAIL: the routing layer is broken
 CORE_WARN_BYTES = 32768    # SKILL.md above this = WARN: push depth into references/
 MIN_DESCRIPTION_CHARS = 40
+MAX_DESCRIPTION_CHARS = 1024  # above this = WARN: the routing tax grows and
+                               # trigger-matching quality degrades on host agents
+                               # (audit finding: 44/48 once rode past 24k tokens)
 
 REQUIRED_KEYS = ("name", "version", "description", "license")
 ALLOWED_ENTRIES = {
@@ -216,6 +219,10 @@ def check_bundle(bundle_path):
     if len(description) < MIN_DESCRIPTION_CHARS:
         note("FAIL", "description too short (%d < %d chars) — it is what makes the skill fire"
              % (len(description), MIN_DESCRIPTION_CHARS))
+    elif len(description) > MAX_DESCRIPTION_CHARS:
+        note("WARN", "description is %d chars (> %d) — the routing tax grows and the "
+             "activation clause drowns; move depth into the SKILL.md body"
+             % (len(description), MAX_DESCRIPTION_CHARS))
     else:
         note("PASS", "description substantive (%d chars)" % len(description))
 
