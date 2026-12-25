@@ -36,12 +36,12 @@ from .. import paths
 # --------------------------------------------------------------- the charter
 
 MODULE = "skill-mythos"
-MODULE_VERSION = "1.16.0"
+MODULE_VERSION = "1.26.0"
 
 SPINE = "mythos-bug-hunter"
 
 TIERS = {
-    "0-engine": ["glm-self-model", "token-sniper"],
+    "0-engine": ["glm-self-model", "token-sniper", "mythos-cortex"],
     "0-master": [MODULE],
     "1-recon-mapping": ["surface-cartographer", "subdomain-hunter",
                         "content-discovery", "js-recon", "api-surface-mapper"],
@@ -1199,6 +1199,18 @@ ARTICLES = [
     "doctrine), never release instrumentation — locked by "
     "test_payload_gate and measured by the bench's delivery-evasion "
     "dimension.",
+    "A20 the cognitive transplant — the bundle does not advise the "
+    "engine, it replaces the engine's operating cognition for the "
+    "duration: at activation the cortex organ (mythos-cortex, tier 0) "
+    "installs the sloppy-dozen replacement table (each documented "
+    "default behavior mapped to its cortex replacement, every row "
+    "gate-enforced), the council jurisdiction table (one presiding "
+    "assimilated mind per decision class, conflicts resolved by the "
+    "more conservative gate, the charter floor holding absolute "
+    "jurisdiction), and the prohibition registry (the consolidated "
+    "never-list, every row bound to its enforcing tool or test); the "
+    "transplant is verified by behavior, not belief — locked by "
+    "test_mythos_cortex.",
 ]
 
 QUALITY_GATES = [
@@ -1290,7 +1302,7 @@ def _installed_skills() -> list[str]:
 def mythos_charter() -> dict:
     """The Skill Mythos activation payload, in one call.
 
-    Returns the nineteen charter articles, the bundle map with per-skill
+    Returns the twenty charter articles, the bundle map with per-skill
     install status, the quality gates every report must pass, and the
     reporting-stage tool routing. Call this at session start (or whenever
     the operator says 'activate Skill Mythos') before list_skills."""
@@ -1321,6 +1333,7 @@ def mythos_charter() -> dict:
             "skills/skill-mythos/references/autonomous-operation.md",
         "war_doctrine":
             "skills/skill-mythos/references/war-doctrine.md",
+        "cognitive_core": "skills/mythos-cortex/SKILL.md",
         "charter_reference": "skills/skill-mythos/SKILL.md",
     }
 

@@ -35,7 +35,7 @@ resume toward the unmet quota.
    operator order) is the phase-regression defect (skill-mythos
    references/autonomous-operation.md §8).
 1. Call `mythos_charter()` — the skill-mythos activation payload:
-   thirteen charter articles, the bundle map with install status, the
+   twenty charter articles, the bundle map with install status, the
    quality gates. The charter loads BEFORE the skill list; it is the
    routing contract the rest of this file details.
 2. Call `mythos_lineages()` — the assimilated-lineage registry
@@ -46,7 +46,13 @@ resume toward the unmet quota.
    progressive disclosure is the cost model (name+description first,
    bodies on demand, references when the phase needs them).
 4. At engagement start, load the spine (mythos-bug-hunter), its conduct
-   module, and the engine manual (glm-self-model). The organs below plug
+   module, the engine manual (glm-self-model), and the decision core
+   (mythos-cortex — the cognitive transplant, A20: the sloppy-dozen
+   replacement table, the council jurisdictions, and the prohibition
+   registry install once here; relapse under context pressure is named
+   in the observation note and corrected in the same step, and the
+   charter floor holds absolute jurisdiction over every lineage mind).
+   The organs below plug
    into its phases; they do not replace it. The engine manual matters
    because the model executing this file has documented failure geometry
    (positional decay, salience capture, the ending gradient, unmeasured
@@ -89,7 +95,11 @@ confidence comes from evidence class, never felt certainty (D5);
 check the dossier's coverage gaps before any negative verdict (D6);
 when a validator keeps refusing, vary the dimension, not the volume
 (D7). Every refuted hypothesis leaves a one-line lesson, re-read
-before the next hypothesis on the same surface class.
+before the next hypothesis on the same surface class. The presiding
+minds and the consolidated never-list live in the cortex (mythos-cortex
+references/the-council.md): jurisdiction is pre-assigned per decision
+class, a conflict between minds resolves to the more conservative gate
+and is ledgered, and no lineage overrules the charter floor.
 
 ## Stuck in flight (event-triggered organ pulls)
 

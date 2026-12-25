@@ -1,6 +1,6 @@
 """skill-mythos tests — charter, doctrine forge, CVSS engine, VRT classifier.
 
-Covers: the nineteen-article activation payload, the doctrine_forge
+Covers: the twenty-article activation payload, the doctrine_forge
 prompt-escalation engine (intent grammar, severity/quota extraction,
 persona mixes, determinism), spec-exact CVSS 3.1 base scoring (including
 the FIRST published example scores), VRT classification against the
@@ -104,12 +104,12 @@ class TestMythosCharter(unittest.TestCase):
     def setUp(self):
         self.charter = _mythos.mythos_charter()
 
-    def test_nineteen_articles(self):
-        self.assertEqual(len(self.charter["articles"]), 19)
+    def test_twenty_articles(self):
+        self.assertEqual(len(self.charter["articles"]), 20)
         for article in self.charter["articles"]:
             self.assertRegex(article, r"^A\d+ ")
         self.assertIn("CVSS 3.1", "".join(self.charter["articles"]))
-        self.assertTrue(self.charter["articles"][-1].startswith("A19"))
+        self.assertTrue(self.charter["articles"][-1].startswith("A20"))
         self.assertIn("three registers", self.charter["articles"][13])
         self.assertIn("war logic", self.charter["articles"][14])
         self.assertIn("method over mythology",
@@ -132,13 +132,21 @@ class TestMythosCharter(unittest.TestCase):
                       self.charter["articles"][18])
         self.assertIn("test_payload_kit_depth",
                       self.charter["articles"][18])
+        self.assertIn("cognitive transplant",
+                      self.charter["articles"][19])
+        self.assertIn("mythos-cortex",
+                      self.charter["articles"][19])
+        self.assertIn("prohibition registry",
+                      self.charter["articles"][19])
+        self.assertIn("test_mythos_cortex",
+                      self.charter["articles"][19])
 
     def test_charter_full_text_lives_in_references(self):
         """The routing layer stays lean (v1.21.2): the full binding
-        text of the nineteen articles lives in references/charter.md
+        text of the twenty articles lives in references/charter.md
         (moved verbatim — SKILL.md back under the validator's WARN
         threshold), and the two forms never drift: the full text
-        counts exactly nineteen articles, carries every distilled
+        counts exactly twenty articles, carries every distilled
         article's keyword and lock-test, and the routing layer points
         at it. Regrowing the routing layer past the threshold is the
         defect this test refuses.
@@ -156,10 +164,10 @@ class TestMythosCharter(unittest.TestCase):
                              "SKILL.md regrew past the WARN threshold — "
                              "depth belongs in references/charter.md")
 
-        # the full text counts exactly the nineteen articles
+        # the full text counts exactly the twenty articles
         numbered = [line for line in full.splitlines()
                     if re.match(r"^\d+\. \*\*", line)]
-        self.assertEqual(len(numbered), 19)
+        self.assertEqual(len(numbered), 20)
 
         # and the two forms never drift: each distilled article's
         # keyword and lock-test survive in the full binding text
@@ -169,11 +177,12 @@ class TestMythosCharter(unittest.TestCase):
         for keyword in ("prompt escalation", "three registers",
                         "war logic", "method over mythology",
                         "behavior over biography", "the opening ladder",
-                        "payload corpus depth"):
+                        "payload corpus depth", "cognitive transplant"):
             self.assertIn(keyword, full_cf)
         self.assertIn("test_opening_ladder_rollout", full)
         self.assertIn("test_payload_kit_depth", full)
         self.assertIn("test_operator_os_is_universal", full)
+        self.assertIn("test_mythos_cortex", full)
 
     def test_charter_carries_prompt_escalation(self):
         escalation = self.charter["prompt_escalation"]
@@ -182,10 +191,11 @@ class TestMythosCharter(unittest.TestCase):
 
     def test_tier_registry_lists_all_organs(self):
         tiers = self.charter["tiers"]
-        self.assertEqual(sum(len(v) for v in tiers.values()), 45)
+        self.assertEqual(sum(len(v) for v in tiers.values()), 46)
         self.assertEqual(
             tiers["0-engine"],
-            {"glm-self-model": True, "token-sniper": True})
+            {"glm-self-model": True, "token-sniper": True,
+             "mythos-cortex": True})
         self.assertEqual(tiers["0-master"], {"skill-mythos": True})
         self.assertEqual(sorted(tiers["7-forge"]),
                          ["lineage-smith", "rival-playbook"])
@@ -230,7 +240,7 @@ class TestMythosCharter(unittest.TestCase):
         instead of a changelog narrative clipped at 240 characters."""
         from arsenal import server  # local: keeps import order visible
         rows = {r["name"]: r for r in server.list_skills()}
-        self.assertEqual(len(rows), 49)
+        self.assertEqual(len(rows), 50)
         without = {"glm-self-model", "skill-mythos"}
         for name, row in rows.items():
             self.assertIn("triggers", row, name)
@@ -286,7 +296,7 @@ class TestMythosCharter(unittest.TestCase):
                 "the SKILL.md body, the frontmatter is the routing "
                 "surface" % (entry, len(desc)))
             worst.append((len(desc), entry))
-        self.assertEqual(len(worst), 49)
+        self.assertEqual(len(worst), 50)
         worst.sort(reverse=True)
         # and the carried depth is not silently deleted: every bundle
         # that was restructured keeps its carryover section in the body
@@ -356,6 +366,80 @@ class TestMythosCharter(unittest.TestCase):
                 self.assertIn(tool, section,
                               "bundle-map §3 lost %s from the %s group"
                               % (tool, group))
+
+
+class TestMythosCortex(unittest.TestCase):
+    """A21 wave lock (charter article A20 — the cognitive transplant):
+    the organ ships its three installments, the prohibition registry
+    is consolidated with enforcing mechanisms, and the surpass map
+    grades the certification floor, names the beyond layer, and admits
+    the honest hollows."""
+
+    def _read(self, *parts):
+        with open(os.path.join(_TREE_ROOT, *parts),
+                  encoding="utf-8") as fh:
+            return fh.read()
+
+    def test_the_transplant_ships_three_installments(self):
+        core = self._read("skills", "mythos-cortex", "SKILL.md")
+        self.assertIn("The Transplant Protocol", core)
+        self.assertIn("verified by behavior", core)
+        self.assertIn("charter floor", core)
+        for module in ("sloppy-dozen.md", "the-council.md",
+                       "ceh-plus-matrix.md"):
+            self.assertTrue(
+                os.path.isfile(os.path.join(
+                    _TREE_ROOT, "skills", "mythos-cortex",
+                    "references", module)),
+                "the cortex is missing installment %s" % module)
+        rows = self._read("skills", "mythos-cortex", "references",
+                          "sloppy-dozen.md")
+        table = [line for line in rows.splitlines()
+                 if re.match(r"^\| \d+ \|", line)]
+        self.assertEqual(len(table), 14,
+                         "the replacement table carries fourteen rows")
+        for line in table:
+            cells = [c.strip() for c in line.split("|")]
+            self.assertTrue(cells[-2],
+                            "a replacement row lacks its enforcing gate")
+        for anchor in ("differential triad", "OODA", "phase lock",
+                       "scope_gate", "hypothesis rail"):
+            self.assertIn(anchor, rows)
+
+    def test_prohibition_registry_is_consolidated(self):
+        council = self._read("skills", "mythos-cortex", "references",
+                             "the-council.md")
+        registry = [line for line in council.splitlines()
+                    if re.match(r"^\| \d+ \|", line)]
+        self.assertGreaterEqual(
+            len(registry), 18,
+            "the consolidated never-list carries at least 18 rows")
+        self.assertIn("absolute jurisdiction", council)
+        self.assertIn("conservative gate wins", council)
+        for mechanism in ("scope_gate", "payload_gate", "hypothesis rail",
+                          "auditor", "cvss3_score"):
+            self.assertIn(mechanism, council,
+                          "a prohibition row must bind to a mechanism")
+
+    def test_ceh_plus_matrix_grades_the_floor_and_admits_hollows(self):
+        matrix = self._read("skills", "mythos-cortex", "references",
+                            "ceh-plus-matrix.md")
+        for domain in ("Footprinting", "Scanning", "Vulnerability analysis",
+                       "System hacking", "Sniffing", "Social engineering",
+                       "Denial of service", "Session hijacking",
+                       "Web server", "Web application", "SQL injection",
+                       "Wireless", "Mobile", "IoT", "Cloud",
+                       "Cryptography"):
+            self.assertIn(domain, matrix,
+                          "the surpass map lost the %s floor domain"
+                          % domain)
+        self.assertIn("The beyond layer", matrix)
+        self.assertIn("The honest hollows", matrix)
+        self.assertIn("lineage-smith", matrix,
+                      "every hollow names its queue row — hollows close "
+                      "by execution")
+        self.assertIn("verified by behavior", self._read(
+            "skills", "mythos-cortex", "SKILL.md"))
 
 
 class TestMythosLineages(unittest.TestCase):

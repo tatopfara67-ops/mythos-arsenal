@@ -23,7 +23,11 @@ completeness-locked: the load-when table below covers every installed
 organ (locked by test_bundle_map_load_when_table_covers_every_organ),
 including the three organs the growth waves had shipped without routing
 rows — php2shell-forensics, threshold-hunter, and
-orchestrator-deception-hunter.
+orchestrator-deception-hunter. Since charter v1.26.0 (A20 — the
+cognitive transplant) the engine tier carries the decision core: the
+mythos-cortex organ installs the sloppy-dozen replacement table, the
+council jurisdiction table, and the prohibition registry once at
+activation — verified by behavior, never by self-report.
 
 ## 1. Architecture — spine + organs + execution hand
 
@@ -53,6 +57,7 @@ closure gates, R7 budgets) instead of restating them. The charter
 | --- | --- | --- | --- |
 | glm-self-model | 0 | session start of any long engagement; drift, déjà-vu, or unearned completion suspected; doctrine design; after an early engagement death | *know the engine* — the least trusted component gets its operator's manual: model-class failure geometry, labeled by epistemic class, every failure with a tell and a gate |
 | token-sniper | 0 | a file to read is larger than about 200 lines or 8 KB (scan output, logs, source), the context budget is tight, or a digest must prove it lost nothing | *extract understanding, not bytes* — filter at the shell, never in the window: profile, index, extract, collapse, ledger, surgery; no wholesale reads, and no digest without a coverage ledger |
+| mythos-cortex | 0 | session start of any engagement under Skill Mythos — installed with the spine, before the first organ select; or an engagement review grades whether the transplant held | *replace the operator, not the reading list* — the cognitive transplant (A20): the sloppy-dozen replacement table (default engine behavior mapped to cortex behavior, every row gate-enforced), the council jurisdiction table (one presiding assimilated mind per decision class; the charter floor holds absolute jurisdiction), and the prohibition registry (the consolidated never-list, every row bound to its enforcing tool or test) |
 | surface-cartographer | 1 | an engagement opens; the asset graph does not exist yet, or new assets appeared | *map before you move* — an unmapped attack surface makes every later claim weaker |
 | subdomain-hunter | 1 | the domain list is younger than the certificate logs | *passive first* — the target's own CT logs answer before the target is ever touched |
 | content-discovery | 1 | the map exists but the hidden paths do not; a 404 baseline is cheap | *calibration before claims* — a control request on every walk, so a hit means something |

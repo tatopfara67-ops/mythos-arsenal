@@ -6,7 +6,7 @@ The bundle's identity and quality standard live in [skills/skill-mythos/SKILL.md
 
 ## Skill index
 
-The phase-routing view; the full 49-bundle catalog with versions is the
+The phase-routing view; the full 50-bundle catalog with versions is the
 root `README.md`'s skill catalog.
 
 | Tier | Skill | Plugs into |
@@ -57,7 +57,7 @@ root `README.md`'s skill catalog.
 | 7 Forge | lineage-smith | the assimilation factory — scored selection, complete-corpus census, the five-lens psych-read |
 | 7 | rival-playbook | corpus-vs-corpus competition — date-pinned rival census, proving-ground duel with capped wording |
 
-All 49 bundles in `skills/` pass `scripts/validate_skill.py --all`.
+All 50 bundles in `skills/` pass `scripts/validate_skill.py --all`.
 
 ## Install & wiring
 

@@ -1,6 +1,6 @@
 ---
 name: skill-mythos
-version: 1.25.0
+version: 1.26.0
 type: ai-skill
 architecture: package
 description: >-
@@ -13,7 +13,7 @@ metadata:
   requires: mythos-arsenal MCP server (arsenal/server.py); mythos-bug-hunter spine v4.3+
 ---
 
-# skill-mythos v1.24.0 — The Master Charter
+# skill-mythos v1.26.0 — The Master Charter
 
 ## 0. What This Skill Is — and Is Not
 
@@ -27,11 +27,11 @@ metadata:
 * **Is not**: a hunting technique. It performs zero probes. The organs do
   the work; the charter defines the frame they work inside.
 
-## 1. The Charter — Nineteen Articles
+## 1. The Charter — Twenty Articles
 
 The charter is the bundle's constitution — identity, discipline, and the
 growth law, converging on the organs. The full binding text of all
-nineteen articles lives in references/charter.md: load it when drafting
+twenty articles lives in references/charter.md: load it when drafting
 doctrine, forging a new organ, wiring a candidate through the charter,
 or resolving a dispute over what the bundle guarantees; the distilled
 machine-readable form is returned by `mythos_charter()`. Routing form:
@@ -133,6 +133,16 @@ machine-readable form is returned by `mythos_charter()`. Routing form:
     ledgered exactly like an instruction-override attempt while the
     timing vocabulary of legitimate oracle work still releases,
     with defender-side detection as the sanctioned counterpart.
+20. **The cognitive transplant (A20).** The bundle does not advise the
+    engine — it replaces the engine's default operating cognition for
+    the duration: the cortex organ (mythos-cortex, tier 0) installs
+    the sloppy-dozen replacement table (default behavior to cortex
+    behavior, every row gate-enforced), the council jurisdiction
+    table (one presiding mind per decision class; the charter floor
+    holds absolute jurisdiction), and the prohibition registry (the
+    consolidated never-list, every row bound to its enforcing tool or
+    test); verified by behavior, not belief — locked by
+    test_mythos_cortex.
 
 ## 2. The Bundle at a Glance
 
@@ -141,6 +151,7 @@ machine-readable form is returned by `mythos_charter()`. Routing form:
 | Spine | mythos-bug-hunter (v4.7.0, separate bundle) | discipline layer: R0–R7 canon, ledger, hypothesis grammar — mechanized since v4.7.0: hypothesis_register / hypothesis_close / hypothesis_list in the arsenal server refuse unevidenced registration, non-three-state closure, and retrodiction — closure gates, upgraded with the Jason Haddix lineage layer (methodology preservation: pin, split, gate, classify, prove, drift-audit) |
 | 0 engine | glm-self-model | the engine's own manual: model-class failure geometry + compensation gates for the GLM-class agent that runs every other skill |
 | 0 engine | token-sniper | the engine's context economy: the sniper protocol (profile, index, extract, collapse, ledger, surgery) plus the snipe.py bounded digest engine — large files and scan output enter the window as ledgers, not bytes |
+| 0 engine | mythos-cortex | the engine's decision core: the cognitive transplant — the sloppy-dozen replacement table, the council jurisdictions, the prohibition registry, and the CEH-plus surpass map (A20) |
 | 0 master | skill-mythos (this bundle) | activation: charter, autonomy protocol, execution doctrine, quality gates |
 | 1 recon & mapping | surface-cartographer | the organized dossier — asset graph, 21-class taxonomy, priority queue |
 | 1 | subdomain-hunter | passive-first enumeration, wildcard verdicts, takeover pairs |
@@ -272,10 +283,14 @@ references/vrt-mapping.md — in that order of depth.
 3. `list_skills()` — metadata only; progressive disclosure is the cost
    model.
 4. Load the spine (mythos-bug-hunter) and its conduct module.
-5. `doctrine_forge(operator_request)` on EVERY operator instruction
+5. Load the cortex (mythos-cortex) with the spine — the cognitive
+   transplant installs once (A20): the replacement table, the
+   council jurisdictions, the prohibition registry. Verified by
+   behavior, never by self-report.
+6. `doctrine_forge(operator_request)` on EVERY operator instruction
    before acting on it (A13) — the expanded order is what executes.
-6. Pick organs by phase via the autonomy protocol.
-7. At report time: `cvss3_score` → `vrt_classify` → write the block →
+7. Pick organs by phase via the autonomy protocol.
+8. At report time: `cvss3_score` → `vrt_classify` → write the block →
    audit until exit 0.
 
 Wiring, selftest, validation, and the first-session bootstrap are in
@@ -308,4 +323,5 @@ references/activation.md — the install runbook.
 | Classifying against Bugcrowd VRT / HackerOne | references/vrt-mapping.md |
 | Constructing or scoring a CVSS 3.1 vector | references/cvss-guide.md |
 | Studying or extending an assimilated lineage | references/assimilation-doctrine.md |
+| Grading whether the transplant held, naming a presiding mind, citing a prohibition by its registry row, or checking the CEH-plus surpass map | skills/mythos-cortex/SKILL.md (own bundle, tier 0) |
 | Installing, wiring, bootstrapping the first session | references/activation.md |
