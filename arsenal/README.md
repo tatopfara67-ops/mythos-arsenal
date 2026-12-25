@@ -6,13 +6,14 @@ The bundle's identity and quality standard live in [skills/skill-mythos/SKILL.md
 
 ## Skill index
 
-The phase-routing view; the full 48-bundle catalog with versions is the
+The phase-routing view; the full 49-bundle catalog with versions is the
 root `README.md`'s skill catalog.
 
 | Tier | Skill | Plugs into |
 | --- | --- | --- |
 | 0 Master | skill-mythos | activation: seventeen charter articles (incl. A13), bundle map, autonomy protocol, quality gates — loads first, hunts nothing |
 | 0 Engine | glm-self-model | session start of any long engagement — model-class failure geometry + compensation gates for the agent that runs every organ |
+| 0 Engine | token-sniper | the engine's context economy — sniper protocol + bounded digest engine; large files and scan output enter the window as ledgers, not bytes |
 | 1 Recon & Mapping | surface-cartographer | Phase 1 — the dossier: asset graph, 21-class taxonomy, priority queue |
 | 1 | subdomain-hunter | Phase 1 — passive-first enumeration, wildcard verdicts, takeover pairs; v2: EdOverflow dangling classes |
 | 1 | content-discovery | Phase 1/3 — calibrated walks, backup/config triage; v2: Miessler corpus families |
@@ -56,7 +57,7 @@ root `README.md`'s skill catalog.
 | 7 Forge | lineage-smith | the assimilation factory — scored selection, complete-corpus census, the five-lens psych-read |
 | 7 | rival-playbook | corpus-vs-corpus competition — date-pinned rival census, proving-ground duel with capped wording |
 
-All 48 bundles in `skills/` pass `scripts/validate_skill.py --all`.
+All 49 bundles in `skills/` pass `scripts/validate_skill.py --all`.
 
 ## Install & wiring
 

@@ -182,8 +182,10 @@ class TestMythosCharter(unittest.TestCase):
 
     def test_tier_registry_lists_all_organs(self):
         tiers = self.charter["tiers"]
-        self.assertEqual(sum(len(v) for v in tiers.values()), 44)
-        self.assertEqual(tiers["0-engine"], {"glm-self-model": True})
+        self.assertEqual(sum(len(v) for v in tiers.values()), 45)
+        self.assertEqual(
+            tiers["0-engine"],
+            {"glm-self-model": True, "token-sniper": True})
         self.assertEqual(tiers["0-master"], {"skill-mythos": True})
         self.assertEqual(sorted(tiers["7-forge"]),
                          ["lineage-smith", "rival-playbook"])
@@ -228,7 +230,7 @@ class TestMythosCharter(unittest.TestCase):
         instead of a changelog narrative clipped at 240 characters."""
         from arsenal import server  # local: keeps import order visible
         rows = {r["name"]: r for r in server.list_skills()}
-        self.assertEqual(len(rows), 48)
+        self.assertEqual(len(rows), 49)
         without = {"glm-self-model", "skill-mythos"}
         for name, row in rows.items():
             self.assertIn("triggers", row, name)
@@ -284,7 +286,7 @@ class TestMythosCharter(unittest.TestCase):
                 "the SKILL.md body, the frontmatter is the routing "
                 "surface" % (entry, len(desc)))
             worst.append((len(desc), entry))
-        self.assertEqual(len(worst), 48)
+        self.assertEqual(len(worst), 49)
         worst.sort(reverse=True)
         # and the carried depth is not silently deleted: every bundle
         # that was restructured keeps its carryover section in the body

@@ -140,6 +140,7 @@ machine-readable form is returned by `mythos_charter()`. Routing form:
 | --- | --- | --- |
 | Spine | mythos-bug-hunter (v4.7.0, separate bundle) | discipline layer: R0–R7 canon, ledger, hypothesis grammar — mechanized since v4.7.0: hypothesis_register / hypothesis_close / hypothesis_list in the arsenal server refuse unevidenced registration, non-three-state closure, and retrodiction — closure gates, upgraded with the Jason Haddix lineage layer (methodology preservation: pin, split, gate, classify, prove, drift-audit) |
 | 0 engine | glm-self-model | the engine's own manual: model-class failure geometry + compensation gates for the GLM-class agent that runs every other skill |
+| 0 engine | token-sniper | the engine's context economy: the sniper protocol (profile, index, extract, collapse, ledger, surgery) plus the snipe.py bounded digest engine — large files and scan output enter the window as ledgers, not bytes |
 | 0 master | skill-mythos (this bundle) | activation: charter, autonomy protocol, execution doctrine, quality gates |
 | 1 recon & mapping | surface-cartographer | the organized dossier — asset graph, 21-class taxonomy, priority queue |
 | 1 | subdomain-hunter | passive-first enumeration, wildcard verdicts, takeover pairs |
