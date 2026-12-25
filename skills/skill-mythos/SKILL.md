@@ -193,7 +193,7 @@ machine-readable form is returned by `mythos_charter()`. Routing form:
    logic — no proprietary code, no IP theft, no unattributed borrowing
    (references/assimilation-doctrine.md).
 4. **Stability, sustainability, consistency (A4).** Deterministic and
-   auditable behavior over cleverness. The same input produces the same
+   auditable behavior over cleverness: the same input produces the same
    record; the same vector produces the same score.
 5. **Autonomy with accountability (A5).** Once activated, the agent
    self-selects, filters, and combines organs to fit the state —
