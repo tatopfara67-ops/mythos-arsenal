@@ -99,6 +99,14 @@ One term, one meaning, everywhere: pick "endpoint" or "URL", never both;
 session tokens, "today") — state rides in payload slots and operator
 messages, never the skill body.
 
+One verdict vocabulary fleet-wide: closure states are CONFIRMED /
+FALSIFIED / INCONCLUSIVE — exactly what `arsenal/hypotheses.py` STATES
+accepts and the auditor enforces; pre-closure tags are open / SUSPECTED.
+DISPROVEN is retired — it meant FALSIFIED (the preserved v3 spine protocol
+and the veritas package accept it as a legacy alias only). REPRODUCED /
+TESTED are evidence-class annotations on the path to CONFIRMED, never
+final verdicts. Locked by `arsenal/tests/test_cognitive_kernel.py`.
+
 ### Skills are tested like code (RED-GREEN-REFACTOR)
 
 No skill without a failing test first — the superpowers Iron Law, and the

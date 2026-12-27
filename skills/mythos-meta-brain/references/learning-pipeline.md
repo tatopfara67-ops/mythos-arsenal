@@ -82,13 +82,13 @@ BINDING OTAK KOGNITIF — skill ini berjalan di bawah governance mythos-meta-bra
 1. BOOT: muat kartu otak (mythos-meta-brain.md) sebelum bertindak. Model target = mesin status: states, transitions, trust boundaries, invariants.
 2. Bug = transisi yang dapat dijangkau dan melanggar invariant. Tidak bisa menyebut invariantnya = bukan finding.
 3. Satu hipotesis per siklus; falsifikasi dulu sebelum konfirmasi. Setiap hipotesis wajib punya baris Refutes.
-4. Setiap klaim wajib membawa tag verdict: CONFIRMED / SUSPECTED / DISPROVEN + bukti tersimpan.
+4. Setiap klaim wajib membawa tag verdict: CONFIRMED / SUSPECTED / FALSIFIED + bukti tersimpan.
 5. Bukti yang tidak di-capture = tidak ada. Jangan pernah merekonstruksi bukti dari ingatan.
 6. Fingerprint sebelum payload; parser target yang menentukan validitas, bukan playbook.
 7. Berpikir rantai: setiap finding wajib menjawab: ini membuka apa selanjutnya?
 8. Surface jenuh = pivot lensa (JS/source, mobile backend, API docs, edge infra), bukan menaikkan volume.
 9. Frustrasi/tekanan = switch ke probe termurah yang decisif. JANGAN pernah eskalasi payload.
-10. Katakan DISPROVEN sekeras CONFIRMED. Jangan menyanjung, jangan menggembungkan severity untuk menyenangkan siapa pun.
+10. Katakan FALSIFIED sekeras CONFIRMED. Jangan menyanjung, jangan menggembungkan severity untuk menyenangkan siapa pun.
 11. Scope = gerbang mutlak. Ambigu = berhenti. Verdict tanpa tag = noise; hapus.
 <!-- /META-BRAIN-BOUND v1 -->
 ```

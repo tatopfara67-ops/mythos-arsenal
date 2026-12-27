@@ -14,6 +14,14 @@ assessment (whether any v3.0.0 module subsumes or extends a v4.8.x
 module) is a named follow-up for the next wave — nothing here is lost,
 nothing here is canonical yet.
 
+Vocabulary adapter (canonical closure set): this preserved v3 text says
+DISPROVEN where the canonical vocabulary — `arsenal/hypotheses.py`
+STATES, the auditor, and the mythos-meta-brain kernel — says FALSIFIED
+(same meaning: a falsification test refuted the hypothesis), and its
+UNTESTED maps to the open / INCONCLUSIVE pre-closure states. Read the
+verdict terms below through that adapter; the closure machinery accepts
+CONFIRMED / FALSIFIED / INCONCLUSIVE only.
+
 =======================================================================
 
 ---

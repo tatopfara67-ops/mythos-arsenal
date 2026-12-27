@@ -1,11 +1,18 @@
 ---
 name: skill-mythos
-version: 1.26.0
+version: 1.26.1
 type: ai-skill
 architecture: package
 description: >-
-  Master activation module for the Skill Mythos bundle — the extreme-expertise
-  organ stack for pentest, bug bounty, and security research.
+  Master activation module and charter for the Skill Mythos bundle — the
+  extreme-expertise organ stack for pentest, bug bounty, and security
+  research. One call — mythos_charter() — returns the charter articles, the
+  bundle map with per-organ install status, and the quality gates every
+  finding must clear before it ships. Use when a security engagement starts
+  or resumes, when the operator orders a hunt, a pentest, a bug bounty run,
+  or a security audit, or when routing must pick the right organ for a phase
+  ("bug bounty", "pentest", "hunting celah", "audit keamanan", "lanjutkan
+  engagement", "mulai hunting", "security research").
 category: security/governance
 license: MIT
 metadata:
@@ -13,7 +20,7 @@ metadata:
   requires: mythos-arsenal MCP server (arsenal/server.py); mythos-bug-hunter spine v4.3+
 ---
 
-# skill-mythos v1.26.0 — The Master Charter
+# skill-mythos v1.26.1 — The Master Charter
 
 ## 0. What This Skill Is — and Is Not
 

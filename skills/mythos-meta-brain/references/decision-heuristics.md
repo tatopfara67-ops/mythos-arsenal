@@ -26,7 +26,7 @@ Rules:
 | TESTED | 1 execution + predicted signal | independent re-run after environment variation |
 | REPRODUCED | 2 independent runs, same signal | ≥4-node evidence chain + stability check |
 | CONFIRMED | chain + stability | report-gate eligible |
-| DISPROVEN | kill-test passed | recorded as negative knowledge, stays in the graph |
+| FALSIFIED | kill-test passed | recorded as negative knowledge, stays in the graph |
 
 Independent = different session/cache/account context, not an identical replay.
 Environment variation examples: fresh session, cleared cache, fresh account, cold start.
@@ -74,8 +74,10 @@ Emitted at session end (SKILL.md §9), exactly:
 - top surface: ... - open hypotheses: ... - scheduled kill-tests: ...
 ```
 
-Verdict vocabulary: CONFIRMED / REPRODUCED / TESTED / SUSPECTED / DISPROVEN.
-Any row at TESTED or SUSPECTED must carry "Kill-test pending: ...".
+Verdict vocabulary (canonical — matches `hypothesis_close` STATES and the auditor):
+CONFIRMED / SUSPECTED / FALSIFIED / INCONCLUSIVE. REPRODUCED / TESTED are
+evidence-class annotations on the path to CONFIRMED, never final verdicts.
+Any row not yet CONFIRMED or FALSIFIED must carry `Kill-test pending: ...`.
 
 ## 7. Pivot triggers (recap from SKILL.md §3.3)
 

@@ -23,9 +23,9 @@ resource (new ID, new account) to satisfy independence.
 Consistent signal, missing link(s). Name the missing links explicitly in meta.md. Do not
 submit SUSPECTED findings as CONFIRMED; report them as such or keep hunting.
 
-### DISPROVEN
+### FALSIFIED
 A falsification test refuted the hypothesis. Record: the test, the refuting observation,
-the evidence path. DISPROVEN entries are valuable (they stop re-hunting) — keep them.
+the evidence path. FALSIFIED entries are valuable (they stop re-hunting) — keep them.
 
 ### UNTESTED
 Everything else, including `UNTESTED (transport)` for environment failures.

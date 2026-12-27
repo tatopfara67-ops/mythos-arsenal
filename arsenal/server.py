@@ -131,7 +131,9 @@ def _bundle_dir(name: str) -> str:
 # history and park the activation clause deep in the tail, so a 240-char
 # window serves the changelog, never the trigger. The inventory now pulls
 # the clause out as its own field — the routing layer stays cheap AND
-# answers WHEN an organ fires.
+# answers WHEN an organ fires. Every bundle carries a clause: the
+# authoring-excellence wave gave the last two (the charter and the engine
+# manual) their activation clauses.
 _TRIGGER_HEAD = re.compile(r"\buse (?:this skill |it )?when(?:ever)?\b",
                            re.IGNORECASE)
 # clause terminator: a period followed by space/end — but not the period
@@ -142,8 +144,8 @@ _TRIGGER_TAIL = re.compile(r"(?<!\.[a-z])\.(?=\s|$)", re.IGNORECASE)
 def _triggers(description: str) -> str:
     """The 'Use when...' activation clause of a description, <=240 chars.
 
-    Framework bundles whose identity is their activation (charter, spine,
-    proving ground, engine manual) carry no such clause and serve ''."""
+    Every bundle carries the clause — the authoring-excellence wave closed
+    the last two gaps (the charter and the engine manual)."""
     m = _TRIGGER_HEAD.search(description or "")
     if not m:
         return ""
@@ -183,12 +185,53 @@ def list_skills() -> list[dict]:
     return out
 
 
+# The cognitive-kernel inheritance (the P0 load_cognitive_kernel mechanism).
+# Every tactical organ rides under the mythos-meta-brain kernel: the §10
+# binding block (BRAIN CARD + authority + state rule) is served LIVE from the
+# kernel bundle and appended to every get_skill response, so a kernel edit
+# propagates to all organs without editing fifty-odd bundle files. A missing
+# kernel must never silently strip the gates from served organs — it is a
+# repo-integrity defect, surfaced by the lock tests, not papered over here.
+_KERNEL_BUNDLE = "mythos-meta-brain"
+_KERNEL_BIND_OPEN = "<!-- MYTHOS META BRAIN — BOUND"
+_KERNEL_BIND_CLOSE = "<!-- /MYTHOS META BRAIN"
+
+
+def _cognitive_kernel_binding() -> str:
+    """The §10 binding block, extracted live from the kernel's SKILL.md."""
+    path = os.path.join(paths.skills_dir(), _KERNEL_BUNDLE, "SKILL.md")
+    try:
+        with open(path, encoding="utf-8", errors="replace") as fh:
+            text = fh.read()
+    except OSError:
+        return ""
+    start = text.find(_KERNEL_BIND_OPEN)
+    if start < 0:
+        return ""
+    close = text.find(_KERNEL_BIND_CLOSE, start)
+    if close < 0:
+        return ""
+    tail = text.find("-->", close)
+    if tail < 0:
+        return ""
+    return text[start:tail + 3].rstrip()
+
+
 @mcp.tool()
 def get_skill(name: str) -> str:
-    """Load the full SKILL.md of one skill (the routing layer, on demand)."""
+    """Load the full SKILL.md of one skill (the routing layer, on demand).
+
+    Tactical bundles ride under the cognitive kernel: the §10 binding block
+    is appended automatically, served live from mythos-meta-brain, so kernel
+    edits propagate to every served organ without touching bundle files."""
     with open(os.path.join(_bundle_dir(name), "SKILL.md"),
               encoding="utf-8", errors="replace") as fh:
-        return fh.read()
+        body = fh.read()
+    if name != _KERNEL_BUNDLE:
+        binding = _cognitive_kernel_binding()
+        if binding:
+            return body.rstrip() + "\n\n" + binding + "\n"
+    return body
 
 
 @mcp.tool()

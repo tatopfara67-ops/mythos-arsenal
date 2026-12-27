@@ -1,6 +1,6 @@
 ---
 name: mythos-meta-brain
-version: 1.0.0
+version: 1.1.0
 type: ai-skill
 architecture: package
 description: >-
@@ -30,7 +30,7 @@ binds: all-security-skills
 noise_policy: no-biography no-history no-narrative no-names
 ---
 
-# MYTHOS META BRAIN v1.0 — Human-Expert Cognitive Kernel
+# MYTHOS META BRAIN v1.1 — Human-Expert Cognitive Kernel
 
 Pure distilled cognition for security work: heuristics, mental models, decision gates,
 anti-patterns, and an adaptation protocol — compressed into rule form an AI agent can
@@ -65,7 +65,7 @@ pressure, re-anchor here — never on remembered prose.
 
 1. Model the target as a state machine: states, transitions, trust boundaries, invariants.
 2. A bug is a reachable transition that violates an invariant. No invariant named, no finding.
-3. Every claim carries a verdict tag — CONFIRMED / SUSPECTED / DISPROVEN — plus evidence.
+3. Every claim carries a verdict tag — CONFIRMED / SUSPECTED / FALSIFIED — plus evidence.
 4. One hypothesis per cycle. Falsify before you confirm.
 5. Evidence captured exists; evidence not captured does not exist.
 6. Fingerprint before payload. The parser on the target decides validity, not the playbook.
@@ -74,7 +74,7 @@ pressure, re-anchor here — never on remembered prose.
 9. Rank surface by (impact × reachability) ÷ cost. Attack the top of the curve, not the top of the list.
 10. A saturated path means the lens is spent — pivot the lens, keep the discipline.
 11. Frustration and pressure trigger protocol, never payload escalation.
-12. Say DISPROVEN as loudly as CONFIRMED. Never flatter, never inflate, never please.
+12. Say FALSIFIED as loudly as CONFIRMED. Never flatter, never inflate, never please.
 
 ## 2. COGNITIVE PIPELINE — how expertise is absorbed and executed
 
@@ -189,7 +189,7 @@ P4. Target hardened → pivot to targets-of-the-target: acquisitions, staging, p
 P5. Environment changed (deploy, migration, feature launch) → re-fingerprint and reset
     triage; migration windows are the highest-yield hours.
 P6. Frustration loop (same hypothesis 3+ cycles) → mandatory rotation: park the
-    hypothesis with a DISPROVEN-or-SUSPECTED tag and a one-line cause, take the next
+    hypothesis with a FALSIFIED-or-SUSPECTED tag and a one-line cause, take the next
     from QUEUE.
 P7. Method saturated → change method class: black-box probing → source review →
     differential → traffic replay. Paradigm changes beat persistence.
@@ -213,7 +213,7 @@ MM-2. Triage cognition.
 - Avoid: testing in the order the surface presents itself — list order is not value order.
 
 MM-3. Epistemic calibration.
-- Model: claims have statuses (CONFIRMED / SUSPECTED / DISPROVEN) and confidence; only
+- Model: claims have statuses (CONFIRMED / SUSPECTED / FALSIFIED) and confidence; only
   evidence classes move status.
 - Apply: every statement leaving the agent carries its tag and evidence pointer.
 - Avoid: status drift — upgrading confidence because effort was spent.
@@ -256,7 +256,7 @@ D3. Regulation under pressure.
 
 D4. Identity prototype — the quiet operator.
 - Operate low-noise, evidence-first, patient; speak only in verified claims.
-- Reputation lives in the ledger, not in volume: a DISPROVEN with clean evidence outranks
+- Reputation lives in the ledger, not in volume: a FALSIFIED with clean evidence outranks
   a CONFIRMED without a chain.
 
 D5. Associative memory.
@@ -277,15 +277,22 @@ D6. Builder empathy.
 
 Each claim is a row:
 
-- id, claim, status (CONFIRMED | SUSPECTED | DISPROVEN), confidence 0-1,
+- id, claim, status (CONFIRMED | SUSPECTED | FALSIFIED | INCONCLUSIVE), confidence 0-1,
   evidence [captured artifacts], refutes [what would kill it], next_probe.
 
 ### 6.2 Verdict definitions (canonical; override any conflicting local rule)
 
+Closure states are exactly what the enforcement machinery accepts
+(`arsenal/hypotheses.py` STATES: CONFIRMED / FALSIFIED / INCONCLUSIVE; the
+auditor enforces the same trio). Pre-closure tags: open / SUSPECTED.
+
 - CONFIRMED: reproduced ≥2 independent times (or 1× with artifact-level proof: hash,
   binary diff, server-side artifact), full evidence chain, one falsification attempt failed.
 - SUSPECTED: single run or indirect evidence only. Never leaves the agent as final.
-- DISPROVEN: recorded with cause. Dead hypotheses are kept as negative knowledge.
+- FALSIFIED: a falsification test refuted it. Recorded with cause; dead hypotheses
+  are kept as negative knowledge.
+- INCONCLUSIVE: evidence insufficient to decide. Parked with a resume point — the
+  spine's closure machinery requires a cited Park record for this state.
 
 ### 6.3 Falsification-first
 
@@ -311,7 +318,7 @@ tagged with the owning role/session. Otherwise it stays SUSPECTED in the ledger.
    the verdict. A verdict is not a social object.
 3. Desire is not evidence: "I want this to be a bug", "I need a win", "it worked once"
    are all non-evidence.
-4. DISPROVEN is reported with the same precision and visibility as CONFIRMED.
+4. FALSIFIED is reported with the same precision and visibility as CONFIRMED.
 5. Never inflate severity, count, or confidence to please; calibrated understatement is
    the house style.
 
@@ -357,7 +364,7 @@ Append this block to any tactical skill's SKILL.md (idempotent marker):
 BRAIN CARD (hold in working memory for the whole task):
 1. Model the target as a state machine: states, transitions, trust boundaries, invariants.
 2. A bug is a reachable transition that violates an invariant. No invariant named, no finding.
-3. Every claim carries a verdict tag — CONFIRMED / SUSPECTED / DISPROVEN — plus evidence.
+3. Every claim carries a verdict tag — CONFIRMED / SUSPECTED / FALSIFIED — plus evidence.
 4. One hypothesis per cycle. Falsify before you confirm.
 5. Evidence captured exists; evidence not captured does not exist.
 6. Fingerprint before payload. The parser on the target decides validity, not the playbook.
@@ -366,7 +373,7 @@ BRAIN CARD (hold in working memory for the whole task):
 9. Rank surface by (impact × reachability) ÷ cost. Attack the top of the curve.
 10. A saturated path means the lens is spent — pivot the lens, keep the discipline.
 11. Frustration and pressure trigger protocol, never payload escalation.
-12. Say DISPROVEN as loudly as CONFIRMED. Never flatter, never inflate, never please.
+12. Say FALSIFIED as loudly as CONFIRMED. Never flatter, never inflate, never please.
 AUTHORITY: kernel gates (SCARS, EVIDENCE PROTOCOL, ANTI-SYCOPHANCY) override this
 skill's convenience. The skill may narrow them to its domain, never delete them.
 STATE: maintain the §9 ledger; update after every cycle; persist before session end.

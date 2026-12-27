@@ -33,9 +33,11 @@ Three small artifacts, stdlib only:
 |---|---|
 | `confirmed` | invariant named · all 4 evidence slots captured + digest-sealed · impact in one concrete sentence · falsification attempted **and survived** · reproduced >= 2x (or 1x with artifact-level proof) |
 | `suspected` | a hypothesis. Shippable as a lead; the gate prints the advisory *path to CONFIRMED* |
-| `disproven` | the refuting observation recorded. Dead hypotheses are knowledge; silence is not |
+| `falsified` | the refuting observation recorded. Dead hypotheses are knowledge; silence is not |
 
 A fabricated artifact blocks **every** verdict — a chain that lies about its paper cannot be trusted on its word.
+
+> **Vocabulary:** `falsified` is the canonical closure token, shared with the arsenal's hypothesis machinery (`arsenal/hypotheses.py` STATES) and the mythos-meta-brain kernel. Legacy chains may say `disproven`; the verifier and the gate normalize it to `falsified` on read.
 
 ## Quickstart
 
@@ -43,7 +45,7 @@ A fabricated artifact blocks **every** verdict — a chain that lies about its p
 # ships inside the Mythos Arsenal repository
 git clone https://github.com/tatopfara67-ops/mythos-arsenal.git
 cd mythos-arsenal/veritas
-python3 -m unittest discover -s tests -v      # 10 tests, zero dependencies
+python3 -m unittest discover -s tests -v      # 13 tests, zero dependencies
 
 # verify a chain's structure + digest seals
 python3 -m mythos_veritas verify examples/confirmed-xss.chain.json
@@ -79,7 +81,7 @@ The gate blocks all of it, by name, with the exact reason each violation matters
 | `mythos_veritas/report.py` | gate-aware markdown renderer |
 | `mythos_veritas/cli.py` | `verify` / `gate` / `report` commands |
 | `examples/` | positive control (disciplined chain) + negative control (hallucinated chain) |
-| `tests/` | stdlib-only unittest suite (10 tests) |
+| `tests/` | stdlib-only unittest suite (13 tests) |
 | `ROADMAP.md` | signed chains, adapters, replay engine, v1.0 |
 
 ## Relationship to the Mythos Arsenal

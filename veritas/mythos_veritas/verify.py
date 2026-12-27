@@ -2,7 +2,8 @@
 
 stdlib only. A chain is structurally VALID when:
   - required top-level keys are present
-  - verdict is one of confirmed / suspected / disproven
+  - verdict is one of confirmed / suspected / falsified (legacy alias:
+    disproven, normalized on read)
   - schema_version is supported
   - every evidence artifact that carries "raw" also carries a "sha256"
     digest that matches sha256(raw) exactly
@@ -19,7 +20,11 @@ import pathlib
 import re
 
 DIGEST_RE = re.compile(r"^[a-f0-9]{64}$")
-VERDICTS = {"confirmed", "suspected", "disproven"}
+VERDICTS = {"confirmed", "suspected", "falsified"}
+# Legacy adapter: pre-unification chains said "disproven". The canonical
+# closure vocabulary - shared with arsenal/hypotheses.py STATES and the
+# meta-brain kernel - is "falsified". Aliases normalize on read.
+LEGACY_VERDICTS = {"disproven": "falsified"}
 SLOTS = ("request", "response", "state_before", "state_after")
 TOP_REQUIRED = ("schema_version", "chain_id", "target", "hypothesis", "verdict", "created_at")
 
@@ -33,6 +38,11 @@ def load_chain(path: str) -> dict:
     return json.loads(pathlib.Path(path).read_text(encoding="utf-8"))
 
 
+def normalize_verdict(verdict):
+    """Map legacy verdict tokens onto the canonical vocabulary."""
+    return LEGACY_VERDICTS.get(verdict, verdict)
+
+
 def verify_chain(chain: dict) -> list:
     """Return a list of structural problems. Empty list == structurally valid."""
     problems = []
@@ -44,9 +54,9 @@ def verify_chain(chain: dict) -> list:
             problems.append("missing required key: " + key)
 
     verdict = chain.get("verdict")
-    if verdict is not None and verdict not in VERDICTS:
+    if verdict is not None and normalize_verdict(verdict) not in VERDICTS:
         problems.append(
-            "verdict: unknown value %r (allowed: confirmed / suspected / disproven)" % (verdict,)
+            "verdict: unknown value %r (allowed: confirmed / suspected / falsified)" % (verdict,)
         )
 
     if chain.get("schema_version") not in (None, "0.1"):

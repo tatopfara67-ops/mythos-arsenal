@@ -1,0 +1,40 @@
+name: gate-chain
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies (pinned by requirements.txt)
+        run: pip install -r requirements.txt
+
+      - name: Skill structure validation (every bundle)
+        run: python3 scripts/validate_skill.py --all
+
+      - name: Arsenal unit + lock tests
+        run: python3 -m unittest discover -s arsenal/tests
+
+      - name: Veritas suite (evidence-chain standard)
+        run: |
+          cd veritas
+          python3 -m unittest discover -s tests
+
+      - name: MCP server selftest (tool registry)
+        run: python3 arsenal/server.py --selftest
+
+      - name: Report auditor gate (worked engagement example)
+        run: python3 auditor/audit_report.py examples/worked-engagement/report.md
+
+      - name: Code-audit report gate (worked example)
+        run: python3 skills/mythos-code-audit/scripts/audit_code_report.py skills/mythos-code-audit/example/worked-example.md

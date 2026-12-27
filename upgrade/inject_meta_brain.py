@@ -96,12 +96,15 @@ def gate_block() -> str:
     return (
         "\n## " + GATE_MARKER + "\n\n"
         "At session end this skill MUST emit the Meta Brain Ledger (format:\n"
-        "`mythos-meta-brain` SKILL.md Section 7 / decision-heuristics.md Section 6):\n\n"
+        "`mythos-meta-brain` SKILL.md Section 9 / decision-heuristics.md Section 6):\n\n"
         "| # | Hypothesis | Verdict | Evidence nodes | Kill-test status |\n"
         "|---|---|---|---|---|\n\n"
-        "Verdicts allowed: CONFIRMED (>=2 independent reproductions, chain >=4 nodes) /\n"
-        "REPRODUCED / TESTED (reproduced once) / SUSPECTED / DISPROVEN (kill-test passed).\n"
-        "Rows at TESTED or SUSPECTED must carry `Kill-test pending: ...`.\n"
+        "Verdicts allowed (canonical — matches hypothesis_close STATES and the\n"
+        "auditor): CONFIRMED (>=2 independent reproductions, chain >=4 nodes) /\n"
+        "SUSPECTED / FALSIFIED (kill-test passed) / INCONCLUSIVE (parked, resume\n"
+        "point required). REPRODUCED / TESTED are evidence-class annotations on\n"
+        "the path to CONFIRMED, never final verdicts.\n"
+        "Rows not yet CONFIRMED or FALSIFIED must carry `Kill-test pending: ...`.\n"
         "A claim without a confidence level is not a claim — it is noise. Delete it.\n"
     )
 

@@ -87,7 +87,7 @@ trigger. Never rewrite history — append corrections if a past entry was wrong.
 ## 7. RESUME PROTOCOL
 
 1. Read state.md. 2. Read chain.md (if present). 3. Read meta.md of every candidate not
-DISPROVEN. 4. Re-read the program brief scope section. 5. Re-anchor (Core §5.1). 6. Only
+FALSIFIED. 4. Re-read the program brief scope section. 5. Re-anchor (Core §5.1). 6. Only
 then send the first request. If state.md is missing but the workspace exists, treat the
 session as new, note the anomaly in the new state.md, and do not trust leftover evidence
 folders as "current".

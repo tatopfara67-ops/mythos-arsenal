@@ -11,4 +11,4 @@ Three artifacts:
 Stdlib only. No dependencies, no network, no trust required.
 """
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"

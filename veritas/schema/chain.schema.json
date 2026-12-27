@@ -41,7 +41,7 @@
     },
     "refuting_observation": { "type": "string" },
     "impact": { "type": "string" },
-    "verdict": { "enum": ["confirmed", "suspected", "disproven"] },
+    "verdict": { "enum": ["confirmed", "suspected", "falsified", "disproven"], "description": "canonical closure vocabulary: confirmed / suspected / falsified; legacy alias disproven normalizes to falsified" },
     "reproductions": { "type": "integer", "minimum": 0 },
     "artifact_proof": { "type": "boolean" },
     "created_at": { "type": "string" }

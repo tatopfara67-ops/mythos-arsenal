@@ -1,6 +1,6 @@
 ---
 name: glm-self-model
-version: 1.1.2
+version: 1.1.3
 type: ai-skill
 architecture: package
 description: >-
@@ -9,14 +9,20 @@ description: >-
   plus the compensation gates that make long-horizon work survive the engine's
   documented bending modes: positional attention decay, salience capture, the
   ending gradient, confidence without measurement, and zero weight-level
-  persistence.
+  persistence. Use when a session runs long enough for context pressure to
+  bend verdicts, when fresh-eyes re-derivation is due before a CONFIRMED
+  closure, when state must survive compaction or a session handoff, when
+  confidence is claimed without a measurement, or when the operator asks why
+  the agent drifted, forgot, or re-derived ("why did it forget", "positional
+  decay", "ending gradient", "fresh eyes", "context compaction", "agent
+  drift").
 category: security/agent-cognition
 license: MIT
 metadata:
   author: tatopfara67-ops
 ---
 
-# glm-self-model v1.1.1 — The Engine's Own Manual
+# glm-self-model v1.1.3 — The Engine's Own Manual
 
 ## 0. What This Skill Is — and What It Refuses to Be
 

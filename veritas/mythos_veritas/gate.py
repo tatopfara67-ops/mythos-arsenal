@@ -13,15 +13,16 @@ Hard laws (the Mythos meta-brain evidence protocol, made executable):
                 is shippable as a lead) but lists the advisory path to
                 CONFIRMED.
 
-  disproven  -> a refuting observation is recorded. Dead hypotheses are
-                knowledge; unlabeled silence is not.
+  falsified  -> a refuting observation is recorded. Dead hypotheses are
+                knowledge; unlabeled silence is not. (Legacy chains may
+                say `disproven`; it normalizes to `falsified`.)
 
 Fabricated artifacts (digest mismatch found by the verifier) block every
 verdict - a chain that lies about its paper cannot be trusted on its word.
 """
 from __future__ import annotations
 
-from .verify import SLOTS, verify_chain
+from .verify import SLOTS, normalize_verdict, verify_chain
 
 
 def _confirmed_requirements(chain: dict) -> list:
@@ -85,7 +86,7 @@ def _confirmed_requirements(chain: dict) -> list:
 def gate_chain(chain: dict) -> dict:
     """Judge a chain. Returns a gate result dict (never raises on bad input)."""
     structural = verify_chain(chain)
-    verdict = (chain.get("verdict") or "").strip().lower()
+    verdict = normalize_verdict((chain.get("verdict") or "").strip().lower())
     blocking = []
     advisory = []
 
@@ -95,17 +96,17 @@ def gate_chain(chain: dict) -> dict:
         if not (chain.get("hypothesis") or "").strip():
             blocking.append("hypothesis present (even a suspected finding needs one)")
         advisory = [message for ok, message in _confirmed_requirements(chain) if not ok]
-    elif verdict == "disproven":
+    elif verdict == "falsified":
         falsification = chain.get("falsification") or {}
         refuting = (chain.get("refuting_observation") or "").strip()
         if not (falsification.get("result") == "broke" or refuting):
             blocking.append(
-                "refuting observation recorded (say DISPROVEN with the same "
+                "refuting observation recorded (say FALSIFIED with the same "
                 "precision as CONFIRMED - record what killed it)"
             )
     else:
         blocking.append(
-            "verdict present and one of confirmed / suspected / disproven"
+            "verdict present and one of confirmed / suspected / falsified"
         )
 
     return {

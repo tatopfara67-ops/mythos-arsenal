@@ -274,25 +274,28 @@ class TestMythosCharter(unittest.TestCase):
         """Audit finding 1 lock: the routing inventory must answer WHEN an
         organ fires. Descriptions park the 'Use when' clause thousands of
         characters in — list_skills now serves it as its own triggers field
-        instead of a changelog narrative clipped at 240 characters."""
+        instead of a changelog narrative clipped at 240 characters. The
+        authoring-excellence wave closed the last two gaps: the charter
+        (skill-mythos) and the engine manual (glm-self-model) gained their
+        activation clauses, so EVERY bundle now answers when it fires."""
         from arsenal import server  # local: keeps import order visible
         rows = {r["name"]: r for r in server.list_skills()}
         self.assertEqual(len(rows), 53)
-        without = {"glm-self-model", "skill-mythos"}
         for name, row in rows.items():
             self.assertIn("triggers", row, name)
             self.assertLessEqual(len(row["triggers"]), 240, name)
-            if name in without:
-                self.assertEqual(row["triggers"], "", name)
-            else:
-                self.assertTrue(
-                    row["triggers"].lower().startswith(
-                        ("use when", "use this skill when",
-                         "use it when")),
-                    "%s: unexpected clause head %r"
-                    % (name, row["triggers"][:60]))
+            self.assertTrue(
+                row["triggers"].lower().startswith(
+                    ("use when", "use this skill when",
+                     "use it when")),
+                "%s: unexpected clause head %r"
+                % (name, row["triggers"][:60]))
         # routing anchors named by the audit: the firing hooks must now be
         # visible at the listing surface, not buried past the window
+        self.assertIn("security engagement starts",
+                      rows["skill-mythos"]["triggers"])
+        self.assertIn("context pressure",
+                      rows["glm-self-model"]["triggers"])
         self.assertIn("test SSRF", rows["ssrf-playbook"]["triggers"])
         self.assertIn("enumerate subdomains",
                       rows["subdomain-hunter"]["triggers"])

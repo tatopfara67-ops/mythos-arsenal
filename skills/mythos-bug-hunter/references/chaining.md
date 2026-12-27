@@ -26,7 +26,7 @@ Every chain node is described by five fields — unknown fields mean the node is
 | Precondition | What must already be true (deployment mode, version, config flag, cloud setting, traffic level, header behavior FE vs BE)? |
 | Trigger | What request/event activates the bug? |
 | Pivot/Gadget | What mechanism turns the bug into the next capability (redirect, cached JS, reflected response, credential exposure)? |
-| Verdict | CONFIRMED / SUSPECTED / DISPROVEN (per-node verdicts; a chain of SUSPECTED nodes is not a chain) |
+| Verdict | CONFIRMED / SUSPECTED / FALSIFIED (per-node verdicts; a chain of SUSPECTED nodes is not a chain) |
 | Reliability | Attempts, success rate, timing, volume needed (RQP took 27,000 requests in one documented case) |
 
 Maintain this in `chain.md` (template in Core §3). Verify PRECONDITIONS as aggressively as

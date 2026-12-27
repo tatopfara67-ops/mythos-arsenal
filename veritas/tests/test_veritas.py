@@ -69,7 +69,9 @@ class GateTests(unittest.TestCase):
         self.assertEqual(result["blocking"], [])
         self.assertTrue(len(result["advisory"]) >= 2, result["advisory"])
 
-    def test_disproven_without_refutation_is_blocked(self):
+    def test_legacy_disproven_without_refutation_is_blocked(self):
+        """The legacy `disproven` token rides the alias adapter into the
+        falsified branch and is held to the same bar."""
         chain = {
             "schema_version": "0.1",
             "chain_id": "MV-T-0001",
@@ -80,7 +82,50 @@ class GateTests(unittest.TestCase):
         }
         result = gate_chain(chain)
         self.assertFalse(result["passed"], result)
+        self.assertEqual(result["verdict"], "falsified")
         self.assertTrue(any("refuting" in b for b in result["blocking"]), result["blocking"])
+
+    def test_falsified_without_refutation_is_blocked(self):
+        chain = {
+            "schema_version": "0.1",
+            "chain_id": "MV-T-0003",
+            "target": {"name": "taskboard-lite"},
+            "hypothesis": "x",
+            "verdict": "falsified",
+            "created_at": "2026-12-27T00:00:00Z",
+        }
+        result = gate_chain(chain)
+        self.assertFalse(result["passed"], result)
+        self.assertTrue(any("FALSIFIED" in b for b in result["blocking"]), result["blocking"])
+
+    def test_falsified_with_refutation_passes(self):
+        chain = {
+            "schema_version": "0.1",
+            "chain_id": "MV-T-0004",
+            "target": {"name": "taskboard-lite"},
+            "hypothesis": "x",
+            "verdict": "falsified",
+            "refuting_observation": "control run rejected the forged token (R-004)",
+            "created_at": "2026-12-27T00:00:00Z",
+        }
+        self.assertEqual(verify_chain(chain), [])
+        result = gate_chain(chain)
+        self.assertTrue(result["passed"], result)
+
+    def test_legacy_disproven_alias_normalizes_to_falsified(self):
+        legacy = {
+            "schema_version": "0.1",
+            "chain_id": "MV-T-0005",
+            "target": {"name": "taskboard-lite"},
+            "hypothesis": "x",
+            "verdict": "disproven",
+            "refuting_observation": "control run rejected the forged token (R-004)",
+            "created_at": "2026-12-27T00:00:00Z",
+        }
+        self.assertEqual(verify_chain(legacy), [])
+        result = gate_chain(legacy)
+        self.assertTrue(result["passed"], result)
+        self.assertEqual(result["verdict"], "falsified")
 
     def test_missing_verdict_is_blocked(self):
         result = gate_chain({"chain_id": "MV-T-0002"})
