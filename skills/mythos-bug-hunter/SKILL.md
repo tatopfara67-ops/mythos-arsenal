@@ -1,6 +1,6 @@
 ---
 name: mythos-bug-hunter
-version: 4.8.2
+version: 4.8.3
 type: ai-skill
 architecture: package
 description: >-
@@ -438,6 +438,7 @@ preimage work, key recovery attacks on primitives. The JWT catalog is in
 
 | Load when… | Module |
 |---|---|
+| Assessing the transcription line's parallel protocol — the v3.0.0 core rewrite preserved on record by the reconciliation merge, with its eleven modules riding this directory | `references/v3-core-protocol.md` |
 | Engagement entry; mode selection (R / V / E / F) | `references/activation-and-modes.md` |
 | Phase 3–4 reasoning deep-dives: validation loop, verdict calibration, evidence chain, differential matrix | `references/reasoning-engine.md` |
 | Phase 2–3: formal logic (deduction, induction, abduction), Bayesian updates, likelihood tables, calculation precision | `references/logic-and-probability.md` |

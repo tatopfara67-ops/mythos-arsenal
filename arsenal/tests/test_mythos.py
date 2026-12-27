@@ -198,17 +198,17 @@ class TestMythosCharter(unittest.TestCase):
 
     def test_tier_registry_lists_all_organs(self):
         tiers = self.charter["tiers"]
-        self.assertEqual(sum(len(v) for v in tiers.values()), 46)
+        self.assertEqual(sum(len(v) for v in tiers.values()), 48)
         self.assertEqual(
             tiers["0-engine"],
             {"glm-self-model": True, "token-sniper": True,
-             "mythos-cortex": True})
+             "mythos-cortex": True, "mythos-meta-brain": True})
         self.assertEqual(tiers["0-master"], {"skill-mythos": True})
         self.assertEqual(sorted(tiers["7-forge"]),
                          ["lineage-smith", "rival-playbook"])
         self.assertEqual(sorted(tiers["4-incident"]),
                          ["adversary-tracker", "aof-hunter",
-                          "php2shell-forensics"])
+                          "killswitch-hunter", "php2shell-forensics"])
         self.assertEqual(sorted(tiers["3-deep-technical"]), [
             "cache-playbook", "cloud-config-auditor", "injection-lab",
             "mobile-hunter", "prototype-playbook", "quantum-horizon",
@@ -247,7 +247,7 @@ class TestMythosCharter(unittest.TestCase):
         instead of a changelog narrative clipped at 240 characters."""
         from arsenal import server  # local: keeps import order visible
         rows = {r["name"]: r for r in server.list_skills()}
-        self.assertEqual(len(rows), 50)
+        self.assertEqual(len(rows), 52)
         without = {"glm-self-model", "skill-mythos"}
         for name, row in rows.items():
             self.assertIn("triggers", row, name)
@@ -303,7 +303,7 @@ class TestMythosCharter(unittest.TestCase):
                 "the SKILL.md body, the frontmatter is the routing "
                 "surface" % (entry, len(desc)))
             worst.append((len(desc), entry))
-        self.assertEqual(len(worst), 50)
+        self.assertEqual(len(worst), 52)
         worst.sort(reverse=True)
         # and the carried depth is not silently deleted: every bundle
         # that was restructured keeps its carryover section in the body
@@ -475,14 +475,15 @@ class TestMythosCortex(unittest.TestCase):
 
 
 class TestMythosLineages(unittest.TestCase):
-    def test_registry_lists_thirty_three_lineages_all_installed(self):
+    def test_registry_lists_thirty_four_lineages_all_installed(self):
         registry = _mythos.mythos_lineages()
-        self.assertEqual(registry["count"], 33)
+        self.assertEqual(registry["count"], 34)
         by_organ = {e["organ"]: e for e in registry["lineages"]}
         for organ in ("adversary-tracker", "scan-economist", "module-smith",
                       "pipeline-smith", "feedback-fuzzer",
                       "template-scanner", "packet-orchestrator",
-                      "chain-architect", "desync-hunter", "deep-teardown",
+                      "chain-architect", "killswitch-hunter", "desync-hunter",
+                      "deep-teardown",
                       "ghost-crawler", "mirror-hunter",
                       "auth-boundary-mapper",
                       "signal-smith", "trust-graph-hunter",
@@ -528,6 +529,7 @@ class TestMythosLineages(unittest.TestCase):
         layer — the guard list covers all 36 modules on record."""
         organs = [
             "adversary-tracker", "auth-boundary-mapper",
+            "killswitch-hunter",
             "business-logic-hunter", "cache-playbook", "chain-architect",
             "cloud-config-auditor", "content-discovery", "deep-teardown",
             "desync-hunter", "feedback-fuzzer", "ghost-crawler",
@@ -567,14 +569,15 @@ class TestMythosLineages(unittest.TestCase):
         falsifiers. The forge-tier organs carry their named
         equivalents instead (psychology-catalog, campaign-protocol,
         failure-geometry — plus, since the forge tier's own runtime
-        wave, references/forge-os.md) — the guard covers the 31
+        wave, references/forge-os.md) — the guard covers the 32
         person-lineage organs on record."""
         organs = [
             "adversary-tracker", "auth-boundary-mapper",
             "business-logic-hunter", "cache-playbook", "chain-architect",
             "cloud-config-auditor", "content-discovery", "deep-teardown",
             "desync-hunter", "feedback-fuzzer", "ghost-crawler",
-            "harness-smith", "interior-cartographer", "mirror-hunter",
+            "harness-smith", "interior-cartographer", "killswitch-hunter",
+            "mirror-hunter",
             "mobile-hunter", "module-smith", "mythos-bug-hunter",
             "oauth-flow-auditor", "opsec-discipline", "packet-orchestrator",
             "pipeline-smith",
@@ -615,7 +618,7 @@ class TestMythosLineages(unittest.TestCase):
         closed with its two person-lineage special cases: the
         Shimomura runtime (the hunt's telemetry-reading ladder) and
         the spine itself (the onboarding corpus-reading ladder) —
-        all 31 person-lineage organs carry the ladder, so this list
+        all 32 person-lineage organs carry the ladder, so this list
         is the lock."""
         rollout = [
             "adversary-tracker", "auth-boundary-mapper",

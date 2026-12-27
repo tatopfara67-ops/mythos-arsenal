@@ -1,6 +1,6 @@
 ---
 name: lineage-smith
-version: 1.11.0
+version: 1.12.0
 type: ai-skill
 architecture: package
 description: >-
@@ -10,24 +10,24 @@ description: >-
   papers, journals, tools, advisories, post-mortems — read in full, never
   snippet-mined), model the psychology and the thinking from documented
   behavior only, extract the decision logic, and forge the executable
-  method into an organ BORN with its method layer and wired through
-  charter, registry, and gates. Since v1.11.0 the forge runs the
-  full-spectrum composition (A21): the three data pillars (Wins, Scars,
-  Pivot), the framework and deep-psychology lens families under their
-  evidence contract, and the three bias guards. Use when the operator
-  nominates a figure for assimilation, orders corpus growth, or asks for
-  the next organ ("rakit skill dari tokoh", "pelajari tokoh hacker",
-  "analisis psikologi tokoh", "assimilate a lineage", "forge a new organ",
-  "the next legend", "corpus growth").
+  method into an organ BORN with its method layer, wired through charter,
+  registry, and gates. Since v1.12.0 the forge runs the full-spectrum
+  composition (A21): the three data pillars (Wins / Scars / Pivot,
+  contrastive rule and survivorship guard aboard), the C1-C6 and D1-D6
+  lens families under the A21 evidence contract, and the three bias
+  guards. Use when the operator nominates a figure for assimilation,
+  orders corpus growth, or asks for the next organ ("rakit skill dari
+  tokoh", "pelajari tokoh hacker", "assimilate a lineage", "forge a new
+  organ", "the next legend", "corpus growth").
 category: security/craft-forge
 license: MIT
 metadata:
   author: tatopfara67-ops
-  lineage: v1 — the operator's assimilation doctrine, the standing brief behind the three method waves — find the figures, read everything public, model the thinking, ship the method; 31 organs and 32 figures on the registry under this doctrine (trust-graph-hunter carries both its founding lineage and its upgrade lineage, and the spine carries its first lineage as the v4.6.0 upgrade), the first eight candidate-queue executions landed protocol-forensics (the Dan Kaminsky lineage), interior-cartographer (the James Forshaw lineage), harness-smith (the Tavis Ormandy lineage), probe-smith (the Travis Goodspeed lineage), the Q7 upgrade of trust-graph-hunter with the Sean Metcalf lineage — the standing demonstration that a documented upgrade of an existing organ counts as an assimilation too — opsec-discipline (the grugq lineage, the queue's first score RISE at retirement — the talk-heavy gate answered by reading), the Q6 upgrade of the mythos-bug-hunter spine with the Jason Haddix lineage — the methodology-preservation layer on the onboarding path, the queue's second recorded score RISE and the spine's first lineage layer — and threshold-hunter (the Deviant Ollam lineage — the physical trust boundary translated to the information layer an agent executes, the queue's third recorded score RISE, and the retirement that emptied the queue — all eight standing candidates assimilated) and since v1.11.0 the A21 layer — the full-spectrum composition (three data pillars, the F1-F6 and D1-D6 lens families, three bias guards) with the Mitnick profile as the first retrofit
+  lineage: v1 — the operator's assimilation doctrine, the standing brief behind the three method waves — find the figures, read everything public, model the thinking, ship the method; 31 organs and 32 figures on the registry under this doctrine (trust-graph-hunter carries both its founding lineage and its upgrade lineage, and the spine carries its first lineage as the v4.6.0 upgrade), the first eight candidate-queue executions landed protocol-forensics (the Dan Kaminsky lineage), interior-cartographer (the James Forshaw lineage), harness-smith (the Tavis Ormandy lineage), probe-smith (the Travis Goodspeed lineage), the Q7 upgrade of trust-graph-hunter with the Sean Metcalf lineage — the standing demonstration that a documented upgrade of an existing organ counts as an assimilation too — opsec-discipline (the grugq lineage, the queue's first score RISE at retirement — the talk-heavy gate answered by reading), the Q6 upgrade of the mythos-bug-hunter spine with the Jason Haddix lineage — the methodology-preservation layer on the onboarding path, the queue's second recorded score RISE and the spine's first lineage layer — and threshold-hunter (the Deviant Ollam lineage — the physical trust boundary translated to the information layer an agent executes, the queue's third recorded score RISE, and the retirement that emptied the queue — all eight standing candidates assimilated) and since v1.12.0 the united A21 layer — the full-spectrum composition (three data pillars, the C1-C6 and D1-D6 lens families under the A21 evidence contract, three bias guards) with the Mitnick profile as the first retrofit, plus the catalog's v2 output taxonomy and the Q9 killswitch-hunter execution (Stoll + Hutchins) from the remote surface
   requires: mythos-arsenal MCP server (arsenal/server.py); skill-mythos charter v1.10+
 ---
 
-# lineage-smith v1.11.0 — Read Everything, Ship the Method
+# lineage-smith v1.12.0 — Read Everything, Ship the Method
 
 ## 0. What This Skill Is — and Is Not
 
@@ -85,7 +85,7 @@ the organ's five tenets:
    correction stays in the registry entry. Assimilation without
    attribution is borrowing without a license.
 
-### 2.6 The full-spectrum composition (v1.11.0 — the A21 layer)
+### 2.6 The full-spectrum composition (v1.12.0 — the A21 layer, united with the catalog v2)
 
 A legend's wins alone are a highlight reel, and a highlight reel is
 survivorship bias wearing a corpus costume. Every assimilation now
@@ -97,7 +97,12 @@ the PIVOT (documented turning points as trigger-to-re-route pairs) —
 plus the framework and deep-psychology lens families under the strict
 evidence contract, and the three bias guards (survivorship correction,
 era-overfit, style-hallucination). A profile without its Scars fails
-the forge gate.
+the forge gate. The catalog's v2 layer (references/psychology-catalog.md)
+ships the output taxonomy — the three pillars with the contrastive rule
+pairing every scar with its right-path counterpart — and the C1-C6
+and D1-D6 dimensions as evidence-classed lens rows; Q9 (killswitch-
+hunter, the Stoll + Hutchins dual lineage) is the second execution of
+the operator's second-wave directive.
 
 ## 3. The Protocol — Six Phases, Each With Its Gate
 
@@ -130,9 +135,10 @@ with unread load-bearing artifacts blocks P3.
 
 ### P3 — READ (the psych-read, five core lenses plus the A21 families)
 
-Run §4's lens set over the census — the core five, then the framework
-and deep-psychology families (references/meta-brain-protocol.md §3)
-where the census carries pillar material. Every claim lands as
+Run §4's lens set over the census — the core five, then the C1-C6
+framework and D1-D6 deep-psychology families (references/psychology-catalog.md v2;
+references/meta-brain-protocol.md §3) where the census carries pillar
+material. Every claim lands as
 documented behavior — artifact, year. A pattern claimed from fewer
 than three independent artifacts stays a hypothesis on the dossier,
 never a distillation line.
@@ -189,7 +195,7 @@ contract (references/meta-brain-protocol.md §3.2); third-party
 inner-life speculation, press psychoanalysis, and personality typing
 from afar never enter a distillation. The psych-read reads behavior,
 and behavior leaves artifacts — self-disclosure is the artifact that
-carries the inside.
+carries the inside. The v2 assembly lives in the catalog (references/psychology-catalog.md): every psych-read now assembles its distillation feed in the three pillars (Wins / Scars / Pivot, with the contrastive rule and the survivorship-bias guard) and reads the cognitive extension C1-C6 and the deep-psych layer D1-D6 under the A21 evidence contract — the figure's own on-record self-disclosure or a three-artifact behavioral arc; press-class evidence never satisfies a D-line.
 
 ## 5. Hard Rules (mechanically enforced)
 
@@ -229,8 +235,8 @@ carries the inside.
 | Load when… | Module |
 | --- | --- |
 | Critiquing the folk way of studying famous figures; running the executable M1–M6 | references/method-upgrade.md |
-| Screening the next legends; the scored queue with one standing candidate (Q1, Q2, Q5, Q3, Q7, Q4, and Q6 executed — retired into protocol-forensics, interior-cartographer, harness-smith, probe-smith, the trust-graph-hunter upgrade carrying the Sean Metcalf lineage layer, opsec-discipline carrying the grugq lineage with the queue's first recorded score rise, and the mythos-bug-hunter spine upgrade carrying the Jason Haddix lineage — the queue's second recorded rise and the spine's first lineage layer) | references/candidate-queue.md |
-| Evidence classes per lens dimension; the OPINION quarantine; the assembly crosswalk | references/psychology-catalog.md |
+| Screening the next legends; the scored queue — Q1 through Q9 executed and retired on record (Q9: the killswitch-hunter dual lineage, Stoll + Hutchins, the operator's second-wave directive); the wave-two nominations (Schneier, Poulsen, Kamkar, Zatko, Morris) await the reading ladder | references/candidate-queue.md |
+| Evidence classes per lens dimension; the OPINION quarantine; the assembly crosswalk; the v2 layer — three-pillar output (Wins / Scars / Pivot), C1-C6, D1-D6 under the A21 evidence contract | references/psychology-catalog.md |
 | A nomination enters the full-spectrum protocol, a retrofit is due, a D-family line needs its evidence contract, or a bias guard is challenged | references/meta-brain-protocol.md |
 | Running the forge end to end — the operator-doctrine runtime: the opening ladder (A18), decision rules, situation-to-move behavior with refusals, scripting, rigid run-order | references/forge-os.md |
 

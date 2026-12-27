@@ -41,7 +41,8 @@ MODULE_VERSION = "1.26.0"
 SPINE = "mythos-bug-hunter"
 
 TIERS = {
-    "0-engine": ["glm-self-model", "token-sniper", "mythos-cortex"],
+    "0-engine": ["glm-self-model", "token-sniper", "mythos-cortex",
+                "mythos-meta-brain"],
     "0-master": [MODULE],
     "1-recon-mapping": ["surface-cartographer", "subdomain-hunter",
                         "content-discovery", "js-recon", "api-surface-mapper"],
@@ -52,7 +53,7 @@ TIERS = {
                          "cache-playbook", "prototype-playbook",
                          "supply-chain-hunter", "quantum-horizon"],
     "4-incident": ["adversary-tracker", "aof-hunter",
-                   "php2shell-forensics"],
+                   "killswitch-hunter", "php2shell-forensics"],
     "5-craft": ["scan-economist", "module-smith", "pipeline-smith",
                 "feedback-fuzzer", "template-scanner",
                 "packet-orchestrator", "protocol-forensics",
@@ -70,6 +71,14 @@ TIERS = {
 # and where the sources live. The correction flag keeps the record honest
 # where the operator's brief needed it.
 LINEAGES = [
+    {
+        "organ": "killswitch-hunter",
+        "figure": "Clifford Stoll (the 1986-88 Lawrence Berkeley Laboratory hunt) + Marcus Hutchins (the 2017 WannaCry killswitch) "
+                  "— the dual Q9 nomination, the operator's second-wave directive's first execution",
+        "distillation": "event-triggered interdiction: residue is load-bearing until the null survives (the discrepancy-ledger discipline); observe before standing in the adversary's path; census the campaign's abort surface and own the cheapest lever — registration-as-defense, sinkhole custody under capacity and ethics gates; decay measured with denominators; audited handoff",
+        "sources": "The Cuckoo's Egg (Doubleday, 1989); Stalking the Wily Hacker (CACM 31(5), May 1988); the Wired 30-year retrospective (Dec 2019); the WannaCry case record (2017); skills/killswitch-hunter/references/sources.md",
+        "correction": None,
+    },
     {
         "organ": "adversary-tracker",
         "figure": "Tsutomu Shimomura (with the FBI, 1994-95; co-author "
