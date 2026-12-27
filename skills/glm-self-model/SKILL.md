@@ -4,18 +4,18 @@ version: 1.1.3
 type: ai-skill
 architecture: package
 description: >-
-  The engine's own operator manual — model-class failure geometry for the LLM
-  agent (GLM-class transformer) that executes every other skill in this bundle,
-  plus the compensation gates that make long-horizon work survive the engine's
-  documented bending modes: positional attention decay, salience capture, the
-  ending gradient, confidence without measurement, and zero weight-level
-  persistence. Use when a session runs long enough for context pressure to
-  bend verdicts, when fresh-eyes re-derivation is due before a CONFIRMED
-  closure, when state must survive compaction or a session handoff, when
-  confidence is claimed without a measurement, or when the operator asks why
-  the agent drifted, forgot, or re-derived ("why did it forget", "positional
-  decay", "ending gradient", "fresh eyes", "context compaction", "agent
-  drift").
+  Use when a session runs long enough for context pressure to bend verdicts,
+  when fresh-eyes re-derivation is due before a CONFIRMED closure, when
+  state must survive compaction or a session handoff, when confidence is
+  claimed without a measurement, or when the operator asks why the agent
+  drifted, forgot, or re-derived ("why did it forget", "positional decay",
+  "ending gradient", "fresh eyes", "context compaction", "agent drift"). The
+  engine's own operator manual — model-class failure geometry for the LLM
+  agent (GLM-class transformer) that executes every other skill in this
+  bundle, plus the compensation gates that make long-horizon work survive
+  the engine's documented bending modes: positional attention decay,
+  salience capture, the ending gradient, confidence without measurement,
+  zero weight-level persistence.
 category: security/agent-cognition
 license: MIT
 metadata:
@@ -211,22 +211,5 @@ a self-model that overclaims is slop about one's own internals
 Depth — the eight failure modes with mechanisms, tells, and citations —
 lives in `references/failure-geometry.md`.
 
-## Description depth (carried from the frontmatter)
-
-The routing description above keeps the organ's role and
-its activation clause; the depth it carried in the
-frontmatter lives here, unchanged.
-
-Since v1.1.0 the manual carries the executable method layer (A16, applied
-inward): the engine grading its own first edition's floors (asserted truths
-never measured in-session, gates run as doctrine without differentials,
-introspective self-report where artifacts were available) and shipping the
-replacement as protocol M1–M5 — the session self-baseline scored against the
-ledger, the gate differential with paired controls, the calibration probe that
-turns confidence into a score, the honest-floor statement separating measured
-curves from class priors, and the externalized tell-log. Use this skill at
-session start of any long engagement; the moment drift, déjà-vu, or an
-unearned feeling of completion is suspected; before writing or revising
-doctrine that must steer a transformer; and after any engagement that died
-early with no explanation. This skill is written to the engine, not to the
-operator.
+(The frontmatter depth this organ carried before the routing repair is
+kept on record: `references/description-depth.md`.)

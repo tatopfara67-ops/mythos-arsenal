@@ -4,13 +4,13 @@ version: 1.0.1
 type: ai-skill
 architecture: package
 description: >-
-  Search and install skills on demand from the Agentic Awesome Skills catalog
-  (2,884+ SKILL.md playbooks for Claude Code, Codex, Cursor, Gemini CLI).
   Use when the operator asks to find a ready-made skill, browse the skill
   catalog, or install a third-party skill ("cari skill", "cari di katalog",
   "install skill X dari katalog", "aas", "agentic awesome skills", "butuh
-  skill untuk <tugas>"). Never bulk-installs; each install is one reviewed
-  skill.
+  skill untuk <tugas>"). Searches and installs skills on demand from the
+  Agentic Awesome Skills catalog (2,884+ SKILL.md playbooks for Claude Code,
+  Codex, Cursor, Gemini CLI). Never bulk-installs; each install is one
+  reviewed skill.
 category: security/craft-forge
 license: MIT
 metadata:

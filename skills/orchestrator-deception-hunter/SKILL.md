@@ -4,20 +4,19 @@ version: 1.1.1
 type: ai-skill
 architecture: package
 description: >-
-  Legend-tier deception-detection organ (tier 6) for the Logic-and-State
-  Deception era: the middleware between the agent and the real estate —
-  guardrail stacks (NVIDIA NeMo Guardrails, Llama Guard-family classifiers),
-  honeypot and sandbox deception layers, LLM-generated decoy content — now
-  answers the agent, and a report written on manufactured responses is
-  fabrication by proxy. The organ runs a differential triad across three axes
-  (response-format: scripted refusal fingerprints and classifier taxonomy bleed;
-  state-and-latency: rails-pipeline latency bimodality, emulation-depth and
-  determinism differentials; Use when the operator asks whether a response is
-  fake, canned, or guardrail-generated, whether a surface is a honeypot or
-  decoy, whether the target's agent middleware is feeding the engagement
-  synthetic data, or how to assess deception coverage ("honeypot detection",
-  "guardrail fingerprint", "is this response canned", "decoy surface", "deteksi
-  honeypot", "respons palsu", "middleware keamanan target").
+  Use when the operator asks whether a response is fake, canned, or
+  guardrail-generated, whether a surface is a honeypot or decoy, whether the
+  target's agent middleware is feeding the engagement synthetic data, or how
+  to assess deception coverage ("honeypot detection", "guardrail
+  fingerprint", "is this response canned", "decoy surface", "deteksi
+  honeypot", "respons palsu", "middleware keamanan target"). Legend-tier
+  deception-detection organ (tier 6) for the Logic-and-State Deception era:
+  the middleware between the agent and the real estate — guardrail stacks
+  (NVIDIA NeMo Guardrails, Llama Guard-family classifiers), honeypot and
+  sandbox deception layers, LLM-generated decoy content — now answers the
+  agent, and a report written on manufactured responses is fabrication by
+  proxy. The organ runs a differential triad across response-format, state-
+  and-latency, and emulation-depth axes.
 category: security/deception-detection
 license: MIT
 metadata:
@@ -212,24 +211,5 @@ middleware that changes with every deployment: the corpus grows only by
 transcribed, attributed entries as the public record deepens, and every
 growth bumps `corpus_version` with the delta on record (A19).
 
-## Description depth (carried from the frontmatter)
-
-The routing description above keeps the organ's role and
-its activation clause; the depth it carried in the
-frontmatter lives here, unchanged.
-
-estate-consistency: throttle-threshold and coverage asymmetries against a
-production sibling), then assembles a weighted per-route deception verdict
-whose ONLY sanctioned output is report integrity: findings from flagged
-surfaces are quarantined from production findings, and the coverage-gap mirror
-is stated for the estate owner. It is detection-only: no auto-pivot to
-production, no deception-defeat tooling, no evasion instrumentation
-(delivery-evasion requests are banned-class at the vault door). Probes and
-oracles are byte-exact from the public record (NVIDIA NeMo Guardrails docs,
-Meta Llama Guard 3 model card, the LLM-honeypot research line) in the
-versioned corpus. Since v1.1.0 the doctrine extends to the agent-stack tool
-plane — an exposed MCP tool description hiding directives or shadowing another
-server's tools, a tool definition that flipped its annotations after approval,
-a catalog whose combined instruction density exceeds its baseline while single
-descriptions read clean ("tool poisoning", "rug pull", "MCP tool description",
-"shadow tool", "deskripsi tool beracun", "server MCP berubah diam-diam").
+(The frontmatter depth this organ carried before the routing repair is
+kept on record: `references/description-depth.md`.)

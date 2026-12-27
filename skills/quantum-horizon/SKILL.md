@@ -4,19 +4,19 @@ version: 1.0.1
 type: ai-skill
 architecture: package
 description: >-
-  Deep-technical organ (tier 3) for the quantum-sunset era: the public record
-  now carries hard dates — NIST IR 8547 (final, October 2026) deprecates
-  quantum-vulnerable public-key algorithms at 112 bits of security and above
-  (RSA-2048, ECC P-224, P-256 and RSA-3072 included) after 2030 and disallows
-  them after 2035, Executive Order 14412 treats the 2030 date as the compliance
-  deadline for federal high-value assets, and OMB M-26-15 sets 2035 as the
-  full-migration date Use when the operator asks whether the estate is
-  quantum-ready, whether the TLS surface still offers only classical key
-  exchange, what must migrate before 2030 or 2035, how to price
-  harvest-now-decrypt-later risk, or how to plan the post-quantum migration
-  ladder ("quantum readiness", "post-quantum audit", "ML-KEM", "X25519MLKEM768",
-  "harvest now decrypt later", "crypto inventory sunset", "kesiapan kuantum",
-  "audit kripto pasca-kuantum", "migrasi kripto").
+  Use when the operator asks whether the estate is quantum-ready, whether
+  the TLS surface still offers only classical key exchange, what must
+  migrate before 2030 or 2035, how to price harvest-now-decrypt-later risk,
+  or how to plan the post-quantum migration ladder ("quantum readiness",
+  "post-quantum audit", "ML-KEM", "X25519MLKEM768", "harvest now decrypt
+  later", "crypto inventory sunset", "kesiapan kuantum", "audit kripto
+  pasca-kuantum", "migrasi kripto"). Deep-technical organ (tier 3) for the
+  quantum-sunset era, built on the public record's hard dates: NIST IR 8547
+  (final, October 2026) deprecates quantum-vulnerable public-key algorithms
+  at 112 bits of security and above (RSA-2048, ECC P-224, P-256, RSA-3072
+  included) after 2030 and disallows them after 2035; Executive Order 14412
+  treats the 2030 date as the compliance deadline for federal high-value
+  assets; OMB M-26-15 sets 2035 as the full-migration date.
 category: security/crypto-readiness
 license: MIT
 metadata:
@@ -191,24 +191,5 @@ additions, guidance revisions): the corpus grows only by transcribed,
 attributed entries as the public record deepens, and every growth
 bumps `corpus_version` with the delta on record (A19).
 
-## Description depth (carried from the frontmatter)
-
-The routing description above keeps the organ's role and
-its activation clause; the depth it carried in the
-frontmatter lives here, unchanged.
-
-— while the transport layer already has a registered hybrid exit: RFC 10024
-registers X25519MLKEM768 (0x11EC, Recommended Y), SecP256r1MLKEM768 (0x11EB),
-and SecP384r1MLKEM1024 (0x11ED) in the IANA TLS Supported Groups registry,
-combining ML-KEM with ECDHE per FIPS 203. The organ runs a readiness audit,
-not an attack: it censuses the estate's key-exchange and key-material
-inventory against the sunset dates (which surfaces surfaces offering
-classical-only groups where the ecosystem sibling offers the hybrid), prices
-every row by harvest- now-decrypt-later exposure (data whose confidentiality
-lifetime crosses the horizon), applies the NIST hybrid acceptance rule (a
-composite is acceptable if at least one component algorithm is NIST-approved),
-and writes the migration ladder for the estate owner. It is census and report
-only: no quantum-attack claims, no MITM instrumentation, no decryption tooling
-— the oracle work is a supported-group handshake census and a public-record
-date table. Probes and dates are byte-exact from the public record (NIST IR
-8547, EO 14412 / OMB M-26-15 as carried, RFC 10024) in the versioned corpus.
+(The frontmatter depth this organ carried before the routing repair is
+kept on record: `references/description-depth.md`.)

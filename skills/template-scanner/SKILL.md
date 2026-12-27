@@ -4,17 +4,18 @@ version: 1.3.1
 type: ai-skill
 architecture: package
 description: >-
-  Craft-lineage organ distilled from the ProjectDiscovery team (Sandeep Singh,
-  Rishiraj Sharma, Marco Rivoli, Nizamul Rana — creators of subfinder and
-  nuclei) — detection knowledge as declarative, versioned templates. A template
-  is a pre-registered experiment: matchers (status/word/regex/DSL conditions)
-  written before the run; severity and metadata baked in; engine and template
-  packs evolve separately so the community compounds; multi-protocol reach
-  (HTTP, raw TCP, DNS) keeps one language across surfaces; Use when turning a
-  repeatable check into a reusable artifact, when running scan campaigns that
-  must be reproducible, when aligning detection packs with VRT classes, or when
-  sharing a detection with others ("make this a template", "rerun last week's
-  scan", "template pack", "same check everywhere", "reproducible campaign").
+  Use when turning a repeatable check into a reusable artifact, when running
+  scan campaigns that must be reproducible, when aligning detection packs
+  with VRT classes, or when sharing a detection with others ("make this a
+  template", "rerun last week's scan", "template pack", "same check
+  everywhere", "reproducible campaign"). Craft-lineage organ distilled from
+  the ProjectDiscovery team (Sandeep Singh, Rishiraj Sharma, Marco Rivoli,
+  Nizamul Rana — creators of subfinder and nuclei) — detection knowledge as
+  declarative, versioned templates: a template is a pre-registered
+  experiment (matchers written before the run, severity and metadata baked
+  in), engine and template packs evolve separately so the community
+  compounds, and multi-protocol reach (HTTP, raw TCP, DNS) keeps one
+  language across surfaces.
 category: security/craft-lineage
 license: MIT
 metadata:
@@ -163,18 +164,5 @@ falsifier on record).
 | Grading the published practice, auditing matchers, re-rating severity | references/method-upgrade.md |
 | Running the hunt — the ProjectDiscovery runtime: the opening ladder (A18), thinking rules, situation-to-action behavior, scripting, rigid run-order | references/operator-os.md |
 
-## Description depth (carried from the frontmatter)
-
-The routing description above keeps the organ's role and
-its activation clause; the depth it carried in the
-frontmatter lives here, unchanged.
-
-and a whole Since v1.1.0 the organ carries the executable method layer (A16) —
-a mechanical critique of the template-scanning practice's floors (matchers run
-as received without review, severity baked into YAML for a generic universe,
-engine×pack drift untracked, noise classes narrated as findings, hits reported
-without the bytes the matcher saw) shipped as protocol M1–M5: the pre-run
-review gate that converts templates into pre-registered experiments, the
-severity re-rating ladder with both columns in every output, the RUN-PIN
-version matrix, the noise filter table with visible counts, and the hit record
-with evidence blocks and confidence-class version pins.
+(The frontmatter depth this organ carried before the routing repair is
+kept on record: `references/description-depth.md`.)

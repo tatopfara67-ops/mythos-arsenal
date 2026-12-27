@@ -4,21 +4,20 @@ version: 1.1.0
 type: ai-skill
 architecture: package
 description: >-
-  The engine's decision core — the cognitive transplant the whole bundle
-  exists to perform. Skill Mythos does not advise the engine; when active
-  it replaces the engine's default operating cognition for the engagement:
-  the sloppy-dozen replacement table (each documented default mapped to
-  its cortex replacement, gate-enforced), the council jurisdiction table
-  (which assimilated mind presides over which decision class, conflicts
-  resolved by the more conservative gate), and the prohibition registry
-  (the consolidated never-list, every row bound to its enforcing tool or
-  test). Since v1.1.0 the council seats the A21 jurisdictions — adversity
-  response (the Pivot tables preside on path collapse) and
-  dead-end suspicion — and registry row 19 bans persona voice without
-  decision logic. Installed once at activation; verified by behavior,
-  never by self-report. Use when a session starts under Skill Mythos,
-  when the operator orders the stack's way of thinking, or when an
-  engagement review must grade whether the transplant held.
+  Use when a session starts under Skill Mythos, when the operator orders the
+  stack's way of thinking, or when an engagement review must grade whether
+  the transplant held. The engine's decision core — the cognitive transplant
+  the whole bundle exists to perform: Skill Mythos does not advise the
+  engine; when active it replaces the engine's default operating cognition
+  for the engagement — the sloppy-dozen replacement table (each documented
+  default mapped to its cortex replacement, gate-enforced), the council
+  jurisdiction table (which assimilated mind presides over which decision
+  class), and the prohibition registry (every row bound to its enforcing
+  tool or test). Since v1.1.0 the council seats the A21 jurisdictions —
+  adversity response (the Pivot tables preside on path collapse) and dead-
+  end suspicion — and registry row 19 bans persona voice without decision
+  logic. Installed once at activation; verified by behavior, never by self-
+  report.
 category: security/agent-cognition
 license: MIT
 metadata:

@@ -4,22 +4,20 @@ version: 1.0.0
 type: ai-skill
 architecture: package
 description: >-
-  Event-triggered interdiction organ, dual lineage: Clifford Stoll (the
-  1986-88 Berkeley hunt: a 75-cent anomaly pulled until it exposed a
-  KGB-recruited intruder) and Marcus Hutchins (the 2017 WannaCry
-  killswitch: the sample read first, the abort domain taken, the worm
-  stopped). Doctrine for defenders with no authority over the
-  adversary: residue is load-bearing until the null survives; observe
-  before standing in the adversary's path; census the campaign's abort
-  surface, then own the cheapest lever — registration-as-defense,
-  sinkhole custody under capacity and ethics gates, decay measured
-  with denominators, audited handoff. Ships A16 method layer, A17
-  runtime, A18 ladder. Use when a billing or accounting anomaly needs
-  triage, when a malware sample must be read for abort conditions, when
-  a killswitch or C2 domain's registration state matters, when a
-  sinkhole must be planned or held, or when an interdiction must be
-  measured ("killswitch", "sinkhole", "selisih pencatatan", "hentikan
-  worm", "interdiksi kampanye").
+  Use when a billing or accounting anomaly needs triage, when a malware
+  sample must be read for abort conditions, when a killswitch or C2 domain's
+  registration state matters, when a sinkhole must be planned or held, or
+  when an interdiction must be measured ("killswitch", "sinkhole", "selisih
+  pencatatan", "hentikan worm", "interdiksi kampanye"). Event-triggered
+  interdiction organ, dual lineage: Clifford Stoll (the 1986-88 Berkeley
+  hunt — a 75-cent anomaly pulled until it exposed a KGB-recruited intruder)
+  and Marcus Hutchins (the 2017 WannaCry killswitch — the sample read first,
+  the abort domain taken, the worm stopped). Doctrine for defenders with no
+  authority over the adversary: residue is load-bearing until the null
+  survives; observe before standing in the adversary's path; census the
+  campaign's abort surface, then own the cheapest lever — registration-as-
+  defense, sinkhole custody under capacity and ethics gates. Ships A16
+  method layer, A17 runtime, A18 ladder.
 category: security/defensive-ir
 license: MIT
 metadata:

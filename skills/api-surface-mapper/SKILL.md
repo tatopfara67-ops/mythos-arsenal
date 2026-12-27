@@ -3,7 +3,15 @@ name: api-surface-mapper
 version: 1.0.0
 type: ai-skill
 architecture: package
-description: Phase-1/2 API discovery organ — bounded sweeps for openapi/swagger/graphql documentation, spec parsing into a method-by-method endpoint inventory, version-diffing (v1 vs v2), and undocumented-endpoint detection by spec-vs-JS cross-reference. Use when the operator asks to map an API, find the API docs, inventory endpoints and parameters, check GraphQL introspection, or diff API versions ("cari API", "endpoint inventory", "openapi", "graphql introspection", "api versioning", "undocumented endpoint").
+description: >-
+  Use when the operator asks to map an API, find the API docs, inventory
+  endpoints and parameters, check GraphQL introspection, or diff API
+  versions ("cari API", "endpoint inventory", "openapi", "graphql
+  introspection", "api versioning", "undocumented endpoint"). Phase-1/2 API
+  discovery organ — bounded sweeps for openapi/swagger/graphql
+  documentation, spec parsing into a method-by-method endpoint inventory,
+  version-diffing (v1 vs v2), and undocumented-endpoint detection by spec-
+  vs-JS cross-reference.
 category: security/offensive-web
 license: MIT
 metadata:

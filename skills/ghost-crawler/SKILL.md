@@ -4,18 +4,18 @@ version: 1.3.1
 type: ai-skill
 architecture: package
 description: >-
-  Legend-tier organ (Tier A — The Silent Infiltrators) built from the Adrian
-  Lamo lineage — enter-without-knocking infrastructure hunting. Drives Phase 1
-  from PASSIVE public indexes first (CT logs, search-engine dork grammar, public
-  archives, DNS records), hunting the forgotten side doors — abandoned
-  subdomains, exposed panels, open directories, backup archives, misconfigured
-  storage, accidentally-public internal services — while the guarded main
-  application stays untouched. Use when scope is tight and information minimal,
-  when the target's WAF is scanner-hostile, when the operator wants
-  misconfigurations and forgotten assets instead of app-layer bugs, or when
-  recon must raise zero alarms ("masuk tanpa mengetuk", "siluman", "cari
-  misconfiguration", "google dorking", "forgotten assets", "side door", "avoid
-  the WAF").
+  Use when scope is tight and information minimal, when the target's WAF is
+  scanner-hostile, when the operator wants misconfigurations and forgotten
+  assets instead of app-layer bugs, or when recon must raise zero alarms
+  ("masuk tanpa mengetuk", "silumen", "cari misconfiguration", "google
+  dorking", "forgotten assets", "side door", "avoid the WAF"). Legend-tier
+  organ (Tier A — The Silent Infiltrators) built from the Adrian Lamo
+  lineage — enter-without-knocking infrastructure hunting: drives Phase 1
+  from passive public indexes first (CT logs, search-engine dork grammar,
+  public archives, DNS records), hunting the forgotten side doors —
+  abandoned subdomains, exposed panels, open directories, backup archives,
+  misconfigured storage, accidentally-public internal services — while the
+  guarded main application stays untouched.
 category: security/legend-lineage
 license: MIT
 metadata:
@@ -203,18 +203,5 @@ falsifier on record).
 | Grading the published form, running the index pass, closing the census gate | `references/method-upgrade.md` |
 | Running the hunt — the Adrian Lamo runtime: the opening ladder (A18), thinking rules, situation-to-action behavior, scripting, rigid run-order | references/operator-os.md |
 
-## Description depth (carried from the frontmatter)
-
-The routing description above keeps the organ's role and
-its activation clause; the depth it carried in the
-frontmatter lives here, unchanged.
-
-ESince v1.1.0 the organ carries the executable method layer (A16) — a
-mechanical critique of the Lamo-era form's floors (entries as anecdotes with
-the noticing left in the man, indexes read without coverage records, side-door
-classes implicit per story, archive freshness unstamped, the no-trace
-discipline carried by prose ethics instead of accounting) shipped as protocol
-M1–M5: the index protocol with a coverage table and named gaps, the census
-schema with a completeness gate, the as-of freshness rule that prices
-follow-up, the exposure differential with persistence checks, and the trace
-ledger that closes every session with counted touches.
+(The frontmatter depth this organ carried before the routing repair is
+kept on record: `references/description-depth.md`.)

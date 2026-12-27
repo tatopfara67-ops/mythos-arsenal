@@ -13,6 +13,10 @@ Enforces the authoring contract in CONTRIBUTING.md:
     scalar containing `: ` breaks real YAML consumers; fold it `>-`)
   - name matches the bundle directory; version is MAJOR.MINOR.PATCH
   - description is substantive (>= 40 chars) — it is what makes a skill fire
+  - description opens with "Use when" + the concrete triggers — the
+    trigger surface first, identity/lineage second (the obra/superpowers
+    description law: an agent reads the description to decide whether to
+    load the skill; identity narrative is not a trigger)
   - description fits the 1024-char spec ceiling (agentskills.io /
     Anthropic skill spec — the host platform rejects longer ones outright)
   - description speaks in third person (no unquoted first-person voice;
@@ -44,7 +48,11 @@ except ImportError:  # pyyaml optional: the strict check degrades gracefully
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 CORE_MAX_BYTES = 131072    # SKILL.md above this = FAIL: the routing layer is broken
-CORE_WARN_BYTES = 32768    # SKILL.md above this = WARN: push depth into references/
+CORE_WARN_BYTES = 20480    # SKILL.md above this = WARN: over the obra/superpowers
+                           # 20 KiB on-demand token budget — push depth into
+                           # references/ (the one documented exception: the
+                           # spine mythos-bug-hunter, whose canon IS the
+                           # contract layer; see CONTRIBUTING.md)
 MIN_DESCRIPTION_CHARS = 40
 MAX_DESCRIPTION_CHARS = 1024  # the agentskills.io / Anthropic spec ceiling —
                                # host platforms reject a longer description
@@ -180,8 +188,10 @@ def check_bundle(bundle_path):
         note("FAIL", "SKILL.md is %d bytes (> %d) — split it: depth belongs in references/"
              % (size, CORE_MAX_BYTES))
     elif size > CORE_WARN_BYTES:
-        note("WARN", "SKILL.md is %d bytes (> %d) — routing layer getting fat, consider "
-             "pushing depth into references/" % (size, CORE_WARN_BYTES))
+        note("WARN", "SKILL.md is %d bytes (> %d) — over the obra/superpowers "
+             "20 KiB on-demand token budget; push depth into references/ "
+             "(the spine's canon exception is documented in CONTRIBUTING.md)"
+             % (size, CORE_WARN_BYTES))
     else:
         note("PASS", "SKILL.md size discipline ok (%d bytes)" % size)
 
@@ -241,6 +251,13 @@ def check_bundle(bundle_path):
              % (len(description), MAX_DESCRIPTION_CHARS))
     else:
         note("PASS", "description substantive (%d chars)" % len(description))
+
+    if not description.lower().startswith("use when"):
+        note("FAIL", "description does not open with 'Use when' — the trigger "
+             "surface comes first (obra/superpowers description law); "
+             "identity and lineage follow the triggers, never lead them")
+    else:
+        note("PASS", "description opens with the trigger surface ('Use when')")
 
     bare = _QUOTED.sub(" ", description)
     voice = _FIRST_PERSON.findall(bare) or _SECOND_PERSON_PITCH.findall(bare)

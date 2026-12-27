@@ -4,15 +4,15 @@ version: 1.26.1
 type: ai-skill
 architecture: package
 description: >-
-  Master activation module and charter for the Skill Mythos bundle — the
-  extreme-expertise organ stack for pentest, bug bounty, and security
-  research. One call — mythos_charter() — returns the charter articles, the
-  bundle map with per-organ install status, and the quality gates every
-  finding must clear before it ships. Use when a security engagement starts
-  or resumes, when the operator orders a hunt, a pentest, a bug bounty run,
-  or a security audit, or when routing must pick the right organ for a phase
-  ("bug bounty", "pentest", "hunting celah", "audit keamanan", "lanjutkan
-  engagement", "mulai hunting", "security research").
+  Use when a security engagement starts or resumes, when the operator orders
+  a hunt, a pentest, a bug bounty run, or a security audit, or when routing
+  must pick the right organ for a phase ("bug bounty", "pentest", "hunting
+  celah", "audit keamanan", "lanjutkan engagement", "mulai hunting",
+  "security research"). Master activation module and charter for the Skill
+  Mythos bundle — the extreme-expertise organ stack for pentest, bug bounty,
+  and security research. One call — mythos_charter() — returns the charter
+  articles, the bundle map with per-organ install status, and the quality
+  gates every finding must clear before it ships.
 category: security/governance
 license: MIT
 metadata:
@@ -168,55 +168,24 @@ machine-readable form is returned by `mythos_charter()`. Routing form:
 
 ## 2. The Bundle at a Glance
 
-| Tier | Skill | Role |
-| --- | --- | --- |
-| Spine | mythos-bug-hunter (v4.7.0, separate bundle) | discipline layer: R0–R7 canon, ledger, hypothesis grammar — mechanized since v4.7.0: hypothesis_register / hypothesis_close / hypothesis_list in the arsenal server refuse unevidenced registration, non-three-state closure, and retrodiction — closure gates, upgraded with the Jason Haddix lineage layer (methodology preservation: pin, split, gate, classify, prove, drift-audit) |
-| 0 engine | glm-self-model | the engine's own manual: model-class failure geometry + compensation gates for the GLM-class agent that runs every other skill |
-| 0 engine | token-sniper | the engine's context economy: the sniper protocol (profile, index, extract, collapse, ledger, surgery) plus the snipe.py bounded digest engine — large files and scan output enter the window as ledgers, not bytes |
-| 0 engine | mythos-cortex | the engine's decision core: the cognitive transplant — the sloppy-dozen replacement table, the council jurisdictions (with the A21 adversity and dead-end seats), the prohibition registry, and the CEH-plus surpass map (A20) |
-| 0 master | skill-mythos (this bundle) | activation: charter, autonomy protocol, execution doctrine, quality gates |
-| 1 recon & mapping | surface-cartographer | the organized dossier — asset graph, 21-class taxonomy, priority queue |
-| 1 | subdomain-hunter | passive-first enumeration, wildcard verdicts, takeover pairs |
-| 1 | content-discovery | calibrated walks, backup/config triage |
-| 1 | js-recon | bundle analysis, commented routes, masked secret hints |
-| 1 | api-surface-mapper | spec parsing, version diffs, undocumented endpoints |
-| 2 access & logic | auth-boundary-mapper | role×resource matrix, IDOR/BOLA differentials |
-| 2 | oauth-flow-auditor | 12-check OAuth/OIDC catalog with falsifiers |
-| 2 | business-logic-hunter | workflow abuse, races with rate floors |
-| 3 deep technical | injection-lab | differential oracles; sqlmap as oracle only |
-| 3 | ssrf-playbook | canary-callback channel proofs, bounded egress |
-| 3 | xss-playbook | sink contexts, marker proofs, CSP as fact |
-| 3 | cloud-config-auditor | CORS matrix, anonymous storage (bounded), takeovers |
-| 3 | mobile-hunter | the Charlie Miller lineage (with Collin Mulliner): the mobile teardown discipline — the shipped binary is a confession, store review is a hypothesis, findings land at the API boundary |
-| 3 | cache-playbook | the Omer Gil + Kettle-cache lineage: the second silent parser — origin/cache disagreement becomes stored secrets (deception) or stored payloads (poisoning), proved on nonce paths and operator-as-victim |
-| 3 | prototype-playbook | the Gareth Heyes lineage: the object world is trust-bearing state — pollution, clobbering, and postMessage confusion hunted source → gadget → sink, server-side detection without the DoS |
-| 3 | supply-chain-hunter | the dependency surface in the AI-generated-code era: the slopsquatting census (name truth by registry record against the 19.7% base rate), the registry-scope seam (public shadow over private names, highest-version-wins), the exposure census (where internal names leak), the ingestion-gate audit (pinning, checksums, SCA freshness, the human-review gate) — read-only always |
-| 3 | quantum-horizon | the quantum-sunset readiness audit: the NIST IR 8547 date table (112-bit-and-above public-key classes deprecated after 2030, disallowed after 2035), the RFC 10024 hybrid-group census (X25519MLKEM768 0x11EC), harvest-window pricing per data class, the hybrid acceptance rule, the migration ladder — census and report only |
-| 4 incident | adversary-tracker | the Shimomura Binary Brain — event-triggered hunts on assets you defend; carries the M0–M5 method layer (critique and upgrade of the 1994–95 floors) |
-| 4 | aof-hunter | the AOF-era defender organ — the machine-speed intrusion census from the fetched advisory record: tool-family bursts, framework markers, operator-plane fingerprints, post-compromise forensics, the burst differential, credential storms, the deception layer, the cloud identity chain — detection and exposure rows only, attribution capped at framework-family |
-| 5 craft | scan-economist | the Fyodor lineage: scan economy — cost hierarchy, technique triangle, states as inferences, priors over exhaustiveness, adaptive pacing |
-| 5 | module-smith | the HD Moore lineage: hypotheses as rankable reusable modules; access and impact proofs separate; exposure as measurement |
-| 5 | pipeline-smith | the Tomnomnom lineage: Unix recon pipelines — passive first, dedupe before probes, pattern packs as data, diff to decide |
-| 5 | feedback-fuzzer | the lcamtuf lineage: feedback-guided search — state maps, bucketed novelty, curated corpora, minimization, saturation as the stop rule |
-| 5 | template-scanner | the ProjectDiscovery lineage: detection as declarative templates — matchers pre-registered, packs versioned, campaigns cite their set |
-| 5 | packet-orchestrator | the Searle + Mantis lineage: manual first, then layer-by-layer translation into state-backed automation; packet differentials show their bytes |
-| 5 | protocol-forensics | the Dan Kaminsky lineage: protocol forensics at internet scale — the spec's ambiguity hunted across the implementation population, invariants priced with computed arithmetic, the fix engineered as a coordinated event |
-| 5 | interior-cartographer | the James Forshaw lineage: OS internal-surface cartography — the interior census with boundary rows, the access-model audit with a computed seam table, primitives composed across uncovered seams, findings mapped to the vendor's own boundary taxonomy with declined seams on record |
-| 5 | harness-smith | the Tavis Ormandy lineage: fuzz-first attack-surface triage and oracle engineering — the privileged-parser census, the harness with corpus distillation, the declared oracle, the minimized repro, the no-terms report, and the missed-why postmortem |
-| 5 | opsec-discipline | the grugq lineage: campaign hygiene as an economic discipline — the operator's own footprint priced before the first request, the plumbing-first law, compartmentation securing identity/activity/association, cover over concealment with the ROE as the cover document, the suspect pool kept wide, comms as events, and the priced closure |
-| 6 legend | chain-architect | the Orange Tsai lineage (Tier S): the compound kill chain — low-severity primitives composed into critical impact, every link proven by its own differential |
-| 6 | desync-hunter | the James Kettle lineage (Tier S): protocol & specification asymmetry — parser-seam ambiguities, one per request, bytes as evidence; carries the M1–M4 method layer (CHAINMAP, selection matrix, differential protocol, escalation ladder) |
-| 6 | deep-teardown | the George Hotz lineage (Tier S): dismantle client artifacts to primitives — local data flow before network flow |
-| 6 | ghost-crawler | the Adrian Lamo lineage (Tier A): enter without knocking — passive-index misconfig hunting, one probe per candidate, main app untouched |
-| 6 | mirror-hunter | the Simon Willison lineage (Tier S, the Class Namer): hunt the mirror — LLM/agent surfaces where the target runs the same engine class as the hunter; the program's eligibility table gates before the first payload, stochastic evidence runs as rates, CONFIRMED lands on the deterministic wrapper the model feeds |
-| 6 | signal-smith | the John Draper lineage (Tier B): input grammar and precision signal craft — one forged variation, never a spray, never an alarm |
-| 6 | trust-graph-hunter | the Kevin Mitnick lineage (Tier B, systems edition) upgraded at v1.16.0 with the Sean Metcalf lineage layer: the trust graph — forgeable context and inherited privilege, operator-owned ends only; the directory interior — the eight-source rights census, the priced inheritance-path matrix, the tier-boundary validation gate with the KRBTGT double-reset law, detection rows paired at birth |
-| 6 | probe-smith | the Travis Goodspeed lineage: hardware-first teardown — the probeable interface as ground truth the datasheet cannot spin, cheap rigs with a stated budget and the missing instrument built, the lock-bypass ladder priced rung by rung, buses exposed to userland Python |
-| 6 | threshold-hunter | the Deviant Ollam lineage: the physical trust boundary as a hunting method at the information layer — the cost-ordered entry ladder (cheap skillless entry is the headline), the egress reversal over exit-only surfaces, OR-logic privilege leakage by component isolation (Blaze's rights-amplification, taught by the lineage), installation over design, detection as the deliverable (Resist/Recognize/React), the fix-pair on every finding; physical execution bounded, no pretexting, no life-safety actuation |
-| 6 | orchestrator-deception-hunter | deception detection (no single lineage — the middleware era's organ): the Agent Defense Middleware between the agent and the truth — guardrail stacks, honeypots, LLM-generated decoys — fingerprinted on three axes (scripted-refusal and classifier-contract format tells, emulation-depth and latency state tells, throttle/coverage estate tells), verdicts feeding report integrity only: decoy-flagged routes quarantine findings and prune chain candidates, the coverage mirror serves the estate owner; detection-only, no pivot, no evasion |
-| 6 | seam-hunter | the Samy Kamkar lineage: trust-seam composition — the cross-layer assumption censused and priced, cheap consumer primitives composed into a cascading chain with every bypass reasoned on the assumption it breaks, the demo as proof shipped with its fix, scale and abort surface and authorization gated before release (the 2005 scar ledger); ships the A16 method layer, the A17 runtime, the A18 ladder, and the A21 full-spectrum profile |
-| 7 forge | lineage-smith | the operator's doctrine as an organ: the legend-assimilation factory — scored selection, complete-corpus census, the five-lens psych-read on documented behavior, forge under the authoring contract, wiring through charter + registry + gates |
-| 7 | rival-playbook | corpus-vs-corpus competition under the strategist tradition (Sun Tzu + the stratagem register): date-pinned rival census, the hollow map, pressure-principle concentration, benchmark-duel claims with capped wording |
+The full organ-by-organ map — every row with its load-when trigger
+— is the atlas: `references/bundle-map.md` (completeness-locked:
+the load-when table covers every installed organ). Tier summary:
+
+| Tier | Organs |
+| --- | --- |
+| Spine | mythos-bug-hunter (separate bundle) — the discipline layer: R0-R7 canon, ledger, hypothesis grammar, mechanized closure gates, the Jason Haddix lineage layer |
+| 0 engine | glm-self-model · token-sniper · mythos-cortex · mythos-meta-brain |
+| 0 master | skill-mythos (this bundle) — activation: charter, autonomy protocol, execution doctrine, quality gates |
+| 1 recon & mapping | surface-cartographer · subdomain-hunter · content-discovery · js-recon · api-surface-mapper · ghost-crawler · aas-catalog |
+| 2 access & logic | auth-boundary-mapper · business-logic-hunter · oauth-flow-auditor · cloud-config-auditor |
+| 3 exploitation craft | injection-lab · xss-playbook · ssrf-playbook · cache-playbook · prototype-playbook · desync-hunter |
+| 3 deep-technical | mobile-hunter · supply-chain-hunter · quantum-horizon · deep-teardown |
+| 4 event-triggered | php2shell-forensics · killswitch-hunter · adversary-tracker · aof-hunter |
+| 5 craft-forge | pipeline-smith · module-smith · scan-economist · template-scanner · packet-orchestrator · protocol-forensics · interior-cartographer · harness-smith · feedback-fuzzer · opsec-discipline |
+| 6 legend | chain-architect · mirror-hunter · signal-smith · trust-graph-hunter · probe-smith · seam-hunter · threshold-hunter · orchestrator-deception-hunter · mythos-code-audit |
+| forge | lineage-smith · rival-playbook · mythos-proving-ground |
+
 
 v2 upgrade on record: **auth-boundary-mapper** (tier 2) folds in the
 **Frans Rosen** lineage (Tier A) — identifier construction, every

@@ -4,16 +4,16 @@ version: 2.4.1
 type: ai-skill
 architecture: package
 description: >-
-  Phase-1/3 cloud-and-config organ, upgraded (v2) with the Toni de la Fuente
-  (Prowler) lineage — CORS origin-differential matrix, anonymous-access checks
-  on object storage (bounded to one listing page), dangling-DNS takeover
-  verification, and header/hygiene facts, plus checks-as-code discipline: stable
-  check IDs with versions, CIS benchmark citation for severity words, drift
-  re-verification. Use when the operator asks to audit CORS, check S3/GCS bucket
-  anonymous access, verify a subdomain takeover candidate, or review security
-  headers and TLS hygiene ("tes CORS", "bucket anonymous", "S3 misconfig",
-  "takeover check", "security headers", "origin differential", "CIS", "posture",
-  "check version").
+  Use when the operator asks to audit CORS, check S3/GCS bucket anonymous
+  access, verify a subdomain takeover candidate, or review security headers
+  and TLS hygiene ("tes CORS", "bucket anonymous", "S3 misconfig", "takeover
+  check", "security headers", "origin differential", "CIS", "posture",
+  "check version"). Phase-1/3 cloud-and-config organ, upgraded (v2) with the
+  Toni de la Fuente (Prowler) lineage — CORS origin-differential matrix,
+  anonymous-access checks on object storage (bounded to one listing page),
+  dangling-DNS takeover verification, and header/hygiene facts, plus checks-
+  as-code discipline: stable check IDs with versions, CIS benchmark citation
+  for severity words, drift re-verification.
 category: security/offensive-web
 license: MIT
 metadata:
@@ -199,18 +199,5 @@ falsifier on record).
 | Grading the published practice, auditing checks, re-deriving mappings, computing deltas | `references/method-upgrade.md` |
 | Running the hunt — the Toni de la Fuente runtime: the opening ladder (A18), thinking rules, situation-to-action behavior, scripting, rigid run-order | references/operator-os.md |
 
-## Description depth (carried from the frontmatter)
-
-The routing description above keeps the organ's role and
-its activation clause; the depth it carried in the
-frontmatter lives here, unchanged.
-
-Since v2.2.0 the organ carries the executable method layer (A16) — a
-mechanical critique of the checks-as-code practice's floors (checks run as
-received with their logic trusted like a compiler, benchmark mappings cited as
-authority and never re-derived, severity as vendor label, re-runs compared to
-nothing, one snapshot sold as posture) shipped as protocol M1–M5: the check
-review gate with quarantine rows, the benchmark spot-rederivation with
-divergence classes, the severity re-rate ladder with both columns in every
-output, the delta protocol whose regression row is the headline, and the
-posture-trend ceiling with a mandatory unmeasured list.
+(The frontmatter depth this organ carried before the routing repair is
+kept on record: `references/description-depth.md`.)

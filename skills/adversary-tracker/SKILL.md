@@ -4,16 +4,15 @@ version: 1.4.1
 type: ai-skill
 architecture: package
 description: >-
-  Event-triggered defensive organ — the Shimomura Binary Brain for tracing an
-  adversary who touches assets you are authorized to defend. Four binary
-  registers (SIGNAL / SPLIT / TRUTH / TIP-OFF) drive a halving loop freeze and
-  capture first, classify against a calibrated baseline, enumerate hypotheses
-  with the null auto-inserted, eliminate by halves with passive tests gated
-  ahead of tip-off ones, and confirm the survivor only through two independent
-  channels — then hand off, never retaliate. Use when the operator reports being
-  probed or scanned, asks to investigate a suspicious login or intrusion, or
-  wants an attacker traced ("ada yang scanning kita", "investigasi login aneh",
-  "kenapa ada traffic ganjil", "trace the attacker", "incident triage").
+  Use when the operator reports being probed or scanned, asks to investigate
+  a suspicious login or intrusion, or wants an attacker traced ("ada yang
+  scanning kita", "investigasi login aneh", "kenapa ada traffic ganjil",
+  "trace the attacker", "incident triage"). Event-triggered defensive organ
+  — the Shimomura Binary Brain for tracing an adversary who touches assets
+  the operator is authorized to defend: freeze and capture first, classify
+  against a calibrated baseline, eliminate hypotheses by halves, confirm the
+  survivor only through two independent channels — then hand off, never
+  retaliate.
 category: security/defensive-ir
 license: MIT
 metadata:
@@ -198,21 +197,5 @@ packets; ranking rationale stated; generation falsifier on record).
 | Hunting time-shaped signals — C2 beacon intervals, jitter folding (bucket-averaging), sleep obfuscation and its memory-scan indicators; the defender-side counterpart of the vault's banned evasion class (A19g) | `references/beacon-detection.md` |
 | Grounding the discipline in the 1994–95 case | `references/history-1995.md` |
 
-## Description depth (carried from the frontmatter)
-
-The routing description above keeps the organ's role and
-its activation clause; the depth it carried in the
-frontmatter lives here, unchanged.
-
-Since v1.1.0 the organ carries the executable method layer (A16): a mechanical
-critique of the 1994–95 hunt's floors (detection-by-luck, unsynced
-triangulation, ad-hoc fingerprinting, no deception layer, unstated
-localization floor) and their fixes as protocol M0–M5 — tripwire canaries,
-NTP-disciplined arrival deltas with a sync-error table, a four-feature
-stack-fingerprint predicate calibrated against known hosts, deception under
-the tip-off gate, and a stated localization floor. Since v1.3.0 the operator
-runtime also ships **The opening ladder** (A18): the telemetry-reading
-questions — sensor census, baseline, null-first, correlation, freeze-set,
-quarantine — that write the hunt's candidate rows before any traffic is
-generated (rungs write rows, never packets; ranking rationale stated;
-generation falsifier on record).
+(The frontmatter depth this organ carried before the routing repair is
+kept on record: `references/description-depth.md`.)

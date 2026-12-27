@@ -312,7 +312,7 @@ class TestMythosCharter(unittest.TestCase):
         always-loaded context) with the activation clause buried
         thousands of characters in — trigger-matching degrades and
         host agents pay the tax on every session. Depth belongs in
-        the body (the 'Description depth' carryover sections), never
+        references/description-depth.md (the carryover archive), never
         in the frontmatter."""
         import yaml as _yaml
         skills_root = os.path.join(_TREE_ROOT, "skills")
@@ -333,26 +333,39 @@ class TestMythosCharter(unittest.TestCase):
             self.assertLessEqual(
                 len(desc), 1024,
                 "%s: description is %d chars (> 1024) — move depth into "
-                "the SKILL.md body, the frontmatter is the routing "
-                "surface" % (entry, len(desc)))
+                "references/description-depth.md, the frontmatter is the "
+                "routing surface" % (entry, len(desc)))
             worst.append((len(desc), entry))
         self.assertEqual(len(worst), 53)
         worst.sort(reverse=True)
         # and the carried depth is not silently deleted: every bundle
-        # that was restructured keeps its carryover section in the body
+        # that was restructured keeps its carryover in
+        # references/description-depth.md, routed from SKILL.md (the
+        # obra token-budget wave moved the archive out of the routing
+        # layer — bodies carry pointers, references carry depth)
         carried = 0
         for entry in sorted(os.listdir(skills_root)):
             skill_md = os.path.join(skills_root, entry, "SKILL.md")
             if not os.path.isfile(skill_md):
                 continue
             with open(skill_md, encoding="utf-8") as fh:
-                if "## Description depth" in fh.read():
-                    carried += 1
+                body = fh.read()
+            self.assertNotIn("## Description depth", body,
+                             "%s: the description-depth archive belongs in "
+                             "references/, not the routing layer" % entry)
+            rd = os.path.join(skills_root, entry, "references",
+                              "description-depth.md")
+            if os.path.isfile(rd):
+                self.assertIn("references/description-depth.md", body,
+                              "%s: the carryover reference is unrouted"
+                              % entry)
+                carried += 1
         self.assertEqual(carried, 43,
-                         "the routing-tax repair moved depth into body "
-                         "carryover sections — 43 organ bundles carry "
-                         "them (skill-mythos carries its digest in "
-                         "references/charter.md)")
+                         "the routing-tax repair kept depth on record — "
+                         "43 organ bundles carry their pre-repair "
+                         "frontmatter depth in references/"
+                         "description-depth.md (skill-mythos carries its "
+                         "digest in references/charter.md)")
 
     def test_bundle_map_load_when_table_covers_every_organ(self):
         """Audit finding 2 lock: the bundle-map atlas and the installed

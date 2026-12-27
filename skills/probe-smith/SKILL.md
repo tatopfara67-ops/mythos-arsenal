@@ -4,20 +4,19 @@ version: 1.1.1
 type: ai-skill
 architecture: package
 description: >-
-  Legend-tier organ forged from Travis Goodspeed — hardware-first teardown. The
-  doctrine: the physically probeable interface is ground truth the datasheet
-  marketing cannot spin; cheap rigs and patient method over expensive labs (a
-  single radio module on a conference badge, a ten-dollar pink pager as a
-  spectrum analyzer); every bus exposed to userland Python so the craft is
-  scriptable; Use when an in-scope IoT or embedded device must be opened
-  physically; when firmware must be extracted from a chip configured to refuse;
-  when a debug port, pinout, or bus protocol must be discovered; when a locked
+  Use when an in-scope IoT or embedded device must be opened physically;
+  when firmware must be extracted from a chip configured to refuse; when a
+  debug port, pinout, or bus protocol must be discovered; when a locked
   bootloader must be priced for bypass; or when a cheap radio must be made
   promiscuous ("ekstrak firmware", "bongkar chip", "baca firmware
-  mikrokontroler", "teardown perangkat keras", "JTAG", "debug port", "pinout",
-  "bus SPI", "glitching", "voltage glitch", "decap", "mask ROM", "hardware
-  hacking", "IoT target", "sniffer radio murah", "promiscuous mode", "packet in
-  packet", "dump the chip").
+  mikrokontroler", "teardown perangkat keras", "JTAG", "debug port",
+  "pinout", "bus SPI", "glitching", "voltage glitch", "decap", "mask ROM",
+  "hardware hacking", "IoT target", "sniffer radio murah", "promiscuous
+  mode", "packet in packet", "dump the chip"). Legend-tier organ forged from
+  Travis Goodspeed — hardware-first teardown: the physically probeable
+  interface is ground truth the datasheet marketing cannot spin; cheap rigs
+  and patient method over expensive labs; every bus exposed to userland
+  Python so the craft is scriptable.
 category: security/legend-lineage
 license: MIT
 metadata:
@@ -283,33 +282,5 @@ desk row set).
 | Running the hunt — the Goodspeed runtime: the opening ladder (A18), thinking rules, situation-to-action behavior, scripting, rigid run-order | references/operator-os.md |
 | Checking what was actually read; the census, read ledger, psych-read evidence | references/sources.md |
 
-## Description depth (carried from the frontmatter)
-
-The routing description above keeps the organ's role and
-its activation clause; the depth it carried in the
-frontmatter lives here, unchanged.
-
-(embedded systems reverse engineer, East Tennessee; the MSP430 BSL attacks at
-25C3 2008, the GoodFET open bus adapter, the IM-ME flashing guide 2010, the
-nRF24L01+ promiscuity method 2011, packet-in-packet raw frame injection, the
-Facedancer USB emulation framework, the MYK82 Clipper chip firmware dump,
-mask-ROM photographic extraction at REcon 2023, and the book Microcontroller
-Exploits, No Starch Press 2024) the missing instrument built rather than
-mourned; and every protection claim priced on a lock-bypass ladder — default
-password first, then the timing channel, then the glitch with its measured
-success rate, then unconventional erasure, decap as the floor. The organ ships
-with its method layer born in (A16): a mechanical critique of the published
-Goodspeed art — the interface instinct never stated as a census rule, the rig
-economics lived as an aesthetic ("junk hacking") but never as a budget table,
-the lock-bypass escalation demonstrated per-target but never tabled as one
-ladder with prices, the method scattered across fifteen years of venues
-instead of one protocol, and the thin-firmware/thick- Python architecture
-stated as commentary instead of a design law — and the replacement protocol
-M1–M6: the probeable-interface census with its boundary rows against
-deep-teardown and signal-smith, the rig decision with the missing-instrument
-gate, port discovery with the datasheet-as-hypothesis rule, the lock-bypass
-ladder with success-rate arithmetic, the radio channel with the promiscuity
-method, and extraction verification with the rig-reproducible report. Born
-under charter v1.14+, it also ships its operator runtime (A17): the thinking
-rules, situation-to-action behavior, scripting arsenal, and rigid run-order
-characteristic of the lineage.
+(The frontmatter depth this organ carried before the routing repair is
+kept on record: `references/description-depth.md`.)

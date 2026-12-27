@@ -4,17 +4,16 @@ version: 1.3.1
 type: ai-skill
 architecture: package
 description: >-
-  Craft-lineage organ distilled from Michal Zalewski (lcamtuf), creator of AFL —
-  the feedback-guided search mindset. Blind mutation is noise; the map of
-  observed states turns a search into a guided one. Every probe outcome updates
-  a coarse state map (bucketed novelty detection, not fine-grained diffs); the
-  corpus of inputs that reached new states is curated small (culling by cost);
-  deterministic mutations come before random ones; exploration is preserved with
-  probabilities instead of greedy pursuit; tar pits that buy 1% coverage at 100x
-  cost are rejected. Use when hunting through input/state spaces with an oracle
-  loop, when deciding to stop (saturation), when triaging a noisy signal, or
-  when a probe campaign needs a stopping rule ("keep fuzzing or stop", "is this
-  new behavior", "minimize the PoC", "saturation", "noise in responses").
+  Use when hunting through input/state spaces with an oracle loop, when
+  deciding to stop (saturation), when triaging a noisy signal, or when a
+  probe campaign needs a stopping rule ("keep fuzzing or stop", "is this new
+  behavior", "minimize the PoC", "saturation", "noise in responses"). Craft-
+  lineage organ distilled from Michal Zalewski (lcamtuf), creator of AFL —
+  the feedback-guided search mindset: blind mutation is noise; the map of
+  observed states turns a search into a guided one — bucketed novelty
+  detection, a curated-small corpus, deterministic mutations before random
+  ones, exploration preserved by probability, tar pits that buy 1% coverage
+  at 100x cost rejected.
 category: security/craft-lineage
 license: MIT
 metadata:
@@ -176,17 +175,5 @@ seed-garden kit is the pinned pre-campaign row set).
 | Grading the published method, declaring buckets, holding the novelty gate | references/method-upgrade.md |
 | Running the hunt — the Michal Zalewski (lcamtuf) runtime: the opening ladder (A18), thinking rules, situation-to-action behavior, scripting, rigid run-order | references/operator-os.md |
 
-## Description depth (carried from the frontmatter)
-
-The routing description above keeps the organ's role and
-its activation clause; the depth it carried in the
-frontmatter lives here, unchanged.
-
-Since v1.1.0 the organ carries the executable method layer (A16) — a
-mechanical critique of the lcamtuf art's floors (a map instantiated only for
-binary coverage, culling thresholds as folklore, crash-vs-hang classified by
-eyes, determinism assumed and never measured, the state-map-to-hypothesis loop
-left unwritten) shipped as protocol M1–M5: the bucketed state-map schema for
-service targets, the corpus budget with eviction rules, the novelty gate with
-slice arithmetic, the classification table with a rerun floor, and the
-map-reading rule that converts stable novelty into falsifiable hypotheses.
+(The frontmatter depth this organ carried before the routing repair is
+kept on record: `references/description-depth.md`.)

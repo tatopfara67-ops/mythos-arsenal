@@ -4,20 +4,20 @@ version: 1.2.1
 type: ai-skill
 architecture: package
 description: >-
-  Craft-tier organ forged from the grugq — campaign hygiene as an economic
-  discipline. Use when an engagement is about to start and the operator's
-  footprint must be planned before the first request; when engagement
-  credentials, egress, or storage must be separated from the operator's
-  identity; when the target's incident response could overlap the engagement and
-  attribution must be unambiguous; when client communications or disclosure
-  timing leak more than content; or when an engagement closes and raw evidence,
+  Use when an engagement is about to start and the operator's footprint must
+  be planned before the first request; when engagement credentials, egress,
+  or storage must be separated from the operator's identity; when the
+  target's incident response could overlap the engagement and attribution
+  must be unambiguous; when client communications or disclosure timing leak
+  more than content; or when an engagement closes and raw evidence,
   credentials, and infrastructure must be retired on record ("kebersihan
-  kampanye", "jaga jejak operator", "pisahkan kredensial engagement", "OPSEC",
-  "opsec", "hygiene kampanye", "compartmentation", "kompartemen", "jangan pakai
-  akun pribadi", "egress terpisah", "attribution risk", "suspect pool", "cover
-  story", "escape and evasion", "data retention", "hapus evidence", "tutup
-  engagement", "campaign hygiene", "operator footprint", "compartmentation
-  audit").
+  kampanye", "jaga jejak operator", "pisahkan kredensial engagement",
+  "OPSEC", "opsec", "hygiene kampanye", "compartmentation", "kompartemen",
+  "jangan pakai akun pribadi", "egress terpisah", "attribution risk",
+  "suspect pool", "cover story", "escape and evasion", "data retention",
+  "hapus evidence", "tutup engagement", "campaign hygiene", "operator
+  footprint", "compartmentation audit"). Craft-tier organ forged from the
+  grugq — campaign hygiene as an economic discipline.
 category: security/craft-lineage
 license: MIT
 metadata:
@@ -31,25 +31,13 @@ metadata:
 ## 0. What This Skill Is — and Is Not
 
 * **Is**: the campaign hygiene layer — the organ that prices the
-  OPERATOR's own footprint in cost and attention, before, during, and
-  after every authorized engagement. Its unit of work is the
-  engagement's operator-side exposure: it censuses every row of trail
-  the engagement will generate (credentials, egress, tool
-  fingerprints, communications, data at rest, report artifacts),
-  prices each row (who sees it, what it links to, what it costs to
-  remove), builds the hygiene architecture before the first request
-  (per-engagement credentials, declared egress, separated storage),
-  disciplines the engagement's communications as events whose timing
-  and correlation leak before content does, audits the suspect pool
-  whenever incident response could overlap (never be the only anomaly
-  that narrows attribution), and closes the engagement with a
-  retention-and-destruction audit on record. In the lineage's own
-  documented arc: a 2005 Black Hat deck that priced forensic evidence
-  as the adversary's raw material; a 2012 deck that gave hackers ten
-  commandments, a persona methodology, and an ops architecture; a
-  2013 blog cycle that ran five-phase post-mortems on the LulzSec,
-  DPR, and Harvard-bomb failures; a 2014 deck that named cover,
-  concealment, and compartmentation as the three real controls.
+  OPERATOR's own footprint in cost and attention, before, during,
+  and after every authorized engagement. Its unit of work is the
+  engagement's operator-side exposure: the trail rows (credentials,
+  egress, tool fingerprints, communications, data at rest, report
+  artifacts) priced and governed. The method — the trail census,
+  the hygiene architecture, the comms discipline, the suspect-pool
+  audit, the close-out destruction audit — is §2 and §5.
 * **Is not**: the scan budget organ — what probing costs the TARGET
   (packets, time, rate-vs-reliability) is scan-economist's ground;
   this organ prices what the whole campaign costs the OPERATOR (of
@@ -79,57 +67,15 @@ metadata:
 
 ## 1. The Lineage (attribution)
 
-The grugq — pseudonymous counterintelligence researcher, the
-signature on two decades of anti-forensics and OPSEC art. The
-documented career arc: a Fortune 100 start, then @stake, "where he
-was forced to resign for publishing a Phrack article on
-anti-forensics" (the John W. Little interview, 2013) — Phrack 59's
-"Defeating Forensic Analysis on Unix" (2002, the author record at
-phrack.org); independent researcher since, South African and
-Bangkok-based per the press record, publishing as "the grugq" and
-latterly "Thaddeus Grugq" (a byline, never a verified legal name —
-the pseudonym is part of the method). The documented corpus: "The
-Art of Defiling: Defeating Forensic Analysis" (Black Hat Asia 2003;
-Black Hat Europe 2005 — the anti-forensic principle "data is
-evidence", the destruction/hiding/contraception triad, FISTing, the
-Rune/Waffen/KY/Data-Mule filesystem attacks); the presentations
-index 2003–2018 (VoIPhreaking 2006–2007, "How the Leopard Hides His
-Spots" 2008, "From Russia with Love.exe" 2009, "Base Jumping" Black
-Hat USA 2010, the HITB KUL 2012 panel, "An Underground Education"
-2013, "Click and Dragger" 2014, "Tactical Cyber" and "On Cyber" PoC
-2015, "How Very APT" TROOPERS 2017, "A Short Course on Cyber War"
-Black Hat Asia 2018); "OPSEC for Hackers: Because Jail is for
-wuftpd" (Ekoparty 2012 — the Ten Hack Commandments, the persona and
-legend methodology, the LulzSec violation-by-violation post-mortem,
-the ops-platform/staging/launch-pad architecture, the VPN-vs-TOR
-distinction, the fail-closed PORTAL doctrine; the deck was
-re-serveed for later years as the "OPSEC for Russians" keynote);
-the 2013 blog cycle at grugq.github.io ("Ignorance Is Strength" —
-the compartmentation SOP for individuals; "Anonymity Is Hard" — the
-Hezbollah-vs-CIA ring rollback as the reusable pattern;
-"Observations on OPSEC" — the economics: "OPSEC is a mode of
-operating, not a tool", "OPSEC comes at a cost, and a significant
-part of that cost is efficiency", the SDR time-price of
-communication; "OPSEC Isn't Security Through Obscurity" — the
-system view with the dead-drop secret-key analogy; "It Was DPR" —
-the Ulbricht contamination-chain post-mortem; "In Search of OPSEC
-Magic Sauce" — the Eldo Kim five-phase post-mortem and the
-suspect-pool doctrine); "COMSEC: Beyond Encryption" (Kiwicon 2014,
-with Ben Nagy — the communications event, cover/concealment/
-compartmentation, the cell-size-five research, "you can't win —
-plan for failure", the tools-as-weights metaphor); "How Very APT"
-(TROOPERS 2017); "A Short Course on Cyber War" (Black Hat Asia
-2018); the PORTAL project — Personal Onion Router To Assure
-Liberty (github.com/grugq/portal, the fail-closed hardware
-appliance); the interview record (Blogs of War/John W. Little 2013,
-Risky Business #285 2013, the ongoing Between Two Nerds series);
-and the later keynote/newsletter era (2022–2023). Press records:
-Forbes 2012 (the pseudonymous exploit-broker profile), Wired 2021
-("a well-known South African exploit broker"), Okta's hacker
-series ("most quoted man in infosec" — press framing, quarantined).
-Nothing here is his code; this is his decision logic, re-expressed
-as engagement rules. Sources and the read ledger:
-references/sources.md — the verification record.
+**the grugq** — pseudonymous counterintelligence researcher, the
+signature on two decades of anti-forensics and OPSEC art: the
+Fortune-100-to-@stake start, the Phrack 59 anti-forensics paper,
+the Black Hat "Art of Defiling" lineage, the 2012-2014 persona and
+post-mortem corpus (LulzSec, DPR, Harvard-bomb), cover and
+compartmentation as the named controls. The full documented career,
+corpus census, and the honest reading ledger:
+`references/lineage-grugq.md`; the sources on record:
+`references/sources.md`.
 
 ## 2. The Five Laws of Campaign Discipline
 
@@ -361,51 +307,5 @@ row set).
 | Pricing the operator's own agent stack — the kill-chain census rows (M7), the plumbing-gate items, the closure row for the stack's session residue | references/agentic-stack-security.md |
 | Running the hygiene — the grugq runtime: the opening ladder (A18), thinking rules, situation-to-action behavior, scripting, rigid run-order | references/operator-os.md |
 | Checking what was actually read; the census, read ledger, psych-read evidence | references/sources.md |
-
-## Description depth (carried from the frontmatter)
-
-The routing description above keeps the organ's role and
-its activation clause; the depth it carried in the
-frontmatter lives here, unchanged.
-
-(pseudonymous counterintelligence researcher; Phrack 59 "Defeating Forensic
-Analysis on Unix", Black Hat Europe 2005 "The Art of Defiling", the Ekoparty
-2012 "OPSEC for Hackers" deck, the Kiwicon 2014 "COMSEC: Beyond Encryption"
-deck with Ben Nagy, and the 2013 OPSEC blog cycle) The doctrine: data is
-evidence, so the operator's own trail is priced like any attack surface
-(detection risk, attribution risk, removal cost); the plumbing goes in first
-because paranoia doesn't work retroactively; compartmentation limits the blast
-radius when — not if — a compartment fails, and the three things to secure are
-identity, activity, and association; cover beats concealment because a hidden
-presence is already evidence while an explainable presence ends scrutiny; the
-suspect pool must stay wide — never be the only anomaly that narrows
-attribution; and OPSEC is a practice priced in efficiency ("OPSEC will get you
-through times of no crypto better than crypto will get you through times of no
-OPSEC"). The organ ships with its method layer born in (A16): a mechanical
-critique of the published grugq art — the economics stated qualitatively but
-never tabled, the Ten Commandments given as prohibitions without a recovery
-path for contamination already happened, the case post-mortems (LulzSec, DPR,
-Eldo Kim) run ad hoc per event instead of a reusable failure-class taxonomy,
-the ops-platform/staging/launch-pad architecture described for clandestine
-operations but never mapped to authorized engagements, the anti-forensics era
-(destruction/hiding/contraception) and the OPSEC era
-(cover/concealment/compartmentation) never unified into one operator-side
-lifecycle, and the tool guidance era-bound (PORTAL hardware, Pond) with no
-porting rule — and the replacement protocol M1–M6: the operator exposure
-census with priced rows, the adversary-and-secrets gate, the hygiene
-architecture and plumbing gate, the communications-event discipline, the
-suspect-pool audit, and the closure audit with retention rows. Born under
-charter v1.17+, it also ships its operator runtime (A17): the thinking rules,
-situation-to-action behavior with refusals, scripting arsenal, and rigid
-run-order characteristic of the lineage. Since v1.2.0 the exposure census
-carries the agentic-stack row class (M7): the operator's own agent platform —
-the LLM that reads target-controlled bytes, the tool surface that executes,
-the MCP definitions that arrive at runtime — priced as exposure rows against
-the published agentic-red-team kill chain (initial LLM manipulation, API key
-exfiltration, persistent footholds, guardrail bypass, sandbox escape even
-inside a sandboxed container; arXiv 2606.24496, fetched live), with the
-plumbing-gate items (target bytes as untrusted input to the operator's LLM,
-keys below the tool plane, tool definitions hashed and pinned) and the closure
-row for the stack's own session residue ("amanika tumpukan agen", "agent stack
-exposure", "kill chain agen", "agent platform hygiene", "keamanan agen
-operator").
+| The documented career, corpus census, reading ledger behind the attribution | references/lineage-grugq.md |
+| The frontmatter depth, on record | references/description-depth.md |

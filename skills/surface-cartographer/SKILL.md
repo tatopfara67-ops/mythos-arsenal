@@ -3,7 +3,14 @@ name: surface-cartographer
 version: 1.0.0
 type: ai-skill
 architecture: package
-description: Phase-1 execution organ that turns scattered recon output into ONE organized, prioritized attack-surface dossier — asset graph, 21-class taxonomy, evidence-cited surfaces, priority queue, backlog. Use when the operator asks to map an attack surface, build a target inventory, produce a dossier or asset graph, classify discovered surfaces, or prioritize what to test first ("pemetaan serangan", "surface inventory", "target list", "dossier", "attack surface map").
+description: >-
+  Use when the operator asks to map an attack surface, build a target
+  inventory, produce a dossier or asset graph, classify discovered surfaces,
+  or prioritize what to test first ("pemetaan serangan", "surface
+  inventory", "target list", "dossier", "attack surface map"). Phase-1
+  execution organ that turns scattered recon output into one organized,
+  prioritized attack-surface dossier — asset graph, 21-class taxonomy,
+  evidence-cited surfaces, priority queue, backlog.
 category: security/offensive-web
 license: MIT
 metadata:

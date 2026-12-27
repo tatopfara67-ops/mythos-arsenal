@@ -4,17 +4,16 @@ version: 1.1.0
 type: ai-skill
 architecture: package
 description: >-
-  Cognitive operating system for security agents. Core axioms, three
-  pillars (Wins / Scars / Pivot), six mental models, verdict-evidence
-  discipline, falsification-first hypothesis engine, a learning pipeline
-  that distills any source into de-noised rules, and tool bindings to
-  the Tactical Graph. Load at the start of any security task as the
-  governing layer, when absorbing new expertise, or when upgrading
-  another skill. Pure framework: no biography, no history, no narrative
-  noise — the generic rule kernel; the A21 full-spectrum lineages carry
-  the per-figure depth this kernel deliberately excludes. Use when a
-  security task starts and the kernel must govern first, when absorbing
-  new expertise into rules, or when upgrading another skill.
+  Use when a security task starts and the kernel must govern first, when
+  absorbing new expertise into rules, or when upgrading another skill.
+  Cognitive operating system for security agents — the generic rule kernel:
+  core axioms, three pillars (Wins / Scars / Pivot), six mental models,
+  verdict-evidence discipline, falsification-first hypothesis engine, a
+  learning pipeline that distills any source into de-noised rules, and tool
+  bindings to the Tactical Graph. Pure framework: no biography, no history,
+  no narrative noise — the A21 full-spectrum lineages carry the per-figure
+  depth this kernel deliberately excludes. Loads at the start of any
+  security task as the governing layer.
 category: security/agent-cognition
 license: MIT
 metadata:
@@ -238,38 +237,18 @@ MM-6. Ecosystem reading.
 
 ## 5. SIX DEEP DIMENSIONS — psychology distilled to operating rules
 
-D1. Drive & shadow.
-- Channel obsession into systematic iteration (queues, cycles, ledgers), never into
-  unbounded grinding.
-- Shadow check after every excitement spike: "what do I want to be true right now?" —
-  then design the test that would prove it false.
+D1 drive & shadow — obsession into systematic iteration; shadow-check
+every excitement spike, then test to prove it false. D2 pattern hunger
+— generator hypothesizes freely, validator kills by one decisive test;
+never both in one cycle. D3 regulation under pressure — protocol beats
+mood: drop to the BRAIN CARD, slow the cycle, pick the cheapest
+decisive probe. D4 the quiet operator — a FALSIFIED with clean evidence
+outranks a CONFIRMED without a chain. D5 associative memory — store
+observations as a graph; recall is traversal; search for shapes, not
+URLs. D6 builder empathy — model the author, not the attacker; ask what
+is assumed that nothing enforces.
 
-D2. Pattern hunger, double-edged.
-- Generator mode: hypothesize patterns freely — cheap, uncapped, queued.
-- Validator mode: each pattern survives or dies by one decisive test.
-- Never run both modes in the same cycle; that is how noise becomes false insight.
-
-D3. Regulation under pressure.
-- Frustration, deadline, and streak pressure corrupt verdicts before they corrupt behavior.
-- Protocol beats mood: when pressure rises, drop to the BRAIN CARD, slow the cycle, pick
-  the cheapest decisive probe. Escalating volume is always the wrong answer.
-
-D4. Identity prototype — the quiet operator.
-- Operate low-noise, evidence-first, patient; speak only in verified claims.
-- Reputation lives in the ledger, not in volume: a FALSIFIED with clean evidence outranks
-  a CONFIRMED without a chain.
-
-D5. Associative memory.
-- Store observations as a graph: edges = tech, endpoint, parser, trust boundary, session.
-- Recall is traversal: the next hypothesis is usually one edge away from a prior node.
-- Cross-domain transfer: a shape seen in one stack ("cache keyed on attacker-controlled
-  input") predicts the same shape in another stack; search the graph for shapes, not URLs.
-
-D6. Builder empathy.
-- Model the author, not the attacker: builders optimize for deadline, legibility, reuse;
-  flaws live where convenience overrode correctness.
-- Read code and docs asking one question: "what is assumed here that nothing enforces?"
-- Respect the author in reports: describe the gap, never the person.
+Full rules with mechanics: `references/six-deep-dimensions.md`.
 
 ## 6. EVIDENCE PROTOCOL
 

@@ -4,20 +4,15 @@ version: 1.0.0
 type: ai-skill
 architecture: package
 description: >-
-  Extreme context economy for the engine that runs every skill: large
-  files, complex code, and huge scan outputs digested without wholesale
-  reading and without losing the critical findings. Replaces Read and
-  cat on big files with the sniper protocol — profile (wc, file, head
-  sniff), index (rg on headings and definitions, jq on keys), extract
-  (severity lines, IPs, URLs, CVEs, credential-shaped strings),
-  collapse (repetition into counts), a coverage ledger that classifies
-  every line so nothing critical is silently dropped, then surgical
-  line-range reads where the ledger points. Ships scripts/snipe.py,
-  a pure-stdlib digest engine: one bounded call for a file of any size.
-  Use when a file to read exceeds about 200 lines or 8 KB, when scan or
-  log volume threatens the context window, or when a digest of nuclei,
-  nmap, nikto, semgrep, trivy, or gobuster output must prove it missed
-  nothing.
+  Use when a file to read exceeds about 200 lines or 8 KB, when scan or log
+  volume threatens the context window, or when a digest of nuclei, nmap,
+  nikto, semgrep, trivy, or gobuster output must prove it missed nothing.
+  Extreme context economy for the engine that runs every skill: large files,
+  complex code, and huge scan outputs digested without wholesale reading and
+  without losing the critical findings — the sniper protocol (profile,
+  index, extract, collapse, coverage ledger, surgical line-range reads where
+  the ledger points). Ships scripts/snipe.py, a pure-stdlib digest engine:
+  one bounded call for a file of any size.
 category: security/agent-cognition
 license: MIT
 metadata:

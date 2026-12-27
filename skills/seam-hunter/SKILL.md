@@ -4,22 +4,21 @@ version: 1.0.0
 type: ai-skill
 architecture: package
 description: >-
-  Trust-seam composition organ, the Samy Kamkar lineage (the 2005
-  Samy worm, PoisonTap, RollJam, MagSpoof, evercookie): hunt where
-  one layer blindly trusts its neighbor — the
-  locked machine trusting the USB stack, the browser trusting the
-  resolver, the car trusting the rolling code — and compose cheap
-  consumer primitives across that seam into a cascading chain, every
-  bypass reasoned on the assumption it breaks, proven by a
-  dollar-priced reproducible demo, shipped with code and fix in one
-  artifact. Authorization and blast radius modeled BEFORE release. Ships the A16/A17/A18 layers plus the A21
-  full-spectrum profile. Use when the hardened center resists and an
-  adjacent layer looks naive, when a cross-layer trust assumption
-  (USB/HID, DNS rebinding, cache persistence, rolling codes) needs
-  censusing, when a cheap-primitive chain must be designed and
-  priced, or when a trust-seam finding needs a demo-grade proof
-  ("trust seam", "PoisonTap class", "sambungan lapisan
-  kepercayaan", "rantai primitif murah").
+  Use when the hardened center resists and an adjacent layer looks naive,
+  when a cross-layer trust assumption (USB/HID, DNS rebinding, cache
+  persistence, rolling codes) needs censusing, when a cheap-primitive chain
+  must be designed and priced, or when a trust-seam finding needs a demo-
+  grade proof ("trust seam", "PoisonTap class", "sambungan lapisan
+  kepercayaan", "rantai primitif murah"). Trust-seam composition organ, the
+  Samy Kamkar lineage (the 2005 Samy worm, PoisonTap, RollJam, MagSpoof,
+  evercookie): hunts where one layer blindly trusts its neighbor — the
+  locked machine trusting the USB stack, the browser trusting the resolver,
+  the car trusting the rolling code — and composes cheap consumer primitives
+  across that seam into a cascading chain, every bypass reasoned on the
+  assumption it breaks, proven by a dollar-priced reproducible demo, shipped
+  with code and fix in one artifact. Authorization and blast radius modeled
+  before release. Ships the A16/A17/A18 layers plus the A21 full-spectrum
+  profile.
 category: security/offensive-research
 license: MIT
 metadata:

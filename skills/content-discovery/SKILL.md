@@ -4,19 +4,17 @@ version: 2.3.1
 type: ai-skill
 architecture: package
 description: >-
-  Phase-1 content discovery organ, upgraded (v2) with the Daniel Miessler
-  (SecLists) lineage — calibrated, rate-courteous wordlist walks that report
-  baseline deviations only, backup/config artifact hunting with differential
-  triage, plus corpus science: family-based list selection, evidence-derived
-  composition, extension derivation from the observed stack, per-base
-  recalibration,Since v2.1.0 the organ carries the executable method layer (A16)
-  — a mechanical critique of the SecLists-era practice's floors (list choice as
-  taste, dictionaries sprayed uncalibrated to the target's naming grammar, yield
-  never accounted per list class, freshness unstamped on living repo artifacts,
-  Use when the operator asks to find hidden paths, hunt backup or config files,
-  brute directories politely, or triage discovered files ("cari path
+  Use when the operator asks to find hidden paths, hunt backup or config
+  files, brute directories politely, or triage discovered files ("cari path
   tersembunyi", "backup hunting", "wordlist", "directory brute", "file
-  discovery", "cari .env", "seclists", "wordlist choice").
+  discovery", "cari .env", "seclists", "wordlist choice"). Phase-1 content
+  discovery organ, upgraded (v2) with the Daniel Miessler (SecLists) lineage
+  — calibrated, rate-courteous wordlist walks that report baseline
+  deviations only, backup/config artifact hunting with differential triage,
+  plus corpus science: family-based list selection, evidence-derived
+  composition, extension derivation from the observed stack, per-base
+  recalibration. Since v2.1.0 the organ carries the executable method layer
+  (A16) — the mechanical critique of the SecLists-era practice's floors.
 category: security/offensive-web
 license: MIT
 metadata:
@@ -172,13 +170,5 @@ cites the wordlist ladder's tiers and cap law).
 | Grading the published practice, binding questions to classes, holding the marginal gate | `references/method-upgrade.md` |
 | Running the hunt — the Daniel Miessler runtime: the opening ladder (A18), thinking rules, situation-to-action behavior, scripting, rigid run-order | references/operator-os.md |
 
-## Description depth (carried from the frontmatter)
-
-The routing description above keeps the organ's role and
-its activation clause; the depth it carried in the
-frontmatter lives here, unchanged.
-
-interesting-by-glance triage) shipped as protocol M1–M5: the
-question→list-class binding table, grammar calibration harvested from known
-200-class paths, the yield ledger with a marginal-exhaustion gate, the as-of
-stamp rule, and the extension×status×size triage table.
+(The frontmatter depth this organ carried before the routing repair is
+kept on record: `references/description-depth.md`.)

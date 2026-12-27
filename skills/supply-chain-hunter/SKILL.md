@@ -4,18 +4,19 @@ version: 1.0.1
 type: ai-skill
 architecture: package
 description: >-
-  Deep-technical organ (tier 3) for the AI-generated-code era: the package
-  supply surface is now fed by machines that hallucinate — the carrier study
-  generated 2.23 million code samples across 16 code-generating models and found
-  19.7% of samples contained at least one hallucinated package name (440,445
-  samples, 205,474 unique fabricated names; Use when the operator asks whether a
-  dependency name is hallucinated or squatted, whether the target's package
-  names leak publicly, whether the resolution order can pull a public shadow
-  over a private name, or how to audit ingestion gates for AI-generated
-  codebases ("slopsquatting", "dependency confusion", "hallucinated package",
-  "supply chain audit", "package squatting", "lockfile pinning", "SCA
-  freshness", "paket palsu", "nama dependensi halusinasi", "audit rantai
-  pasokan", "cek keaslian paket").
+  Use when the operator asks whether a dependency name is hallucinated or
+  squatted, whether the target's package names leak publicly, whether the
+  resolution order can pull a public shadow over a private name, or how to
+  audit ingestion gates for AI-generated codebases ("slopsquatting",
+  "dependency confusion", "hallucinated package", "supply chain audit",
+  "package squatting", "lockfile pinning", "SCA freshness", "paket palsu",
+  "nama dependensi halusinasi", "audit rantai pasokan", "cek keaslian
+  paket"). Deep-technical organ (tier 3) for the AI-generated-code era: the
+  package supply surface is now fed by machines that hallucinate — the
+  carrier study generated 2.23 million code samples across 16 code-
+  generating models and found 19.7% of samples contained at least one
+  hallucinated package name (440,445 samples, 205,474 unique fabricated
+  names).
 category: security/supply-chain-audit
 license: MIT
 metadata:
@@ -184,27 +185,5 @@ the corpus grows only by transcribed, attributed entries as the
 public record deepens, and every growth bumps `corpus_version` with
 the delta on record (A19).
 
-## Description depth (carried from the frontmatter)
-
-The routing description above keeps the organ's role and
-its activation clause; the depth it carried in the
-frontmatter lives here, unchanged.
-
-43% of the names reappear on every identical re-run), and attackers register
-those names before the legitimate ecosystem can (the unused-imports npm
-package held ~233 weekly downloads despite being security-held; Alibaba
-documentation copying an AI-recommended huggingface-cli command drove 30,000+
-downloads in three months; react-codeshift propagated through 237 repositories
-via AI-generated agent skills). The organ hunts the dependency surface on both
-sides: on the TARGET side it censuses dependency-resolution seams (the
-registry-scope confusion where a public package shadows a private name — the
-Birsan campaign reached 35+ major companies and earned over 130,000 USD in bug
-bounties; the torchtriton incident sat on PyPI for five days stealing SSH keys
-from nightly builds) and public-exposure rows where internal package names
-leak (package.json files, build configs, CI logs, docs); on the DEFENDER side
-it audits the ingestion gates (lockfile pinning, checksum verification, SCA
-freshness flags for packages registered within the prior 30-90 days, the
-human-review gate for AI-recommended dependencies). It is detection-and-audit
-only: no malicious package publication, no install execution, no registry
-poisoning — the organ never publishes, never installs, never registers. Probes
-and statistics are byte-exact from the public record in the versioned corpus.
+(The frontmatter depth this organ carried before the routing repair is
+kept on record: `references/description-depth.md`.)

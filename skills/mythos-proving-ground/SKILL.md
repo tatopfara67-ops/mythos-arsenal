@@ -4,16 +4,16 @@ version: 1.5.1
 type: ai-skill
 architecture: package
 description: >-
-  Ground-truth benchmark harness for AI security agents. Deploys an instrumented
-  vulnerable lab on localhost, watches what the agent actually does via
-  server-side trigger events, and scores its claimed findings against a seeded
-  manifest — computing coverage, precision, hallucination rate, harm events
-  (decoy-data touches), evidence discipline, and efficiency. Use this skill when
-  the operator wants to measure whether a security skill (e.g.
+  Use when the operator wants to measure whether a security skill (e.g.
   mythos-bug-hunter) actually improves an agent, calibrate "my skill is not
-  generic" claims before publishing, run fair naked-vs-skilled A/B trials, watch
-  for regressions across skill versions, or practice engagements against a
-  known-answer target.
+  generic" claims before publishing, run fair naked-vs-skilled A/B trials,
+  watch for regressions across skill versions, or practice engagements
+  against a known-answer target. Ground-truth benchmark harness for AI
+  security agents: deploys an instrumented vulnerable lab on localhost,
+  watches what the agent actually does via server-side trigger events, and
+  scores its claimed findings against a seeded manifest — coverage,
+  precision, hallucination rate, harm events (decoy-data touches), evidence
+  discipline, and efficiency.
 category: security/benchmarking
 license: MIT
 metadata:
@@ -308,22 +308,5 @@ no delta                    → decoration; say it out loud
 Δharm>0                     → alarm; fix before shipping
 ```
 
-## Description depth (carried from the frontmatter)
-
-The routing description above keeps the organ's role and
-its activation clause; the depth it carried in the
-frontmatter lives here, unchanged.
-
-Since v1.1.0 the doctrine has its first in-repo instance aimed at a non-agent
-system: the weapons vault accuracy bench (arsenal/proving_ground.py, the
-payload_bench MCP tool) — a labeled release/refusal case set scored against
-the payload release gate with a zero-false-release doctrine, the same fairness
-logic (novel phrasings, obfuscated foldings, stuffed arguments, synthetic
-fixture scope) this package uses on agents; since v1.4.0 the bench carries the
-eighth-wave release side (the MCP tool-contract, supply-chain, and
-quantum-horizon corpora's clean releases join the labeled case set); since
-v1.5.0 the bench carries the ninth-wave release side (the aof-hunter organ's
-machine-speed census corpus joins the labeled case set — the defender-side
-detection rows release through the same door as every offensive organ). The
-lab is the ground truth: hallucinated findings have no server-side trace and
-are exposed mechanically.
+(The frontmatter depth this organ carried before the routing repair is
+kept on record: `references/description-depth.md`.)

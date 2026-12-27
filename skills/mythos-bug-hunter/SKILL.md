@@ -4,12 +4,12 @@ version: 4.8.5
 type: ai-skill
 architecture: package
 description: >-
-  Discipline layer for AI agents doing authorized security research, bug bounty,
-  and pentest work on web applications, APIs, and AI-powered surfaces. Use this
-  skill whenever the operator wants to hunt vulnerabilities on an authorized
-  target, validate or refute a vulnerability hypothesis, analyze a suspicious
-  HTTP response or status code, triage a finding, map an attack surface, or
-  draft a vulnerability report.
+  Use when the operator wants to hunt vulnerabilities on an authorized
+  target, validate or refute a vulnerability hypothesis, analyze a
+  suspicious HTTP response or status code, triage a finding, map an attack
+  surface, or draft a vulnerability report. The discipline layer for AI
+  agents doing authorized security research, bug bounty, and pentest work on
+  web applications, APIs, and AI-powered surfaces.
 category: security/offensive-web
 license: MIT
 metadata:
@@ -38,16 +38,11 @@ metadata:
   variance lives in the warzone room (§9), the oracle lives in the evidence
   gates (§2–§8), and loop time is protected by lazy-senior engineering (§11).
 
-Package layout:
-
-```
-mythos-bug-hunter/
-├── SKILL.md                    # this file — the only always-loaded part
-├── README.md                   # product positioning and quickstart
-├── references/                 # load-on-demand library (22 modules)
-├── scripts/audit_report.py     # mechanical slop auditor for reports
-└── example/                    # full worked engagement + audit fixtures
-```
+Package layout: `SKILL.md` (this file — the only always-loaded
+part), `README.md`, `references/` (the load-on-demand library,
+indexed at §17), `scripts/audit_report.py` (the mechanical slop
+auditor), and `example/` (a full worked engagement + audit
+fixtures).
 
 Two modules carry the operational spine: `references/phase-playbook.md` (§35 —
 the execution manual: entry conditions, numbered actions, methods, decision
@@ -147,32 +142,26 @@ any of this — is `references/researcher-conduct.md` (§34).
 
 ### 4.1 Phase 0 — Scoping
 
-Produce the fact table and nothing else. Facts only; interpretation is Phase 2
-work. Authorization first: no `AUTH` record, no requests, full stop (R0).
-Record the capability inventory: which tools actually exist in this
-environment (MCP servers, Kali-style CLI tools, or neither — the fallback
-ladder in §10 keeps the pipeline functional with just curl and python3).
-If the operator's order names a goal or quota, the MISSION block is
-written here and stored in the engagement state (researcher-conduct.md
-§34.8): objective, done-criteria, the three legal stops, budget.
+Produce the fact table and nothing else — facts only; interpretation
+is Phase 2 work. Authorization first: no `AUTH` record, no requests
+(R0). Capability inventory and budgets are recorded here; the MISSION
+block, when the operator names a goal, is written here
+(researcher-conduct.md §34.8). Full entry conditions and actions:
+`references/phase-playbook.md`.
 
 ### 4.2 Phase 1 — Recon and surface inventory
 
-Map what exists before probing how it behaves. The 21-class surface taxonomy
-lives in `references/engagement-architecture.md`; toolchain routing, target
-triage scoring, and time-boxes for sweeps wider than one host live in
-`references/recon-toolchain.md`. New surfaces discovered
-mid-engagement go to the **backlog** (R1) — a prioritized holding area, NOT
-the active queue. The active queue changes only when the current vector
-closes. This is what keeps R1 (auto-extend the plan) and R2 (finish the
-vector) from fighting each other.
+Map what exists before probing how it behaves. The 21-class taxonomy
+lives in `references/engagement-architecture.md`; toolchain routing
+and time-boxes in `references/recon-toolchain.md`. New surfaces go
+to the **backlog** (R1), never the active queue — that is what keeps
+R1 and R2 from fighting each other.
 
 ### 4.3 Phase 2 — Hypothesis pre-registration
 
-Warzone time (§9): generate hypotheses with maximum aggression and zero
-accountability — volume is welcome here. But each one enters the ledger in
-the falsifiable grammar of §5 before any crafted payload exists. Generating
-50 hypotheses is cheap; the gates decide which ones deserve experiments.
+Warzone time (§9): maximum aggression, zero accountability — but each
+hypothesis enters the ledger in the §5 grammar before any crafted
+payload exists. The gates decide which ones deserve experiments.
 
 ### 4.4 Park record (formal parking, R2/R7)
 
@@ -187,9 +176,8 @@ R2 — parking is the confession that keeps the ledger honest.
 
 ### 4.5 Phases 3–5
 
-Experiment mechanics (§6), impact synthesis (§8), self-audit (§14). The deep
-playbooks — status-code diagnosis, differential technique, attack classes —
-are in the reference library and are loaded on demand per §17.
+Experiment mechanics (§6), impact synthesis (§8), self-audit (§14);
+the deep playbooks load on demand per §17.
 
 ## 5. Hypothesis Contract (pre-registration)
 
@@ -441,27 +429,28 @@ preimage work, key recovery attacks on primitives. The JWT catalog is in
 
 | Load when… | Module |
 |---|---|
-| Assessing the transcription line's parallel protocol — the v3.0.0 core rewrite preserved on record by the reconciliation merge, with its eleven modules riding this directory | `references/v3-core-protocol.md` |
-| Engagement entry; mode selection (R / V / E / F) | `references/activation-and-modes.md` |
-| Phase 3–4 reasoning deep-dives: validation loop, verdict calibration, evidence chain, differential matrix | `references/reasoning-engine.md` |
-| Phase 2–3: formal logic (deduction, induction, abduction), Bayesian updates, likelihood tables, calculation precision | `references/logic-and-probability.md` |
-| Something broke mid-engagement; engagement close (mistake ledger, calibration audit) | `references/troubleshooting-and-learning.md` |
-| Phase 1: surface taxonomy, backlog mechanics, workflow, stop conditions, state, reportability gate | `references/engagement-architecture.md` |
-| Phase 2–3: authorization matrix, status-code 12-step diagnosis, header probes, auth/session and JWT catalog | `references/auth-and-http-playbook.md` |
-| Phase 2 hypothesis sources: smuggling, cache poisoning, races, SSRF, framework-internal headers, OAuth pitfalls | `references/modern-attack-classes.md` |
-| AI/MCP/agent surfaces; supply-chain integrity checks | `references/ai-and-supply-chain.md` |
-| Phase 3–4: curl recipes, differential trio, canary payload library, minimal-code doctrine, micro-scripts | `references/toolkit-and-canaries.md` |
-| Phase 5: JSON schemas and full report templates | `references/report-templates.md` |
-| Long engagements: context discipline; TRENDFRESH web-research protocol | `references/research-protocol.md` |
-| Onboarding a new operator or agent; pinning corpus state at engagement start; version bumps and drift audits; the Jason Haddix lineage layer's provenance; the A18 opening ladder (the onboarding question set that writes pin/split/rot/gate/basis/proof rows first) | `references/method-upgrade.md`, `references/operator-os.md`, `references/sources.md` |
-| Phase 2 warzone drills: assumption destruction, extreme inputs, cross-domain transplant, dark-lab protocol; the trained eye — cue catalog, notice protocol, instinct calibration (§32.10) | `references/ruthless-mind.md` |
-| Always conceptually loaded: authorization policy, non-destruction, disclosure etiquette | `references/safety-and-ethics.md` |
-| Fast lookup: diagnosis trees, classification and false-positive cheat sheets | `references/decision-trees-and-cheatsheets.md` |
-| Grounded narratives: php2shell, php.net 2021, CVE-2025-29927, MCP poisoning, xz-utils | `references/case-studies.md` |
-| Phase 1 recon at scale, blind-vector probing order, or operator pressure for unearned findings: toolchain routing table, target triage score, duplicate suppression, time-boxes, probing ladder, sibling sweeps, operator-pressure protocol | `references/recon-toolchain.md` |
-| Engagement start (Mode F/E), or standing inside a phase needing its action sequence: entry conditions, numbered actions, methods, decisions, exit gates, failure modes, worked timeline | `references/phase-playbook.md` |
-| Engagement start, or any moment of conduct doubt — how to react to an anomaly, a 403, certainty, boredom, operator pressure, or the urge to stop while the mission is unmet (§34.8); what to say and when | `references/researcher-conduct.md` |
-| Provenance: methodology crosswalk and changelog | `references/changelog-and-crosswalk.md` |
+The v3.0.0 core protocol preserved on record by the reconciliation merge `references/v3-core-protocol.md` |
+Engagement entry; mode selection (R / V / E / F) `references/activation-and-modes.md` |
+Phase 3-4 reasoning deep-dives: validation loop, verdict calibration, differential matrix `references/reasoning-engine.md` |
+Phase 2-3: formal logic, Bayesian updates, likelihood tables `references/logic-and-probability.md` |
+Something broke mid-engagement; engagement close (mistake ledger, calibration audit) `references/troubleshooting-and-learning.md` |
+Phase 1: surface taxonomy, backlog mechanics, stop conditions `references/engagement-architecture.md` |
+Phase 2-3: auth matrix, status-code diagnosis, JWT catalog `references/auth-and-http-playbook.md` |
+Phase 2 hypothesis sources: smuggling, cache, races, SSRF, OAuth pitfalls `references/modern-attack-classes.md` |
+AI/MCP/agent surfaces; supply-chain integrity checks `references/ai-and-supply-chain.md` |
+Phase 3-4: curl recipes, differential trio, canary payloads, micro-scripts `references/toolkit-and-canaries.md` |
+Phase 5: JSON schemas and full report templates `references/report-templates.md` |
+Long engagements: context discipline; TRENDFRESH web-research protocol `references/research-protocol.md` |
+Onboarding, corpus pinning, version bumps, drift audits, the A18 opening ladder `references/method-upgrade.md`, `references/operator-os.md`, `references/sources.md` |
+Phase 2 warzone drills: assumption destruction, extreme inputs, the trained eye (§32.10) `references/ruthless-mind.md` |
+Always conceptually loaded: authorization policy, non-destruction, disclosure etiquette `references/safety-and-ethics.md` |
+Fast lookup: diagnosis trees, false-positive cheat sheets `references/decision-trees-and-cheatsheets.md` |
+Grounded narratives: php2shell, php.net 2021, CVE-2025-29927, xz-utils `references/case-studies.md` |
+Phase 1 recon at scale, blind-vector probing order, operator-pressure protocol `references/recon-toolchain.md` |
+Engagement start (Mode F/E): per-phase entry conditions, numbered actions, exit gates `references/phase-playbook.md` |
+Engagement start, or any conduct doubt: how to react to anomalies, 403s, pressure (§34.8) `references/researcher-conduct.md` |
+Provenance: methodology crosswalk and changelog `references/changelog-and-crosswalk.md` |
+| Auditing why the routing description says what it says | `references/description-depth.md` |
 
 ## 18. Quick Reference Card
 
@@ -490,30 +479,3 @@ how to act  → researcher-conduct.md §34 (moment loop, situation cards)
 what to run → phase-playbook.md §35 (phase-by-phase actions + methods)
 how to onboard → method-upgrade.md + operator-os.md (ladder first: pin, split, gate, prove)
 ```
-
-## Description depth (carried from the frontmatter)
-
-The routing description above keeps the organ's role and
-its activation clause; the depth it carried in the
-frontmatter lives here, unchanged.
-
-Teaches the agent to behave as a security researcher (moment loop, situation
-cards, communication contract) and ships a phase-by-phase execution playbook
-from recon to report. Enforces evidence-cited claims, pre-registered
-falsifiable hypotheses, reproducible PoCs, canary-based impact proof, and zero
-AI slop. Operates only under explicit authorization; every claim in a report
-must cite a ledger record. Since v4.6.0 the onboarding path carries the Jason
-Haddix lineage layer — the methodology-preservation craft (version-pinned
-corpus state, method/curation split, checklists as gates, numbers with basis
-classes, the newcomer proof run, the drift audit) learned from nine years of
-versioned hunt playbooks. Since v4.7.0 the Hypothesis Contract (§5) is
-mechanized in the arsenal server — hypothesis_register refuses registration
-whose motivating facts are not ledger records; hypothesis_close refuses
-retrodiction, non-three-state closure, and closure without evidence; since
-v4.8.4 it also refuses a CONFIRMED that cites no EXPERIMENT or CONTROL
-record — the falsification attempt is part of the evidence chain (the
-Meta-Brain closure law, executable). Since
-v4.8.0 the onboarding runtime carries **The opening ladder** (A18): the
-corpus-reading questions — pin, split, rot, gate, basis, proof — that write
-preservation rows before any engagement state exists (rungs write rows, never
-requests; ranking rationale stated; generation falsifier on record).

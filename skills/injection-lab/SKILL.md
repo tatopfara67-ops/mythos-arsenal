@@ -4,14 +4,14 @@ version: 1.5.1
 type: ai-skill
 architecture: package
 description: >-
+  Use when the operator asks to test SQLi or NoSQLi, command or template
+  injection, build a boolean/error/timing/out-of-band oracle, or run sqlmap
+  within discipline ("tes SQLi", "injection", "blind boolean", "time-based",
+  "template injection", "SSTI", "command injection", "differential oracle").
   Phase-3 injection organ — differential oracles only: every injection class
-  (SQL/NoSQL/command/template/LDAP) tested as baseline vs treatment vs control
-  with a stated falsifier; timing oracles honor repetition floors; sqlmap runs
-  only as a differential oracle via governed routing. Use when the operator asks
-  to test SQLi or NoSQLi, command or template injection, build a
-  boolean/error/timing/out-of-band oracle, or run sqlmap within discipline ("tes
-  SQLi", "injection", "blind boolean", "time-based", "template injection",
-  "SSTI", "command injection", "differential oracle").
+  (SQL/NoSQL/command/template/LDAP) tested as baseline vs treatment vs
+  control with a stated falsifier; timing oracles honor repetition floors;
+  sqlmap runs only as a differential oracle via governed routing.
 category: security/offensive-web
 license: MIT
 metadata:
@@ -164,26 +164,5 @@ hypothesis as negative: an oracle that failed for a documented reason
 (result caching, statement timeouts, stacked-queries disabled) leaves
 the sink untested, not clean.
 
-## Description depth (carried from the frontmatter)
-
-The routing description above keeps the organ's role and
-its activation clause; the depth it carried in the
-frontmatter lives here, unchanged.
-
-Since v1.3.0 the organ carries the executable method layer (A16) — a
-mechanical critique of the scan-first tradition's floors (battery before
-oracle census, boolean pairs read by eyes, timing without jitter baselines,
-error signatures as lore, unbudgeted extraction) shipped as protocol M1–M5:
-the oracle census, the parity differential with reversed passes, the
-jitter-gated timing oracle, the extraction budget table with shown arithmetic,
-and the operator-owned out-of-band collector rule. Since v1.4.0 the payload
-corpus deepens (A19): the NoSQL operator ($ne/$regex/$where-timing),
-command-injection separator, and per-engine SSTI detection families enter the
-versioned corpus (corpus.json 1.1.0) — the oracle catalog's named classes now
-resolve to byte-exact entries instead of leaving four injection families
-unversioned. Since v1.5.0 the extreme tier rides the weapons vault (A19): the
-MSSQL stacked-WAITFOR time-based differential (INJ-016) joins corpus 1.2.0,
-and extreme-tier bytes release only through the arsenal's `payload_release`
-gate — scope-authorized target, instruction-override attempts refused and
-ledgered, weaponized classes banned from the corpus outright, no override
-parameter in the gate's surface.
+(The frontmatter depth this organ carried before the routing repair is
+kept on record: `references/description-depth.md`.)

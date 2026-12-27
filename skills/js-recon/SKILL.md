@@ -3,7 +3,14 @@ name: js-recon
 version: 1.0.0
 type: ai-skill
 architecture: package
-description: Phase-1/2 JS recon organ — fetch JS bundles, extract endpoints and commented-out routes locally, flag secret-shaped strings (masked, report-only), and unpack sourcemap references. Use when the operator asks to analyze a target's JavaScript, find hidden API endpoints in bundles, hunt for exposed keys in JS, or diff old bundle versions ("analisa JS", "endpoint extraction", "cari endpoint di javascript", "source map", "secret di JS").
+description: >-
+  Use when the operator asks to analyze a target's JavaScript, find hidden
+  API endpoints in bundles, hunt for exposed keys in JS, or diff old bundle
+  versions ("analisa JS", "endpoint extraction", "cari endpoint di
+  javascript", "source map", "secret di JS"). Phase-1/2 JS recon organ —
+  fetches JS bundles, extracts endpoints and commented-out routes locally,
+  flags secret-shaped strings (masked, report-only), and unpacks sourcemap
+  references.
 category: security/offensive-web
 license: MIT
 metadata:

@@ -32,6 +32,14 @@ not do alone.
 The `description` is the only part of the skill that is always in context.
 It decides whether the skill fires.
 
+- Opens with **"Use when" + the concrete triggers** (validator: FAIL).
+  The trigger surface comes first; identity, lineage, and tier
+  narrative follow the triggers, never lead them — an agent reads the
+  description to decide whether to load the skill, and "Legend-tier
+  organ built from X" is not a trigger. This is the tested
+  obra/superpowers finding: a description that leads with anything
+  other than the firing conditions gets skimmed past exactly when it
+  matters.
 - Third person, ≤ 1024 chars — the spec ceiling; host platforms reject
   longer ones outright (validator: FAIL).
 - Carries WHAT the skill does + WHEN to use it: concrete triggers,
@@ -49,8 +57,17 @@ It decides whether the skill fires.
 
 - `SKILL.md` is the routing layer: what it does, when to load it, hard
   rules, pointers. Depth lives in `references/`, loaded on demand at the
-  step that needs it. Bodies drift fat past ~32 KB (validator: WARN) and
-  are broken past 128 KB (FAIL). Aim well under.
+  step that needs it. Bodies sit under the obra/superpowers **20 KiB
+  on-demand token budget** (`wc -c` ≤ 20480; validator: WARN above it —
+  and broken past 128 KiB, FAIL). The compaction cliff is the reason:
+  harnesses re-attach an invoked skill cut at ~20,000 characters, so
+  anything past the cut is gone from context exactly when context
+  pressure is highest.
+- **The one documented exception is the spine** (`mythos-bug-hunter`):
+  a discipline skill whose canon IS the contract layer — obra's own
+  writing-skills keeps rules and rationalization counters inline for
+  discipline skills. The spine carries its WARN as the standing
+  reminder and stays under the 128 KiB FAIL line.
 - References stay ONE level deep: every reference is pointed at directly
   from `SKILL.md`. A sibling link the routing layer does not also carry
   is a hidden depth-2 chain (validator: WARN) — agents skim chains, they
@@ -160,8 +177,10 @@ the algorithm itself is the lesson.
 ## Sources on record
 
 - obra/superpowers — `skills/writing-skills` (+ `references/discovery.md`,
-  `references/bulletproofing.md`): TDD for skills, the description law,
-  form-matches-failure, token budgets.
+  `references/bulletproofing.md`): TDD for skills, the description law
+  (trigger-first openings, no workflow summaries), form-matches-failure,
+  token budgets (the 20,000-byte on-demand SKILL.md ceiling, enforced
+  here at 20 KiB with the spine's documented exception).
 - anthropics/skills — `skills/skill-creator` and the official authoring
   best practices: progressive disclosure, degrees of freedom, workflows
   with checklists, evaluation-driven iteration.
