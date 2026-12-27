@@ -86,7 +86,7 @@ The gate blocks all of it, by name, with the exact reason each violation matters
 
 Veritas is the **public verification layer** of a three-piece doctrine:
 
-- **mythos-meta-brain** (the cognitive kernel) — *emits* disciplined chains: its evidence protocol is the source of the eight slots and the gate's hard laws
+- **mythos-meta-brain** (the cognitive kernel) — *emits* disciplined chains: its evidence protocol (§6.4, §6.5) is the source of the eight slots and the gate's hard laws
 - **mythos-proving-ground** (the examiner) — *scores* agents against ground-truth labs, measuring hallucination rate; its scorer can consume Veritas chains as the agent results format
 - **mythos-veritas** (this project) — *verifies* any chain, from any agent, in any pipeline: `chain.json or it didn't happen`
 
