@@ -61,7 +61,8 @@ TIERS = {
                 "opsec-discipline"],
     "6-legend": ["chain-architect", "desync-hunter", "deep-teardown",
                  "ghost-crawler", "mirror-hunter", "probe-smith",
-                 "signal-smith", "threshold-hunter",
+                 "signal-smith", "threat-cartographer",
+                 "threshold-hunter",
                  "trust-graph-hunter", "orchestrator-deception-hunter",
                  "seam-hunter"],
     "7-forge": ["lineage-smith", "rival-playbook"],
@@ -1083,6 +1084,46 @@ LINEAGES = [
                    "the samyk repository census (43 repos, 2010-2024); "
                    "the biography record (the 2006 raid, the 2007 "
                    "plea, the 2008 lifting); skills/seam-hunter/"
+                   "references/sources.md",
+        "correction": None,
+    },
+    {
+        "organ": "threat-cartographer",
+        "figure": "Bruce Schneier (b. 1963) — the mathematical-utopia "
+                  "era (Applied Cryptography, 1993/96), the public "
+                  "correction (the Secrets and Lies preface, 2000), "
+                  "the five-step trade-off doctrine (Beyond Fear, "
+                  "2003), the security-mindset essay (2008), the "
+                  "public-interest technologist era (blog since 2004, "
+                  "newsletter since 1998, Harvard Kennedy School, EFF "
+                  "board), and the generalized rule-subversion frame "
+                  "(A Hacker's Mind, 2023) — Q10, the wave-two queue's "
+                  "threat-model execution",
+        "distillation": "threat modeling as the first-class artifact: "
+                        "the attack tree (goal root, AND/OR "
+                        "decomposition, every leaf valued on the "
+                        "Boolean and continuous axes with its basis "
+                        "class, OR takes the cheapest child and AND "
+                        "sums, filtered by adversary class — organized "
+                        "crime, terrorists, bored students price the "
+                        "tree differently) prices the attacker's "
+                        "paths; the five-step evaluation (assets, "
+                        "risks, mitigation, NEW risks, costs) prices "
+                        "the defender's fixes; the security mindset "
+                        "thinks how things fail; the weakest link "
+                        "outranks the strong mechanism; security "
+                        "theater and absolutist vocabulary are flagged "
+                        "on record; the fix joins a process, never a "
+                        "product — the preface's public mea culpa is "
+                        "the standing scar: no mechanism outside its "
+                        "system context, ever",
+        "sources": "the Attack Trees essay (Dr. Dobb's Journal, "
+                   "December 1999, read in full); the Secrets and Lies "
+                   "preface (schneier.com, read in full — the on-record "
+                   "mea culpa); the security-mindset essay (March 2008, "
+                   "read in full); the Beyond Fear five-step record "
+                   "(October 2003); the A Hacker's Mind record (the "
+                   "2023 definition); skills/threat-cartographer/"
                    "references/sources.md",
         "correction": None,
     },

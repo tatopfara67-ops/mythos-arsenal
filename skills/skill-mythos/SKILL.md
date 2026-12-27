@@ -1,6 +1,6 @@
 ---
 name: skill-mythos
-version: 1.26.1
+version: 1.27.0
 type: ai-skill
 architecture: package
 description: >-
@@ -20,7 +20,7 @@ metadata:
   requires: mythos-arsenal MCP server (arsenal/server.py); mythos-bug-hunter spine v4.3+
 ---
 
-# skill-mythos v1.26.1 — The Master Charter
+# skill-mythos v1.27.0 — The Master Charter
 
 ## 0. What This Skill Is — and Is Not
 
@@ -183,7 +183,7 @@ the load-when table covers every installed organ). Tier summary:
 | 3 deep-technical | mobile-hunter · supply-chain-hunter · quantum-horizon · deep-teardown |
 | 4 event-triggered | php2shell-forensics · killswitch-hunter · adversary-tracker · aof-hunter |
 | 5 craft-forge | pipeline-smith · module-smith · scan-economist · template-scanner · packet-orchestrator · protocol-forensics · interior-cartographer · harness-smith · feedback-fuzzer · opsec-discipline |
-| 6 legend | chain-architect · mirror-hunter · signal-smith · trust-graph-hunter · probe-smith · seam-hunter · threshold-hunter · orchestrator-deception-hunter · mythos-code-audit |
+| 6 legend | chain-architect · mirror-hunter · signal-smith · trust-graph-hunter · probe-smith · seam-hunter · threshold-hunter · orchestrator-deception-hunter · mythos-code-audit · threat-cartographer |
 | forge | lineage-smith · rival-playbook · mythos-proving-ground |
 
 

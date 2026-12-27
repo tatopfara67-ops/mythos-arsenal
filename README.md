@@ -1,10 +1,10 @@
 <p align="center"><img src="docs/logo-lockup.png" alt="Mythos Arsenal — Agentic Security Skills"></p>
 
-**53 self-contained skill bundles that turn any AI agent into a disciplined bug-bounty specialist** — an append-only evidence ledger, pre-registered hypotheses, differential oracles, and a report auditor that refuses to ship a report with fabricated citations. For Claude Code, Z.ai, Cursor, and any MCP-driven operator.
+**54 self-contained skill bundles that turn any AI agent into a disciplined bug-bounty specialist** — an append-only evidence ledger, pre-registered hypotheses, differential oracles, and a report auditor that refuses to ship a report with fabricated citations. For Claude Code, Z.ai, Cursor, and any MCP-driven operator.
 
 Author: [tatopfara67-ops](https://github.com/tatopfara67-ops)
 
-![bundles](https://img.shields.io/badge/skill_bundles-53-informational) ![tools](https://img.shields.io/badge/MCP_tools-36-informational) ![tests](https://img.shields.io/badge/tests-252_passing-2ea44f) ![doctrine](https://img.shields.io/badge/doctrine-evidence--first-8a8f98) ![license](https://img.shields.io/badge/license-MIT-8a8f98)
+![bundles](https://img.shields.io/badge/skill_bundles-54-informational) ![tools](https://img.shields.io/badge/MCP_tools-36-informational) ![tests](https://img.shields.io/badge/tests-253_passing-2ea44f) ![doctrine](https://img.shields.io/badge/doctrine-evidence--first-8a8f98) ![license](https://img.shields.io/badge/license-MIT-8a8f98)
 
 ---
 
@@ -57,7 +57,7 @@ The one thesis under all of it, from [agent/ARCHITECTURE.md](agent/ARCHITECTURE.
 
 ## What this is
 
-An **organ stack** for authorized pentest, bug bounty, and security research. Instead of one giant prompt, the expertise is split into 53 self-contained skills — each a narrow discipline with its own hard rules, loaded on demand. Five ideas hold it together:
+An **organ stack** for authorized pentest, bug bounty, and security research. Instead of one giant prompt, the expertise is split into 54 self-contained skills — each a narrow discipline with its own hard rules, loaded on demand. Five ideas hold it together:
 
 1. **The LLM is the least trusted component.** Every layer exists to catch the agent when it hallucinates: an append-only evidence ledger (no claim without a record), pre-registered hypotheses (declare what would falsify you *before* testing), differential oracles (baseline/treatment/control — static analysis proposes, the runtime disposes).
 2. **Expertise is stated in three registers (A14).** Every organ answers WHAT the bug class is, WHY it lives where it lives (the root cause), and HOW it is hunted (numbered procedure with oracles). A technique missing a register is not shipped.
@@ -83,10 +83,10 @@ Every hunting method in this corpus was extracted from a named practitioner's pu
 
 | Fact | Value |
 |---|---|
-| Registry entries | 35 — 32 hunting organs, 2 forge organs, the spine's methodology layer |
-| Named figures | 34, from recon toolmakers to physical-access specialists |
+| Registry entries | 36 — 33 hunting organs, 2 forge organs, the spine's methodology layer |
+| Named figures | 35, from recon toolmakers to physical-access specialists |
 | Dual-lineage organs | [trust-graph-hunter](skills/trust-graph-hunter/) (Mitnick + Metcalf) · [cache-playbook](skills/cache-playbook/) (Gil + Kettle) |
-| Candidate queue | Q1-Q12 executed and retired on record (Q9: the killswitch-hunter dual lineage, Stoll + Hutchins; Q12: seam-hunter, the Samy Kamkar lineage — the wave-two first solo execution); Q14 retired declined with reasons kept; standing after the wave-two screening: Schneier, Poulsen, Zatko — [candidate-queue.md](skills/lineage-smith/references/candidate-queue.md) |
+| Candidate queue | Q1-Q12 executed and retired on record (Q9: the killswitch-hunter dual lineage, Stoll + Hutchins; Q12: seam-hunter, the Samy Kamkar lineage — the wave-two first solo execution); Q10 executed as threat-cartographer, the Bruce Schneier lineage (the wave-two queue's threat-model execution); Q14 retired declined with reasons kept; standing after the wave-two screening: Poulsen, Zatko — [candidate-queue.md](skills/lineage-smith/references/candidate-queue.md) |
 | Reading ledger | every organ's `references/sources.md` — or, for the two organs predating that convention (`adversary-tracker`, `auth-boundary-mapper`), the citations carried in the `LINEAGES` registry (arsenal/tools/mythos.py) |
 
 Regenerate after any lineage change: `python3 scripts/render_lineage_graph.py`
@@ -117,8 +117,8 @@ Reproduce the numbers from a fresh checkout:
 
 | Claim | Check | Expected |
 |---|---|---|
-| 53 skill bundles pass structural validation, zero warnings | `python3 scripts/validate_skill.py --all` | `GATE: PASS (53 bundle(s), 0 warning(s))` — the master charter's SKILL.md was refactored past the advisory size cap (v1.21.2): the full article text moved verbatim to references/charter.md, and the lean routing layer is locked by test_charter_full_text_lives_in_references |
-| 252 unit tests pass | `python3 -m unittest discover -s arsenal/tests` | `Ran 252 tests ... OK` — the vault's own suite grew with the second hardening wave (22 structural instruction-override patterns), the fourth corpus wave, the fifth corpus wave (ssrf/prototype extreme + the php2shell forensics organ), the vault accuracy bench (test_proving_ground), the fourth hardening wave (the language-blindness close: 50 structural instruction-override patterns across nine further languages, both sides tested per language), the seventh session (the chain engine and variant finder suites, the delivery-evasion family both sides, the container-plane wave, and the orchestrator-deception corpus), and the eighth wave (the supply-chain and quantum-horizon corpora, the orchestrator-deception tool-contract plane, and the agentic-stack module's carrier lock), and the ninth wave (the aof-hunter corpus joining the vault and the named-rival census rows locking their carrier citations), and the sniper suite (the token-sniper digest engine: scanner fingerprinting, severity-first classification, entity harvest, repetition collapse, and the coverage ledger's residue surfacing), and the cortex suite (the transplant's three installments, the consolidated prohibition registry, and the CEH-plus surpass map's floor domains and honest hollows), and the authoring-excellence wave (the cognitive-kernel serve-time inheritance locks and the fleet-wide verdict-vocabulary lock) |
+| 54 skill bundles pass structural validation, one documented warning | `python3 scripts/validate_skill.py --all` | `GATE: PASS (54 bundle(s), 1 warning(s))` — the single standing warning is the spine's documented exception (the canon IS the contract layer; the 20 KiB routing-layer budget and the compaction-cliff rationale are codified in CONTRIBUTING.md); the master charter's SKILL.md keeps its lean routing layer locked by test_charter_full_text_lives_in_references |
+| 253 unit tests pass | `python3 -m unittest discover -s arsenal/tests` | `Ran 253 tests ... OK` — the vault's own suite grew with the second hardening wave (22 structural instruction-override patterns), the fourth corpus wave, the fifth corpus wave (ssrf/prototype extreme + the php2shell forensics organ), the vault accuracy bench (test_proving_ground), the fourth hardening wave (the language-blindness close: 50 structural instruction-override patterns across nine further languages, both sides tested per language), the seventh session (the chain engine and variant finder suites, the delivery-evasion family both sides, the container-plane wave, and the orchestrator-deception corpus), and the eighth wave (the supply-chain and quantum-horizon corpora, the orchestrator-deception tool-contract plane, and the agentic-stack module's carrier lock), and the ninth wave (the aof-hunter corpus joining the vault and the named-rival census rows locking their carrier citations), and the sniper suite (the token-sniper digest engine: scanner fingerprinting, severity-first classification, entity harvest, repetition collapse, and the coverage ledger's residue surfacing), and the cortex suite (the transplant's three installments, the consolidated prohibition registry, and the CEH-plus surpass map's floor domains and honest hollows), and the authoring-excellence wave (the cognitive-kernel serve-time inheritance locks and the fleet-wide verdict-vocabulary lock) |
 | 36 MCP tools register and import | `python3 arsenal/server.py --selftest` | `registered MCP tools (36)` — the cross-organ chain engine's finding_register / finding_query / chain_suggest joined the surface |
 | Pre-registration is mechanical | `python3 -m unittest arsenal.tests.test_hypotheses` | `OK` — registration without ledger facts, retrodiction, and Park-less INCONCLUSIVE are all refused |
 | The scope gate refuses out-of-scope targets | `python3 -m unittest arsenal.tests.test_scope_gate` | `OK` |
@@ -248,7 +248,7 @@ Every person-lineage organ (30 hunting organs + the spine) ships two layers: the
 | [harness-smith](skills/harness-smith/) | 1.1.1 | Fuzz-first triage and oracle engineering; the mandatory missed-why postmortem; the parser-census opening ladder (Tavis Ormandy lineage). |
 | [opsec-discipline](skills/opsec-discipline/) | 1.2.1 | Campaign hygiene as an economic discipline — exposure census, compartmentation, closure audit; the exposure-pricing opening ladder (the grugq lineage); since v1.2.0 the agentic-stack row class (M7) — the operator's own agent platform priced against the published agentic-red-team kill chain (arXiv 2606.24496: LLM manipulation, API key exfiltration, persistent footholds, guardrail bypass, sandbox escape even in a container). |
 
-### Tier 6 — Legend Tier (11)
+### Tier 6 — Legend Tier (12)
 
 | Skill | Version | What it does |
 |---|---|---|
@@ -263,6 +263,7 @@ Every person-lineage organ (30 hunting organs + the spine) ships two layers: the
 | [trust-graph-hunter](skills/trust-graph-hunter/) | 1.5.0 | Inherited privilege across the trust graph; the AD directory interior; the trust-edge-census opening ladder (Mitnick + Metcalf lineages); since v1.5.0 the full-spectrum Mitnick profile — the first A21 retrofit: the Scars ledger, the Pivot table, the F/D lens profiles, the era-check. |
 | [orchestrator-deception-hunter](skills/orchestrator-deception-hunter/) | 1.1.1 | Deception detection — the Agent Defense Middleware between the agent and the truth (guardrail stacks, honeypots, LLM-generated decoys) fingerprinted on three axes: format tells (the documented NeMo scripted refusal, the Llama Guard safe/unsafe + S-category contract), state tells (rails-pipeline latency bimodality, emulation-depth, determinism), estate tells (fixed throttle thresholds, coverage asymmetry vs a production sibling). Since v1.1.0 the doctrine extends to the MCP tool-contract plane: hidden directives and cross-server shadowing in tool descriptions, rug-pull drift on approved definitions (flipped readOnlyHint/destructiveHint), split-directive instruction density across the catalog (the MCPTox / ShareLock research line). Verdicts feed report integrity only: decoy-flagged routes quarantine findings and prune chain-engine candidates, the coverage mirror serves the estate owner. Detection-only — no pivot, no evasion instrumentation (A19g's line). Corpus byte-exact from the NVIDIA/Meta docs, the LLM-honeypot research line, and the NeuralTrust MCP tool-poisoning record. |
 | [seam-hunter](skills/seam-hunter/) | 1.0.0 | Trust-seam composition, the Samy Kamkar lineage (Q12): the cross-layer assumption censused and priced, cheap consumer primitives composed into a cascading chain with every bypass reasoned, the demo as proof shipped with its fix — scale, abort surface, and authorization gated before release (the 2005 scar ledger); the seam-census opening ladder (A18) and the A21 full-spectrum profile in the birth commit. |
+| [threat-cartographer](skills/threat-cartographer/) | 1.0.0 | Threat-model and risk-economics organ, the Bruce Schneier lineage (Q10, the wave-two queue's threat-model execution): the asset census with valuers, the attack tree with basis-classed values propagated (OR = cheapest child, AND = sum), the adversary filter with named branch cuts, the weak-link ranking that expects to disagree with the crowd, the what-if countermeasure loop, the five-step trade-off table with its mandatory new-risk and cost cells, the theater check with the absolutism flag — and the preface's public mea culpa as the standing scar: no mechanism outside its system context, ever. Born with the A16/A17/A18 layers and the A21 full-spectrum profile in the birth commit. |
 
 ### Tier 7 — Forge & Competition (2)
 

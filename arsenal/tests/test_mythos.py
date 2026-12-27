@@ -228,7 +228,7 @@ class TestMythosCharter(unittest.TestCase):
 
     def test_tier_registry_lists_all_organs(self):
         tiers = self.charter["tiers"]
-        self.assertEqual(sum(len(v) for v in tiers.values()), 49)
+        self.assertEqual(sum(len(v) for v in tiers.values()), 50)
         self.assertEqual(
             tiers["0-engine"],
             {"glm-self-model": True, "token-sniper": True,
@@ -252,8 +252,8 @@ class TestMythosCharter(unittest.TestCase):
             "chain-architect", "deep-teardown", "desync-hunter",
             "ghost-crawler", "mirror-hunter",
             "orchestrator-deception-hunter", "probe-smith",
-            "seam-hunter", "signal-smith", "threshold-hunter",
-            "trust-graph-hunter"])
+            "seam-hunter", "signal-smith", "threat-cartographer",
+            "threshold-hunter", "trust-graph-hunter"])
         for tier, skills in tiers.items():
             for name, installed in skills.items():
                 self.assertTrue(installed, "%s missing in tier %s"
@@ -280,7 +280,7 @@ class TestMythosCharter(unittest.TestCase):
         activation clauses, so EVERY bundle now answers when it fires."""
         from arsenal import server  # local: keeps import order visible
         rows = {r["name"]: r for r in server.list_skills()}
-        self.assertEqual(len(rows), 53)
+        self.assertEqual(len(rows), 54)
         for name, row in rows.items():
             self.assertIn("triggers", row, name)
             self.assertLessEqual(len(row["triggers"]), 240, name)
@@ -336,7 +336,7 @@ class TestMythosCharter(unittest.TestCase):
                 "references/description-depth.md, the frontmatter is the "
                 "routing surface" % (entry, len(desc)))
             worst.append((len(desc), entry))
-        self.assertEqual(len(worst), 53)
+        self.assertEqual(len(worst), 54)
         worst.sort(reverse=True)
         # and the carried depth is not silently deleted: every bundle
         # that was restructured keeps its carryover in
@@ -543,11 +543,39 @@ class TestMythosCortex(unittest.TestCase):
                           "the seam-hunter census lost its %s ledger "
                           "section" % anchor)
 
+    def test_full_spectrum_birth_profile_schneier(self):
+        """A21's second BIRTH-commit full-spectrum profile:
+        threat-cartographer ships its Schneier profile in the commit
+        it is born in, pillar-complete under the same contract — the
+        Scars mandatory with their contrastive pairs, the Pivot
+        documented, the era-check on record, the D-family anchored
+        in the figure's own on-record words (the preface's public
+        mea culpa is the scar-class anchor)."""
+        profile = self._read("skills", "threat-cartographer",
+                             "references", "full-spectrum-schneier.md")
+        for anchor in ("The Scars", "The Pivot", "era-check",
+                       "Attack Trees", "theory of mind",
+                       "negative heuristic", "magic security dust",
+                       "process, not a product",
+                       "weakest link"):
+            self.assertIn(anchor, profile,
+                          "the Schneier profile lost its %s anchor"
+                          % anchor)
+        skill = self._read("skills", "threat-cartographer", "SKILL.md")
+        self.assertIn("full-spectrum", skill)
+        sources = self._read("skills", "threat-cartographer",
+                             "references", "sources.md")
+        for anchor in ("Read in full this census", "BOUNDED this census",
+                       "does NOT claim"):
+            self.assertIn(anchor, sources,
+                          "the threat-cartographer census lost its %s "
+                          "ledger section" % anchor)
+
 
 class TestMythosLineages(unittest.TestCase):
-    def test_registry_lists_thirty_five_lineages_all_installed(self):
+    def test_registry_lists_thirty_six_lineages_all_installed(self):
         registry = _mythos.mythos_lineages()
-        self.assertEqual(registry["count"], 35)
+        self.assertEqual(registry["count"], 36)
         by_organ = {e["organ"]: e for e in registry["lineages"]}
         for organ in ("adversary-tracker", "scan-economist", "module-smith",
                       "pipeline-smith", "feedback-fuzzer",
@@ -565,7 +593,8 @@ class TestMythosLineages(unittest.TestCase):
                       "lineage-smith",
                       "rival-playbook", "harness-smith", "probe-smith",
                       "opsec-discipline", "mythos-bug-hunter",
-                      "threshold-hunter", "seam-hunter"):
+                      "threshold-hunter", "seam-hunter",
+                      "threat-cartographer"):
             self.assertIn(organ, by_organ)
             self.assertTrue(by_organ[organ]["installed"], organ)
             for field in ("figure", "distillation", "sources"):
@@ -580,7 +609,7 @@ class TestMythosLineages(unittest.TestCase):
                      "Justin Searle", "PhonePe", "Orange Tsai",
                      "James Kettle", "George Hotz", "Adrian Lamo",
                      "Frans Rosen", "John Draper", "Kevin Mitnick",
-                     "Samy Kamkar",
+                     "Samy Kamkar", "Bruce Schneier",
                      "EdOverflow", "Heiderich", "Parecki", "Miessler",
                      "Dalili", "de la Fuente", "Simon Willison",
                      "Dan Kaminsky", "James Forshaw", "Sun Tzu",
@@ -597,7 +626,7 @@ class TestMythosLineages(unittest.TestCase):
         that shipped a method-upgrade module still carries it, and the
         module keeps its three-part shape (critique, upgrades, and
         where they land, falsifiers). New organs are born with the
-        layer — the guard list covers all 37 modules on record."""
+        layer — the guard list covers all 38 modules on record."""
         organs = [
             "adversary-tracker", "auth-boundary-mapper",
             "killswitch-hunter",
@@ -614,7 +643,8 @@ class TestMythosLineages(unittest.TestCase):
             "rival-playbook", "scan-economist", "seam-hunter",
             "signal-smith",
             "ssrf-playbook", "subdomain-hunter", "template-scanner",
-            "threshold-hunter", "trust-graph-hunter", "xss-playbook",
+            "threat-cartographer", "threshold-hunter",
+            "trust-graph-hunter", "xss-playbook",
         ]
         skills_root = os.path.join(_TREE_ROOT, "skills")
         shipped = {n for n in os.listdir(skills_root)
@@ -641,7 +671,7 @@ class TestMythosLineages(unittest.TestCase):
         falsifiers. The forge-tier organs carry their named
         equivalents instead (psychology-catalog, campaign-protocol,
         failure-geometry — plus, since the forge tier's own runtime
-        wave, references/forge-os.md) — the guard covers the 33
+        wave, references/forge-os.md) — the guard covers the 34
         person-lineage organs on record."""
         organs = [
             "adversary-tracker", "auth-boundary-mapper",
@@ -656,7 +686,7 @@ class TestMythosLineages(unittest.TestCase):
             "probe-smith",
             "protocol-forensics", "prototype-playbook", "scan-economist",
             "seam-hunter", "signal-smith", "subdomain-hunter",
-            "template-scanner",
+            "template-scanner", "threat-cartographer",
             "threshold-hunter", "trust-graph-hunter", "xss-playbook",
         ]
         skills_root = os.path.join(_TREE_ROOT, "skills")
@@ -691,7 +721,7 @@ class TestMythosLineages(unittest.TestCase):
         closed with its two person-lineage special cases: the
         Shimomura runtime (the hunt's telemetry-reading ladder) and
         the spine itself (the onboarding corpus-reading ladder) —
-        all 33 person-lineage organs carry the ladder, so this list
+        all 34 person-lineage organs carry the ladder, so this list
         is the lock."""
         rollout = [
             "adversary-tracker", "auth-boundary-mapper",
@@ -705,7 +735,7 @@ class TestMythosLineages(unittest.TestCase):
             "packet-orchestrator", "pipeline-smith", "probe-smith",
             "protocol-forensics", "prototype-playbook", "scan-economist",
             "seam-hunter", "signal-smith", "subdomain-hunter",
-            "template-scanner",
+            "template-scanner", "threat-cartographer",
             "threshold-hunter", "trust-graph-hunter", "xss-playbook",
         ]
         skills_root = os.path.join(_TREE_ROOT, "skills")
