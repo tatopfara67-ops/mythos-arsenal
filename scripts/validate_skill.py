@@ -13,6 +13,15 @@ Enforces the authoring contract in CONTRIBUTING.md:
     scalar containing `: ` breaks real YAML consumers; fold it `>-`)
   - name matches the bundle directory; version is MAJOR.MINOR.PATCH
   - description is substantive (>= 40 chars) — it is what makes a skill fire
+  - description fits the 1024-char spec ceiling (agentskills.io /
+    Anthropic skill spec — the host platform rejects longer ones outright)
+  - description speaks in third person (no unquoted first-person voice;
+    quoted operator trigger phrases are exempt — they are keyword
+    coverage, not self-narration)
+  - references stay one level deep: a reference file may not markdown-link
+    a sibling reference the SKILL.md routing layer does not also point at
+    (information reachable only through depth-2 chains gets skimmed, not
+    read — the partial-read failure mode)
   - no placeholder markers left in SKILL.md (TODO / FIXME / XXX / TBD / ____ / 【)
   - no junk top-level entries; only the known module set
   - every internal path mentioned in SKILL.md actually exists
@@ -37,9 +46,16 @@ REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CORE_MAX_BYTES = 131072    # SKILL.md above this = FAIL: the routing layer is broken
 CORE_WARN_BYTES = 32768    # SKILL.md above this = WARN: push depth into references/
 MIN_DESCRIPTION_CHARS = 40
-MAX_DESCRIPTION_CHARS = 1024  # above this = WARN: the routing tax grows and
-                               # trigger-matching quality degrades on host agents
-                               # (audit finding: 44/48 once rode past 24k tokens)
+MAX_DESCRIPTION_CHARS = 1024  # the agentskills.io / Anthropic spec ceiling —
+                               # host platforms reject a longer description
+                               # outright, so this is a FAIL, not a warning
+# first-person skill voice in the description (unquoted): the skill
+# narrating itself. Quoted spans are exempt — operator trigger phrases
+# ("is my PHP patched") are keyword coverage, not self-narration.
+_FIRST_PERSON = re.compile(r"\b(?:I|I'm|I've|I'll|my|me|we|our|us)\b")
+_SECOND_PERSON_PITCH = re.compile(
+    r"\byou\s+(?:can|could|will|would|'ll)\b|helps you\b", re.I)
+_QUOTED = re.compile(r'"[^"]*"|\'[^\']*\'')
 
 REQUIRED_KEYS = ("name", "version", "description", "license")
 ALLOWED_ENTRIES = {
@@ -220,11 +236,20 @@ def check_bundle(bundle_path):
         note("FAIL", "description too short (%d < %d chars) — it is what makes the skill fire"
              % (len(description), MIN_DESCRIPTION_CHARS))
     elif len(description) > MAX_DESCRIPTION_CHARS:
-        note("WARN", "description is %d chars (> %d) — the routing tax grows and the "
-             "activation clause drowns; move depth into the SKILL.md body"
+        note("FAIL", "description is %d chars (> %d) — over the spec ceiling host "
+             "platforms reject; move depth into the SKILL.md body"
              % (len(description), MAX_DESCRIPTION_CHARS))
     else:
         note("PASS", "description substantive (%d chars)" % len(description))
+
+    bare = _QUOTED.sub(" ", description)
+    voice = _FIRST_PERSON.findall(bare) or _SECOND_PERSON_PITCH.findall(bare)
+    if voice:
+        note("WARN", "description speaks in first/second person (%r) — write it "
+             "in third person; quoted operator trigger phrases are exempt"
+             % (sorted(set(v if isinstance(v, str) else v[0] for v in voice))[:4],))
+    else:
+        note("PASS", "description voice is third person")
 
     hits = sorted(set(PLACEHOLDER_RE.findall(core)))
     if hits:
@@ -271,6 +296,37 @@ def check_bundle(bundle_path):
         note("FAIL", "empty module files: %s" % empty_files)
     else:
         note("PASS", "no empty module files")
+
+    # one-level-deep references: a reference file may markdown-link a
+    # sibling reference ONLY if the SKILL.md routing layer points at that
+    # sibling too — otherwise the information is reachable solely through
+    # a depth-2 chain, and agents skim chains, they do not read them.
+    refs_dir = os.path.join(bundle_path, "references")
+    deep = []
+    if os.path.isdir(refs_dir):
+        routed = set(re.findall(r"\]\(([^)#]+)\)", core)) | \
+            set(re.findall(r"references/[A-Za-z0-9._\-/]+", core))
+        for fname in sorted(os.listdir(refs_dir)):
+            if not fname.endswith(".md"):
+                continue
+            rtext = read_file(os.path.join(refs_dir, fname))
+            for target in sorted(set(re.findall(r"\]\(([^)#]+)\)", rtext))):
+                if "://" in target or target.startswith("#"):
+                    continue
+                sibling = os.path.basename(target.strip("./"))
+                if sibling == fname or not sibling.endswith(".md"):
+                    continue
+                if not os.path.isfile(os.path.join(refs_dir, sibling)):
+                    continue
+                if target in routed or sibling in routed or \
+                        ("references/" + sibling) in routed:
+                    continue
+                deep.append("%s -> %s" % (fname, sibling))
+    if deep:
+        note("WARN", "reference links hidden from the routing layer (add the "
+             "target to SKILL.md or drop the link): %s" % deep)
+    else:
+        note("PASS", "references one level deep (no hidden sibling chains)")
 
     return results
 

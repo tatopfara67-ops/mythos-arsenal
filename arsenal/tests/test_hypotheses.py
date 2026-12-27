@@ -112,6 +112,21 @@ class TestHypotheses(unittest.TestCase):
             hyp.close(self.program, h["id"], "CONFIRMED", self.facts)
         self.assertIn("append-only", str(ctx.exception))
 
+    def test_close_confirmed_requires_falsification_attempt(self):
+        # the falsification gate (Meta-Brain closure law): facts-only
+        # evidence is an observation, not a proof — CONFIRMED must cite
+        # the documented attempt to break the claim
+        h = self._register()
+        with self.assertRaises(ValueError) as ctx:
+            hyp.close(self.program, h["id"], "CONFIRMED", self.facts)
+        self.assertIn("falsification", str(ctx.exception))
+        # a CONTROL run counts as the attempt too (differential triad)
+        ctrl = ledger.append(self.program, "curl", "GET /admin/x", "403",
+                             "0B", "CONTROL", "falsifier probe, H-001")
+        out = hyp.close(self.program, h["id"], "CONFIRMED",
+                        self.facts + [ctrl])
+        self.assertEqual(out["state"], "CONFIRMED")
+
     def test_close_refuses_unknown_id(self):
         with self.assertRaises(KeyError):
             hyp.close(self.program, "H-999", "FALSIFIED", self.facts)

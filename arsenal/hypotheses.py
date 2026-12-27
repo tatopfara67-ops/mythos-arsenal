@@ -35,6 +35,10 @@ Mechanical refusals (doctrine, not advice):
     (§5 rule 1). The guard matches EXPERIMENT-tagged records that cite
     the H-id; experiments that never cited the hypothesis are the
     report auditor's problem at Phase 5.
+  * close refuses CONFIRMED without a documented falsification
+    attempt: at least one cited record must be an EXPERIMENT (or
+    CONTROL) run — evidence that only shows the claim also passing
+    proves nothing. The Meta-Brain/Veritas closure law, executable.
   * close refuses a second closure — revival is a new hypothesis
 
 Every state change writes a ledger record first (audit trail, sbb
@@ -256,6 +260,28 @@ def close(program: str, hid: str, state: str, evidence: list[str],
                         "retrodiction discarded: EXPERIMENT record(s) %s cite "
                         "%s before its registration — re-register the "
                         "hypothesis and re-run" % (",".join(suspect), hid))
+                if state == "CONFIRMED":
+                    # the falsification gate (Meta-Brain closure law /
+                    # Veritas alignment): CONFIRMED must cite at least
+                    # one EXPERIMENT or CONTROL record — the documented
+                    # attempt to break the claim. Facts-only evidence is
+                    # an observation, not a proof.
+                    attempt = False
+                    for rid in cited:
+                        parts = [p.strip() for p in
+                                 ledger.read(program, rid).split(" | ")]
+                        if len(parts) > 6 and parts[6] in ("EXPERIMENT",
+                                                           "CONTROL"):
+                            attempt = True
+                            break
+                    if not attempt:
+                        raise ValueError(
+                            "CONFIRMED requires a documented falsification "
+                            "attempt: cite at least one EXPERIMENT (or "
+                            "CONTROL) record that ran the pre-registered "
+                            "falsifier — evidence that only shows the claim "
+                            "also passing is not closure (the falsification "
+                            "gate)")
                 rec = ledger.append(
                     program, "hypothesis_close", hid, state, "", "CLOSURE",
                     "evidence %s%s" % (",".join(cited),

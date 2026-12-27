@@ -86,6 +86,9 @@ CVSS_LINE = re.compile(r"^(?:[-*]\s*)?cvss:\s*(.+)$", re.I)
 VRT_LINE = re.compile(r"^(?:[-*]\s*)?vrt:\s*(.+)$", re.I)
 CVSS_VECTOR = re.compile(r"CVSS:3\.[01](?:/[A-Z]+:[A-Z0-9]+)+")
 CVSS_STATED = re.compile(r"=\s*(\d+(?:\.\d+)?)\b")
+CVSS_SEVERITY_LABEL = re.compile(
+    r"^(?:[-*]\s*)?[Ss]everity:\s*"
+    r"(critical|high|medium|low|informational|none)\b", re.I)
 VRT_PATH = re.compile(r"\b([a-z][a-z_]*(?:\.[a-z_0-9]+)+)\b")
 P_LEVEL = re.compile(r"\bP([1-5])\b")
 E_REF = re.compile(r"\bE-\d{3,}\b")
@@ -144,6 +147,19 @@ def _vrt_node(dotted: str):
         if node is None:
             return None
     return node
+
+
+def _cvss_band(score: float) -> str:
+    """FIRST CVSS v3.1 qualitative rating band for a base score."""
+    if score <= 0.0:
+        return "none"
+    if score <= 3.9:
+        return "low"
+    if score <= 6.9:
+        return "medium"
+    if score <= 8.9:
+        return "high"
+    return "critical"
 
 
 def _resolve_program(path: str, explicit: str | None) -> str | None:
@@ -494,6 +510,23 @@ def audit(path: str, program: str | None = None,
                             note("FAIL", "%s cvss score mismatch: line says "
                                  "%.1f, vector computes %.1f — fix one of "
                                  "them" % (h, stated, recomputed))
+                        # severity label must sit in the CVSS band the
+                        # vector computes (FIRST spec qualitative ratings):
+                        # the audit finding — 'severity: low' next to a
+                        # 5.3 vector shipped as Medium — must never PASS.
+                        lbl = None
+                        for l in body_lines:
+                            lbl = CVSS_SEVERITY_LABEL.match(l)
+                            if lbl:
+                                break
+                        if lbl:
+                            band = _cvss_band(recomputed)
+                            label = lbl.group(1).lower()
+                            if label != band:
+                                note("FAIL", "%s severity label %r does not "
+                                     "match its cvss vector: %.1f computes "
+                                     "%s — re-rate the label or the vector"
+                                     % (h, label, recomputed, band))
         if not vrt_line:
             note("FAIL", "%s declares a severity rating but carries no "
                  "vrt: line (Bugcrowd category + P-rating)" % h)

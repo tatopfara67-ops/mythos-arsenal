@@ -196,6 +196,58 @@ class TestTools(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             _route.arsenal_route(self.program, "nmap", "192.0.2.99", "-sV")
 
+    def test_15a_route_args_carrying_out_of_scope_host_refused(self):
+        # the args scope gate: a second host hidden in args must clear
+        # the gate exactly like the target parameter does
+        out = _route.arsenal_route(self.program, "nmap", "127.0.0.1",
+                                   "-p 443 192.0.2.99")
+        self.assertFalse(out["ok"])
+        self.assertIn("192.0.2.99", out["error"])
+        line = ledger.read(self.program, out["rid"])
+        self.assertIn("REFUSED", line)
+
+    def test_15b_route_args_url_and_resolver_checked(self):
+        out = _route.arsenal_route(self.program, "ffuf", "127.0.0.1",
+                                   "-u http://192.0.2.99/FUZZ")
+        self.assertFalse(out["ok"])
+        self.assertIn("192.0.2.99", out["error"])
+        out = _route.arsenal_route(self.program, "dig", "127.0.0.1",
+                                   "@192.0.2.99 +short")
+        self.assertFalse(out["ok"])
+        self.assertIn("192.0.2.99", out["error"])
+
+    def test_15c_route_args_in_scope_targets_pass(self):
+        # 127.0.0.1 is in scope: the gate opens and the (uninstalled)
+        # tool reports back normally instead of being refused
+        out = _route.arsenal_route(self.program, "dig", "127.0.0.1",
+                                   "@127.0.0.1 +short")
+        self.assertNotIn("outside the authorized scope",
+                         str(out.get("error", "")))
+
+    def test_15d_route_host_list_file_contents_gated(self):
+        # massdns-style resolver list: every host inside the file must
+        # be authorized, not just the file's existence
+        import tempfile as _tf
+        listdir = _tf.mkdtemp()
+        resolvers = os.path.join(listdir, "resolvers.txt")
+        with open(resolvers, "w") as fh:
+            fh.write("# resolvers\n8.8.8.8\n192.0.2.99\n")
+        out = _route.arsenal_route(self.program, "massdns", "127.0.0.1",
+                                   "-r %s" % resolvers)
+        self.assertFalse(out["ok"])
+        self.assertIn("192.0.2.99", out["error"])
+        self.assertIn(resolvers, out["error"])
+
+    def test_15e_route_wordlist_and_flags_not_hostlike(self):
+        # extraction must not hair-trigger: flags, rates, wordlist paths
+        # and file-suffixed operands are not network destinations
+        inline, list_files = _route._extract_arg_targets(
+            ["-w", "/usr/share/wordlists/common.txt", "-rate", "25",
+             "-silent", "common.txt", "FUZZ"])
+        self.assertEqual(inline, [])
+        self.assertEqual(list_files, [])
+
+
     # ------------------------------------------------- canary poll channel
 
     def test_16_canary_poll_get_only(self):

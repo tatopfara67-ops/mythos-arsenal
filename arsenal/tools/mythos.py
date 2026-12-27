@@ -1415,6 +1415,18 @@ def mythos_charter() -> dict:
         "war_doctrine":
             "skills/skill-mythos/references/war-doctrine.md",
         "cognitive_core": "skills/mythos-cortex/SKILL.md",
+        "cognitive_kernel": "skills/mythos-meta-brain/SKILL.md",
+        "bootstrap_order": [
+            "mythos_charter (this payload — the routing contract)",
+            "resume state if an engagement exists (ledger_summary, "
+            "hypothesis open set, session next_action)",
+            "mythos_lineages when the work leans on a legend organ",
+            "list_skills metadata (progressive disclosure)",
+            "spine + conduct module + engine manual + cortex + "
+            "meta-brain kernel at engagement start (the kernel loads "
+            "again on resume, before any continuation step)",
+            "doctrine_forge every operator instruction (A13)",
+        ],
         "charter_reference": "skills/skill-mythos/SKILL.md",
     }
 

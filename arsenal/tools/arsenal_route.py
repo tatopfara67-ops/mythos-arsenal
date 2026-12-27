@@ -13,17 +13,24 @@ Governance (mechanical, not stylistic):
   * civility   : high-volume scanners (ffuf, nuclei) get a default request
                  rate injected when the caller set none — authorized is not
                  unlimited, whether the agent remembered a -rate flag or not
-  * scope gate : active=True — the target must be in_scope BEFORE exec
+  * scope gate : active=True — the target must be in_scope BEFORE exec,
+                 and so must every host-like token inside `args` (URLs,
+                 IPs, host:port, bare domains, @resolvers) plus the
+                 contents of host-list files passed to -l/--list or
+                 -r/--resolvers. No request leaves the machine through a
+                 side door the `target` parameter never opened.
   * ledger     : exit code + output head recorded for every execution
   * timeout    : hard 180s ceiling; partial output is still evidence
 """
 from __future__ import annotations
 
 import os
+import re
 import shutil
 import subprocess
 
 from .. import ledger
+from ..scope_gate import check_target
 from . import util
 
 ALLOWED_TOOLS = (
@@ -69,6 +76,103 @@ def _enforce_civility(tool: str,
         "rate given — authorized is not unlimited)" % (flag, default)
 
 
+# ---------------------------------------------------------------- targets
+#
+# The audit finding (P0, arsenal_route scope bypass): the `target`
+# parameter was scope-gated, but `args` is a free-form string that can
+# carry additional hosts (an ffuf -u URL, a dig @resolver, a second nmap
+# host, a massdns resolver list). Those are network destinations too —
+# every one must clear the gate before exec. Extraction errs toward
+# over-capturing (fail-closed): anything shaped like a URL, IPv4/CIDR,
+# host:port, or internet domain is checked, unless it is provably a
+# local operand (flag, path that exists, known file extension).
+
+_URL_SHAPED = re.compile(r"^[a-zA-Z][a-zA-Z0-9+.\-]*://")
+_IPV4 = re.compile(r"^(?:\d{1,3}\.){3}\d{1,3}(?:/\d{1,2})?$")
+_HOSTLIKE = re.compile(
+    r"^(?:[a-zA-Z0-9](?:[a-zA-Z0-9\-]*[a-zA-Z0-9])?\.)+[a-zA-Z]{2,}$")
+_FILE_SUFFIX = (".txt", ".lst", ".list", ".json", ".yaml", ".yml", ".xml",
+                ".csv", ".db", ".log", ".md", ".pcap", ".conf", ".cfg",
+                ".ini", ".tpl", ".map", ".js", ".css", ".html", ".htm")
+# flags whose operand is a FILE OF TARGETS/RESOLVERS (not paths, not
+# wordlists — templates and wordlists carry no network destinations)
+_HOST_LIST_FLAGS = {"-l", "--list", "-r", "--resolvers"}
+
+
+def _token_is_hostlike(tok: str) -> bool:
+    """One token: does it name a network destination?"""
+    tok = tok.strip().strip(",;.\"'")
+    if not tok or tok.startswith("-"):
+        return False
+    if _URL_SHAPED.match(tok):
+        return True
+    if "/" in tok:            # path operand (wordlist, template dir, /dev/null)
+        return _IPV4.match(tok) is not None     # CIDR ranges excepted
+    if os.path.exists(tok):   # a local file the tool would read
+        return False
+    if ":" in tok:            # host:port / ip:port
+        host = tok.rsplit(":", 1)[0]
+        return _IPV4.match(host) is not None or _HOSTLIKE.match(host) is not None
+    if _IPV4.match(tok):
+        return True
+    if _HOSTLIKE.match(tok) and not tok.lower().endswith(_FILE_SUFFIX):
+        return True
+    return False
+
+
+def _extract_arg_targets(tokens: list[str]) -> tuple[list[str], list[str]]:
+    """Return (inline host-like tokens, host-list file paths)."""
+    inline: list[str] = []
+    list_files: list[str] = []
+    for i, raw in enumerate(tokens):
+        tok = raw.lstrip("@")     # dig @resolver — the resolver is a target
+        if _token_is_hostlike(tok):
+            if tok not in inline:
+                inline.append(tok)
+        prev = tokens[i - 1] if i else ""
+        if prev in _HOST_LIST_FLAGS and os.path.isfile(raw):
+            if raw not in list_files:
+                list_files.append(raw)
+    return inline, list_files
+
+
+def _refuse_out_of_scope(program: str, tool: str, target: str,
+                         offenders: list[str]) -> dict:
+    rid = ledger.append(program, "arsenal_route", "%s %s" % (tool, target),
+                        "out-of-scope target(s) in args: %s" % offenders,
+                        "", "REFUSED", "args scope gate")
+    return {"ok": False, "rid": rid,
+            "error": "args carry target(s) outside the authorized scope: "
+                     "%s — no request leaves the machine through args; "
+                     "extend scope.csv or drop the token(s)" % offenders}
+
+
+def _check_args_scope(program: str, tool: str, target: str,
+                      tokens: list[str]) -> dict | None:
+    """Gate every host-like destination inside `args`. Returns a refusal
+    dict (already ledgered) or None when everything is authorized."""
+    inline, list_files = _extract_arg_targets(tokens)
+    offenders: list[str] = []
+    for tok in inline:
+        if not check_target(tok, active=True).authorized:
+            offenders.append(tok)
+    for path in list_files:
+        try:
+            with open(path, encoding="utf-8", errors="replace") as fh:
+                lines = [ln.strip() for ln in fh
+                         if ln.strip() and not ln.startswith("#")][:100]
+        except OSError:
+            offenders.append(path + " (unreadable)")
+            continue
+        for ln in lines:
+            for part in ln.split():
+                if _token_is_hostlike(part) and \
+                        not check_target(part, active=True).authorized:
+                    offenders.append("%s (%s)" % (path, part))
+    return _refuse_out_of_scope(program, tool, target, offenders) \
+        if offenders else None
+
+
 def arsenal_route(program: str, tool: str, target: str,
                   args: str = "", timeout: int = 180) -> dict:
     """Run one allowed CLI against one scope-authorized target.
@@ -84,6 +188,9 @@ def arsenal_route(program: str, tool: str, target: str,
     util.require_scope(program, target, active=True)
 
     tokens = [t for t in (args or "").split() if t]
+    refused = _check_args_scope(program, tool, target, tokens)
+    if refused is not None:
+        return refused
     if tool == "sqlmap" and "--batch" not in tokens:
         return {"ok": False,
                 "error": "sqlmap runs in this arsenal only as a differential "

@@ -46,12 +46,20 @@ resume toward the unmet quota.
    progressive disclosure is the cost model (name+description first,
    bodies on demand, references when the phase needs them).
 4. At engagement start, load the spine (mythos-bug-hunter), its conduct
-   module, the engine manual (glm-self-model), and the decision core
+   module, the engine manual (glm-self-model), the decision core
    (mythos-cortex — the cognitive transplant, A20: the sloppy-dozen
    replacement table, the council jurisdictions, and the prohibition
    registry install once here; relapse under context pressure is named
    in the observation note and corrected in the same step, and the
-   charter floor holds absolute jurisdiction over every lineage mind).
+   charter floor holds absolute jurisdiction over every lineage mind),
+   and the cognitive kernel (mythos-meta-brain — the generic-rule brain
+   card, the three-pillar absorption shapes, the falsification-first
+   engine). The kernel is a load requirement, not a curiosity pick:
+   every tactical organ inherits its Evidence Protocol and verdict
+   discipline, the CONFIRMED closure gate in `hypothesis_close` is the
+   kernel's falsification law made executable, and an engagement that
+   skipped the kernel is out of contract. On RESUME the kernel loads
+   again BEFORE any continuation step — never resume mid-doctrine.
    The organs below plug
    into its phases; they do not replace it. The engine manual matters
    because the model executing this file has documented failure geometry
@@ -71,7 +79,7 @@ resume toward the unmet quota.
 | 1 Recon | surface-cartographer (drives), subdomain-hunter (v2: EdOverflow dangling-class taxonomy, claim-path test), content-discovery (v2: Miessler corpus families, composition law), js-recon, api-surface-mapper; craft layer: scan-economist prices every sweep, pipeline-smith shapes the stages; legend overlay: ghost-crawler (Lamo) drives when scope is tight or the WAF is scanner-hostile — passive indexes first, one probe per candidate, main app untouched | `dns_resolve`, `http_probe`, `content_discover`, `js_analyze`, `api_introspect`, `ct_subdomains` |
 | 1 Cartography | surface-cartographer | `dossier_add`, `dossier_render` |
 | 2 Hypotheses | spine grammar; auth-boundary-mapper v2 builds the matrix (Rosen: identifier construction → every position → 2nd-order → tenant slices); oauth-flow-auditor v2 runs the Parecki matrix (redirect_uri both ends, state triple, PKCE downgrade); business-logic-hunter maps workflows (v2: Dalili reshaping at guard seams, comparison units); legend overlays: chain-architect (Tsai) designs compound kill chains from accumulated low findings, trust-graph-hunter (Mitnick) enumerates trust edges, deep-teardown (Hotz) dissects in-scope client artifacts; craft layer: module-smith writes the cards, packet-orchestrator translates manual traces | `hypothesis_register` (pre-registration: facts must cite ledger records; prior in (0,1) with base rate) · `ledger_append` (EXPERIMENT pre-registrations) |
-| 3 Testing | injection-lab, ssrf-playbook, xss-playbook (v2: Heiderich mXSS layer — re-derive context after mutations, sanitizer versions as facts), oauth-flow-auditor, cloud-config-auditor (v2: de la Fuente checks-as-code — stable IDs, CIS citation, drift re-verification); legend overlays: desync-hunter (Kettle) at parser seams in scope, signal-smith (Draper) when validators block honest payloads (two variations max per seam), mirror-hunter (Willison) when the surface embeds an LLM/agent — the program's eligibility table is written into state BEFORE the first payload (a jailbreak is content, injection-with-impact is a finding), stochastic claims run as rates over N >= 10, CONFIRMED lands only on the deterministic wrapper the model feeds; craft layer: feedback-fuzzer governs search loops, template-scanner the reusable checks | `http_probe`, `arsenal_route`, `hypothesis_close` (three-state closure citing evidence R-NNNs; retrodiction refused) |
+| 3 Testing | injection-lab, ssrf-playbook, xss-playbook (v2: Heiderich mXSS layer — re-derive context after mutations, sanitizer versions as facts), oauth-flow-auditor, cloud-config-auditor (v2: de la Fuente checks-as-code — stable IDs, CIS citation, drift re-verification); legend overlays: desync-hunter (Kettle) at parser seams in scope, signal-smith (Draper) when validators block honest payloads (two variations max per seam), mirror-hunter (Willison) when the surface embeds an LLM/agent — the program's eligibility table is written into state BEFORE the first payload (a jailbreak is content, injection-with-impact is a finding), stochastic claims run as rates over N >= 10, CONFIRMED lands only on the deterministic wrapper the model feeds; craft layer: feedback-fuzzer governs search loops, template-scanner the reusable checks | `http_probe`, `arsenal_route`, `hypothesis_close` (three-state closure citing evidence R-NNNs; retrodiction refused; CONFIRMED requires a cited EXPERIMENT/CONTROL record — the falsification attempt, evidence that only passes is not proof) |
 | 4 Impact | spine canary ladder; chain-architect runs the bounded joint proof when a chain was designed (module-smith: access and impact proofs separate) | `ledger_append` (CANARY) |
 | 5 Audit | — | `ledger_merge`, `hypothesis_list` (open set must be empty), write report from records, `cvss3_score` + `vrt_classify` for every CONFIRMED finding, run `auditor/audit_report.py` until exit 0 |
 | Incident (any phase) | adversary-tracker — the Binary Brain | `sbb_declare`, `sbb_decide`, `sbb_apply` |

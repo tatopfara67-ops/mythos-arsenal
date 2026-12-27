@@ -1,6 +1,6 @@
 ---
 name: mythos-bug-hunter
-version: 4.8.3
+version: 4.8.4
 type: ai-skill
 architecture: package
 description: >-
@@ -232,8 +232,11 @@ executable, and the refusals are the doctrine:
   closure to cite existing evidence R-NNN records, refuses INCONCLUSIVE
   without a cited Park record, refuses CONFIRMED when EXPERIMENT records
   citing the hypothesis predate its registration (retrodiction is
-  discarded, mechanically), and refuses any second closure — revival is a
-  NEW hypothesis citing the dead one plus the new facts.
+  discarded, mechanically), refuses CONFIRMED that cites no EXPERIMENT
+  or CONTROL record — the falsification attempt is part of the evidence
+  chain; a run that only shows the claim passing proves nothing (the
+  Meta-Brain closure law, executable) — and refuses any second closure —
+  revival is a NEW hypothesis citing the dead one plus the new facts.
 - `hypothesis_list` is the Phase-4 entry check made cheap: the open set
   must be empty before impact proofs run.
 - State lives at `engagements/<program>/hypotheses.jsonl` (append-only
@@ -506,7 +509,10 @@ classes, the newcomer proof run, the drift audit) learned from nine years of
 versioned hunt playbooks. Since v4.7.0 the Hypothesis Contract (§5) is
 mechanized in the arsenal server — hypothesis_register refuses registration
 whose motivating facts are not ledger records; hypothesis_close refuses
-retrodiction, non-three-state closure, and closure without evidence. Since
+retrodiction, non-three-state closure, and closure without evidence; since
+v4.8.4 it also refuses a CONFIRMED that cites no EXPERIMENT or CONTROL
+record — the falsification attempt is part of the evidence chain (the
+Meta-Brain closure law, executable). Since
 v4.8.0 the onboarding runtime carries **The opening ladder** (A18): the
 corpus-reading questions — pin, split, rot, gate, basis, proof — that write
 preservation rows before any engagement state exists (rungs write rows, never

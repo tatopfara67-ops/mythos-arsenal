@@ -104,6 +104,36 @@ class TestMythosCharter(unittest.TestCase):
     def setUp(self):
         self.charter = _mythos.mythos_charter()
 
+    def test_charter_carries_the_cognitive_kernel_seat(self):
+        # P0 audit fix: the bootstrap contract names the kernel — the
+        # charter payload (what every session loads first) carries both
+        # the cortex seat and the meta-brain kernel seat, plus the
+        # canonical startup order that loads them at engagement start
+        # and again on resume
+        self.assertEqual(self.charter["cognitive_core"],
+                         "skills/mythos-cortex/SKILL.md")
+        self.assertEqual(self.charter["cognitive_kernel"],
+                         "skills/mythos-meta-brain/SKILL.md")
+        order = " ".join(self.charter["bootstrap_order"])
+        self.assertIn("meta-brain kernel", order)
+        self.assertIn("resume", order)
+        self.assertIn("doctrine_forge", order)
+
+    def test_claude_md_bootstrap_locks_the_kernel(self):
+        # the agent contract must seat the kernel at engagement start
+        # and reload it on resume — locked so the seat cannot silently
+        # drop out of the startup order again (the P0 audit finding)
+        root = os.path.dirname(os.path.dirname(os.path.dirname(
+            os.path.abspath(__file__))))
+        with open(os.path.join(root, "CLAUDE.md"),
+                  encoding="utf-8") as fh:
+            contract = fh.read()
+        startup = contract.split("## Session startup", 1)[1] \
+                          .split("## Phase routing", 1)[0]
+        self.assertIn("mythos-meta-brain", startup)
+        self.assertIn("cognitive kernel", startup)
+        self.assertIn("RESUME", startup)
+
     def test_twenty_one_articles(self):
         self.assertEqual(len(self.charter["articles"]), 21)
         for article in self.charter["articles"]:
@@ -1178,7 +1208,7 @@ _GOOD = """# Report
 
 - claim: unauthenticated read of diagnostic state (R-001)
 - Closure: CONFIRMED (E-001: R-003; closure R-004)
-- severity: low (records R-001, R-003)
+- severity: medium (records R-001, R-003)
 - impact-chain: one bounded read of the banner (R-003)
 - canary attestation: self-owned lab only (AUTH R-000)
 - cvss: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N = 5.3 (records R-001)
@@ -1229,6 +1259,21 @@ class TestReportGates(unittest.TestCase):
         fails = self._fails(bad)
         self.assertTrue(any("cvss score mismatch" in m and "5.3" in m
                             for m in fails), fails)
+
+    def test_severity_label_band_mismatch_fails(self):
+        # the shipped audit finding: 'severity: low' riding a vector that
+        # computes 5.3 (Medium) — structural checks passed, semantics lied
+        bad = _GOOD.replace("- severity: medium (records R-001, R-003)",
+                            "- severity: low (records R-001, R-003)")
+        fails = self._fails(bad)
+        self.assertTrue(any("severity label" in m and "medium" in m
+                            for m in fails), fails)
+
+    def test_severity_label_band_consistent_passes(self):
+        results = self._audit_text(_GOOD)
+        self.assertFalse(any("severity label" in m for _s, m in results
+                             if _s == "FAIL"),
+                         [m for _s, m in results if _s == "FAIL"])
 
     def test_bogus_vrt_category_fails(self):
         bad = _GOOD.replace(

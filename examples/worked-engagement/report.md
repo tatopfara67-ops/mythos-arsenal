@@ -27,7 +27,7 @@ Authorization: self-owned lab declaration, scope.csv row 127.0.0.1 (AUTH R-001).
 - prior: 70% — debug remnants frequently lose their gate (base rate from public advisory patterns)
 - falsifier: /api/v0/debug answering 401 exactly like the console endpoints
 - Closure: CONFIRMED (E-001: R-542 R-545 R-548; closure R-550)
-- severity: low (records R-542, R-521) — diagnostic banner exposure on a self-owned lab surface; the program-context call, see the vrt line
+- severity: medium (records R-542, R-521) — diagnostic banner exposure on a self-owned lab surface; the program-context call, see the vrt line
 - impact-chain: unauthenticated read of the lab debug banner (treatment R-542); bounded to one response read, no further enumeration (records R-542, R-521)
 - canary attestation: engagement touched only the self-owned mythos-lab and self-injected markers; no real-user data involved (AUTH R-001)
 - cvss: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N = 5.3 (band: medium; C:L — internal diagnostic state readable without auth; records R-542, R-521)

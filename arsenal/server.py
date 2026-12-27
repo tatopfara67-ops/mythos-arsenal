@@ -401,10 +401,12 @@ def hypothesis_close(program: str, hid: str, state: str,
 
     Mechanical refusals: INCONCLUSIVE without a cited Park record;
     CONFIRMED when EXPERIMENT records citing the hypothesis predate its
-    registration (retrodiction is discarded); any second closure —
-    statuses never move backwards. Returns the closure record id and a
-    calibration note (prior vs outcome — an overconfident falsification
-    is a mistake-ledger candidate)."""
+    registration (retrodiction is discarded); CONFIRMED that cites no
+    EXPERIMENT or CONTROL record — the falsification attempt is part of
+    the evidence chain (facts-only evidence is an observation, not a
+    proof); any second closure — statuses never move backwards. Returns
+    the closure record id and a calibration note (prior vs outcome — an
+    overconfident falsification is a mistake-ledger candidate)."""
     return _hyp.close(_norm_program(program), hid, state, evidence, note)
 
 
