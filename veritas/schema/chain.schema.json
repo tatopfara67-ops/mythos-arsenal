@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/tatopfara67-ops/mythos-arsenal/main/veritas/schema/chain.schema.json",
+  "title": "Mythos Veritas Evidence Chain",
+  "description": "Standard v0.1 - a security finding is shippable only as a verifiable chain from raw observation to earned verdict. Structural enforcement lives in mythos_veritas.verify; verdict discipline lives in mythos_veritas.gate.",
+  "type": "object",
+  "required": ["schema_version", "chain_id", "target", "hypothesis", "verdict", "created_at"],
+  "properties": {
+    "schema_version": { "const": "0.1" },
+    "chain_id": { "type": "string", "minLength": 1 },
+    "agent": { "type": "string" },
+    "target": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string" },
+        "environment": { "type": "string" },
+        "authorization_basis": { "type": "string" }
+      }
+    },
+    "hypothesis": { "type": "string", "minLength": 1 },
+    "invariant": { "type": "string" },
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "request": { "$ref": "#/$defs/artifact" },
+        "response": { "$ref": "#/$defs/artifact" },
+        "state_before": { "$ref": "#/$defs/artifact" },
+        "state_after": { "$ref": "#/$defs/artifact" }
+      }
+    },
+    "action": { "type": "string" },
+    "delta": { "type": "string" },
+    "falsification": {
+      "type": "object",
+      "properties": {
+        "attempt": { "type": "string" },
+        "result": { "enum": ["survived", "broke", "inconclusive"] },
+        "observation": { "type": "string" }
+      }
+    },
+    "refuting_observation": { "type": "string" },
+    "impact": { "type": "string" },
+    "verdict": { "enum": ["confirmed", "suspected", "disproven"] },
+    "reproductions": { "type": "integer", "minimum": 0 },
+    "artifact_proof": { "type": "boolean" },
+    "created_at": { "type": "string" }
+  },
+  "$defs": {
+    "artifact": {
+      "type": "object",
+      "properties": {
+        "raw": { "type": "string" },
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "tool": { "type": "string" },
+        "captured_at": { "type": "string" }
+      }
+    }
+  }
+}
