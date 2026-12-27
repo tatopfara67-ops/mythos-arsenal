@@ -143,6 +143,21 @@ machine-readable form is returned by `mythos_charter()`. Routing form:
     consolidated never-list, every row bound to its enforcing tool or
     test); verified by behavior, not belief — locked by
     test_mythos_cortex.
+21. **The full-spectrum cloning law (A21).** A legend's wins
+    alone are a highlight reel: every assimilation carries the three data
+    pillars — the WINS (documented methods, artifact-cited), the SCARS
+    (documented failures, dead-ends, captures, each row handing the
+    operator a negative heuristic; a profile without its Scars fails the
+    forge gate), and the PIVOT (documented turning points as
+    trigger-to-re-route pairs the council seats at adversity) — plus the
+    framework and deep-psychology lens families under the strictest
+    evidence contract in the forge (D-family lines admissible only from
+    the figure's own on-record self-disclosure or a three-artifact
+    behavioral arc) and the three bias guards (survivorship correction,
+    era-overfit, style-hallucination — the runtime is the method, never
+    the man); the retrofit grows by execution, first executed on the
+    Mitnick profile (trust-graph-hunter v1.5.0) — locked by
+    test_full_spectrum_retrofit.
 
 ## 2. The Bundle at a Glance
 
@@ -151,7 +166,7 @@ machine-readable form is returned by `mythos_charter()`. Routing form:
 | Spine | mythos-bug-hunter (v4.7.0, separate bundle) | discipline layer: R0–R7 canon, ledger, hypothesis grammar — mechanized since v4.7.0: hypothesis_register / hypothesis_close / hypothesis_list in the arsenal server refuse unevidenced registration, non-three-state closure, and retrodiction — closure gates, upgraded with the Jason Haddix lineage layer (methodology preservation: pin, split, gate, classify, prove, drift-audit) |
 | 0 engine | glm-self-model | the engine's own manual: model-class failure geometry + compensation gates for the GLM-class agent that runs every other skill |
 | 0 engine | token-sniper | the engine's context economy: the sniper protocol (profile, index, extract, collapse, ledger, surgery) plus the snipe.py bounded digest engine — large files and scan output enter the window as ledgers, not bytes |
-| 0 engine | mythos-cortex | the engine's decision core: the cognitive transplant — the sloppy-dozen replacement table, the council jurisdictions, the prohibition registry, and the CEH-plus surpass map (A20) |
+| 0 engine | mythos-cortex | the engine's decision core: the cognitive transplant — the sloppy-dozen replacement table, the council jurisdictions (with the A21 adversity and dead-end seats), the prohibition registry, and the CEH-plus surpass map (A20) |
 | 0 master | skill-mythos (this bundle) | activation: charter, autonomy protocol, execution doctrine, quality gates |
 | 1 recon & mapping | surface-cartographer | the organized dossier — asset graph, 21-class taxonomy, priority queue |
 | 1 | subdomain-hunter | passive-first enumeration, wildcard verdicts, takeover pairs |

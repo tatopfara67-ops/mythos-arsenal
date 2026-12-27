@@ -1,22 +1,23 @@
 ---
 name: trust-graph-hunter
-version: 1.4.1
+version: 1.5.0
 type: ai-skill
 architecture: package
 description: >-
   Legend-tier organ (Tier B — The Human & Signal Manipulators) built from the
   Kevin Mitnick lineage, translated to systems — context deception and
-  trust-graph auditing — upgraded at v1.3.0 with the Sean Metcalf lineage layer:
-  the DIRECTORY-INTERIOR trust edges (Active Directory and LDAP-analog estates).
-  Use when auditing trust between a main server and third-party APIs, when
-  hunting internal-header spoofing, webhook signature bypass, referer-based
-  authorization, SSRF-as-trust-confusion, server-to-server privilege escalation,
-  or the directory interior — AD attack paths, privileged-group mapping,
-  Kerberos ticket trust, DCSync rights, tiered-administration validation ("trust
-  relationship", "context deception", "internal header spoof", "webhook
-  signature bypass", "hubungan antar sistem", "privilege escalation via trust",
-  "AD attack path", "who is really Domain Admin", "golden ticket", "kerberoast",
-  "DCSync", "tier model", "admin SD holder").
+  trust-graph auditing — upgraded at v1.3.0 with the Sean Metcalf lineage
+  layer (the DIRECTORY-INTERIOR trust edges) and at v1.5.0 with the
+  full-spectrum Mitnick profile, the first A21 retrofit: the Scars ledger
+  (the documented failures and capture chain as negative heuristics), the
+  Pivot table (the documented turning points as re-route rules), and the
+  era-check that keeps the craft honest against modern surfaces. Use when
+  auditing trust between a main server and third-party APIs, when hunting
+  internal-header spoofing, webhook signature bypass, referer-based
+  authorization, SSRF-as-trust-confusion, server-to-server privilege
+  escalation, or the directory interior ("trust relationship", "context
+  deception", "internal header spoof", "AD attack path", "golden ticket",
+  "kerberoast", "DCSync", "tier model").
 category: security/legend-lineage
 license: MIT
 metadata:
@@ -28,12 +29,14 @@ metadata:
     (ADSecurity.org author, Trimarc founder/CTO, MCM Directory Services —
     the directory-interior trust edges: the eight-source combined-rights
     census, privilege inheritance priced as attack paths, defense stated as
-    tier boundaries)
+    tier boundaries) and upgraded at v1.5.0 with the full-spectrum profile
+    (A21 first retrofit: Wins, Scars, Pivot, the two lens families, the
+    era-check)
   tier: B — The Human & Signal Manipulators
   requires: mythos-arsenal MCP server (arsenal/server.py); mythos-bug-hunter spine v4.3+; both endpoints of every deception proof must be in scope and operator-owned
 ---
 
-# trust-graph-hunter v1.4.0 — The System Trusts; Make It Trust You
+# trust-graph-hunter v1.5.0 — The System Trusts; Make It Trust You
 
 ## 0. What This Skill Is — and Is Not
 
@@ -132,6 +135,24 @@ assimilation too.
    ships the edge, the forged signal, the differential, and the
    access inherited — drawn as a graph, so the triage desk sees
    the systemic issue, not one odd header.
+
+### 2.6 The full-spectrum layer (v1.5.0 — the first A21 retrofit)
+
+The Mitnick lineage now carries its full-spectrum profile
+(references/full-spectrum-mitnick.md), the first execution of the
+cloning law (A21): the WINS restated as pillar rows; the SCARS —
+the 1988 conviction, the 1992 flight and its $1M warrant, the
+1994-95 capture chain, the detention years, the addiction
+self-description — each row stating what failed, the documented
+cause, and the negative heuristic it hands the operator; the PIVOT
+— the documented turning points as trigger-to-re-route pairs the
+council seats at the adversity-response jurisdiction; the F1-F6
+framework and D1-D6 deep-psychology profiles under their evidence
+contract; and the era-check table mapping each 1980s-90s technique
+to its patched status and modern analogue. The profile deepens the
+operator and refuses to widen the warzone: no human target is ever
+contacted (hard rule 2 stands), and the charter floor keeps
+absolute jurisdiction.
 
 ### 3.4 The Metcalf doctrine (directory edition — v1.3.0)
 
@@ -330,6 +351,7 @@ the pinned desk row set).
 | Verifying the Metcalf census and the attribution ledger | `references/sources.md` (the Metcalf layer section) |
 | Grading the source translation, enumerating edges, running the context differential | `references/method-upgrade.md` |
 | Running the hunt — the Mitnick + Metcalf runtime: the opening ladder (A18), thinking rules, situation-to-action behavior, scripting, rigid run-order | references/operator-os.md |
+| The hunt hits adversity (a path collapses), a dead-end is suspected, the operator's escalation or reward loop needs an outside check, or the lineage's costs and turning points matter to the decision | references/full-spectrum-mitnick.md |
 
 ## Description depth (carried from the frontmatter)
 
@@ -360,4 +382,4 @@ the attacker's starting position never a formal census step; mitigations as
 prose, never a mechanical checklist; detection shipped apart from the attack
 row) and protocol M6–M9: the eight-source directory-edge census, the priced
 inheritance-path matrix, the tier-boundary validation gate with the KRBTGT
-double-reset arithmetic, and the paired detection row with its rot caveat.
+double-reset arithmetic, and the paired detection row with its rot caveat. Since v1.5.0 the organ carries the full-spectrum Mitnick profile (A21 first retrofit) — references/full-spectrum-mitnick.md: the pillar census (the corpus basis on the public record), the Wins as positive-heuristic rows, the Scars ledger (S1-S5: the 1988 conviction, the 1992 flight, the 1994-95 capture chain, the detention years, the addiction self-description — each with its negative heuristic), the Pivot table (T1-T4: the wrong pivot run anyway, the captivity re-tooling, the boundary worked legally, the white-hat inversion), the F1-F6 framework profile, the D1-D6 deep-psychology profile under the A21 evidence contract, and the era-check table.

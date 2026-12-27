@@ -314,7 +314,11 @@ LINEAGES = [
                         "row with its detection row and rot caveat — the "
                         "directory census is read-only, techniques priced "
                         "never executed, and no human-target deception "
-                        "anywhere",
+                        "anywhere — and since v1.5.0 the full-spectrum "
+                        "layer (A21 first retrofit): the Scars ledger, "
+                        "the Pivot table, the F1-F6 and D1-D6 lens "
+                        "profiles, the era-check "
+                        "(references/full-spectrum-mitnick.md)",
         "sources": "The Art of Deception (2002); The Art of Intrusion "
                    "(2005); obituary coverage (2023); the ADSecurity.org "
                    "method-bearing core read in full (the attack-methods, "
@@ -326,6 +330,12 @@ LINEAGES = [
                    "Presentations pages — with the remaining ~30 posts, "
                    "the talk videos, and the tool source trees stated as "
                    "BOUNDED, not line-read; "
+                   "Ghost in the Wires (2011); The Art of Invisibility (2017); the "
+                   "public case record (the DOJ February-1995 press "
+                   "release; Los Angeles Times 1988-12-16 and "
+                   "1995-02-16; Forbes 1999-04-19; CNN 2000-09-29; "
+                   "New York Times 2000-01-21; Senate Judiciary "
+                   "testimony 2000); "
                    "skills/trust-graph-hunter/references/sources.md",
         "correction": "the systems translation is labeled as this "
                       "bundle's own contribution, not Mitnick's practice — "
@@ -1211,6 +1221,36 @@ ARTICLES = [
     "never-list, every row bound to its enforcing tool or test); the "
     "transplant is verified by behavior, not belief — locked by "
     "test_mythos_cortex.",
+"A21 the full-spectrum cloning law — a legend's wins alone are a "
+    "highlight reel, and a highlight reel is survivorship bias wearing "
+    "a corpus costume: every assimilation carries (a) the three data "
+    "pillars — the WINS (documented methods that worked, "
+    "artifact-cited), the SCARS (documented failures, dead-ends, "
+    "captures, and blunders, each row handing the operator a negative "
+    "heuristic), and the PIVOT (documented turning points as "
+    "trigger-to-re-route pairs the council seats at adversity) — a "
+    "profile without its Scars is rejected at the forge gate; (b) the "
+    "expanded lens set — the framework family (first-principles and "
+    "mental models, attention allocation and triage, epistemic "
+    "calibration, tempo and tool-crafting, constraint and trade-off "
+    "navigation, social and ecosystem reading) and the "
+    "deep-psychology family (core drive and shadow motivation, "
+    "cognitive biases and blind spots, affective regulation, identity "
+    "and archetype, associative memory and symbolic thinking, theory "
+    "of mind) under the strictest evidence contract in the forge: a "
+    "D-family line is admissible only from the figure's own "
+    "on-record self-disclosure or a behavioral pattern across three "
+    "or more independent artifacts — third-party inner-life "
+    "speculation stays OPINION-quarantined; and (c) the three bias "
+    "guards — survivorship correction (the Scars pillar is "
+    "mandatory), the era-overfit guard (every carried technique "
+    "era-checked: decade, patched status, modern analogue), and the "
+    "style-hallucination guard (distillation lines are decision "
+    "logic; voice without a decision rule fails extraction, and the "
+    "operator never impersonates — the runtime is the method, never "
+    "the man); the retrofit grows by execution, first executed on the "
+    "Mitnick profile (trust-graph-hunter v1.5.0) — locked by "
+    "test_full_spectrum_retrofit.",
 ]
 
 QUALITY_GATES = [
@@ -1466,6 +1506,12 @@ _INTENT_GRAMMAR = [
     ("surface_recon", (
         "recon", "enumerat", "subdomain", "mapping", "peta", "asset",
         "surface", "perimeter", "inventory")),
+    ("corpus_growth", (
+        "rakit skill", "dari tokoh", "tokoh hacker", "pelajari tokoh",
+        "psikologi tokoh", "asimilasi lineage", "assimilate a lineage",
+        "forge a new organ", "meta brain", "kloning", "corpus growth",
+        "korpus makin besar", "organ baru", "skill baru",
+        "the next legend", "lineage baru")),
 ]
 
 _SEVERITY_RE = re.compile(r"\b(critical|high|medium|low)\b", re.IGNORECASE)
@@ -1823,6 +1869,49 @@ def _forge_incident(request: str) -> dict:
     }
 
 
+def _forge_corpus_growth(request: str) -> dict:
+    prompt = (
+        "PROFESSIONAL ORDER (auto-forged from the operator's request):\n\n"
+        "Grow the corpus: assimilate a new figure or retrofit a carried "
+        "lineage under the full-spectrum cloning law (A21).\n\n"
+        "1. mythos_charter() first — A2, A3, and A21 bind every "
+        "assimilation; the forge's targets are public figures and the "
+        "corpus itself, never live engagement infrastructure.\n"
+        "2. lineage-smith presides: the scored selection gate (P1), the "
+        "complete-corpus census with its read-in-full ledger (P2), the "
+        "psych-read — the core five lenses plus the F1-F6 framework and "
+        "D1-D6 deep-psychology families under their evidence contract "
+        "(P3), and the distillation record carrying the three data "
+        "pillars — Wins, Scars, Pivot; a profile without its Scars fails "
+        "the gate (P4).\n"
+        "3. Forge under the authoring contract with the method layer born "
+        "in (P5); wire through the charter, the lineage registry, and the "
+        "gates (P6) — validator, unit tests, and selftest green in the "
+        "same commit the organ or retrofit lands in.\n"
+        "4. Era-check every carried technique (decade, patched status, "
+        "modern analogue) and keep the runtime as decision logic, never "
+        "impersonation (prohibition registry row 19).\n"
+        "5. State the exit numbers: census artifacts read, pillar rows "
+        "landed (Wins/Scars/Pivot), lens lines with citations, gates "
+        "green.")
+    return {
+        "detected_intent": "corpus_growth",
+        "severity_goal": "-",
+        "quota": None,
+        "persona_mix": _personas(["kevin-mitnick"]),
+        "phase_plan": [
+            "mythos_charter (A2/A3/A21)",
+            "P1 selection + P2 census (read-in-full ledger)",
+            "P3 psych-read: core five + F1-F6 + D1-D6 under contract",
+            "P4 distillation: Wins/Scars/Pivot pillars",
+            "P5 forge + P6 wiring (validator, tests, selftest)",
+        ],
+        "tools": ["mythos_charter", "mythos_lineages", "list_skills",
+                  "get_skill", "get_skill_reference"],
+        "doctrine_prompt": prompt,
+    }
+
+
 def _forge_default(request: str) -> dict:
     prompt = (
         "PROFESSIONAL ORDER (auto-forged from the operator's request):\n\n"
@@ -1898,6 +1987,8 @@ def doctrine_forge(request: str, context: str = "") -> dict:
         forged = _forge_classify(request)
     elif intent == "incident_response":
         forged = _forge_incident(request)
+    elif intent == "corpus_growth":
+        forged = _forge_corpus_growth(request)
     else:
         forged = _forge_default(request)
     forged["doctrine_prompt"] += (

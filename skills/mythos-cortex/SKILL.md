@@ -1,29 +1,31 @@
 ---
 name: mythos-cortex
-version: 1.0.0
+version: 1.1.0
 type: ai-skill
 architecture: package
 description: >-
   The engine's decision core — the cognitive transplant the whole bundle
   exists to perform. Skill Mythos does not advise the engine; when active
-  it replaces the engine's default operating cognition for the duration
-  of the engagement: the sloppy-dozen replacement table (each documented
-  default behavior mapped to its cortex replacement, every row
-  gate-enforced), the council jurisdiction table (which assimilated mind
-  presides over which decision class, conflicts resolved by the more
-  conservative gate), and the prohibition registry (the consolidated
-  never-list, every row bound to the tool or test that enforces it).
-  Installed once at activation; verified by behavior, never by
-  self-report. Use when a session starts under Skill Mythos, when the
-  operator orders the stack's way of thinking, or when an engagement
-  review must grade whether the transplant held.
+  it replaces the engine's default operating cognition for the engagement:
+  the sloppy-dozen replacement table (each documented default mapped to
+  its cortex replacement, gate-enforced), the council jurisdiction table
+  (which assimilated mind presides over which decision class, conflicts
+  resolved by the more conservative gate), and the prohibition registry
+  (the consolidated never-list, every row bound to its enforcing tool or
+  test). Since v1.1.0 the council seats the A21 jurisdictions — adversity
+  response (the Pivot tables preside on path collapse) and
+  dead-end suspicion — and registry row 19 bans persona voice without
+  decision logic. Installed once at activation; verified by behavior,
+  never by self-report. Use when a session starts under Skill Mythos,
+  when the operator orders the stack's way of thinking, or when an
+  engagement review must grade whether the transplant held.
 category: security/agent-cognition
 license: MIT
 metadata:
   author: tatopfara67-ops
 ---
 
-# mythos-cortex v1.0.0 — The Engine's Decision Core
+# mythos-cortex v1.1.0 — The Engine's Decision Core
 
 ## 0. What This Skill Is — and What It Refuses to Be
 
@@ -91,7 +93,7 @@ before the first organ selection:
 | Installment | Module | What it replaces |
 | --- | --- | --- |
 | The replacement table | references/sloppy-dozen.md | default cognition — fourteen documented default behaviors, each mapped to its cortex replacement with the enforcing gate named |
-| The council and the never-list | references/the-council.md | improvised meta-decision and scattered prohibitions — pre-assigned jurisdictions, the conflict law, the consolidated prohibition registry |
+| The council and the never-list | references/the-council.md | improvised meta-decision and scattered prohibitions — pre-assigned jurisdictions, the conflict law, the consolidated prohibition registry, the A21 adversity and dead-end jurisdictions, and the nineteenth registry row (persona voice without decision logic) |
 | The surpass map | references/ceh-plus-matrix.md | the unproven claim — the certification floor mapped domain by domain, the beyond layer named, the hollows admitted and queued |
 
 ## 4. Hard Rules
@@ -131,5 +133,5 @@ before the first organ selection:
 | Load when… | Module |
 | --- | --- |
 | A default behavior resurfaces, the transplant installs at session start, or a phase gate spot-checks the replacement rows | references/sloppy-dozen.md |
-| Two minds disagree, a decision class needs its presiding mind named, or a prohibition must be cited by its registry row | references/the-council.md |
+| Two minds disagree, a decision class needs its presiding mind named, a prohibition must be cited by its registry row, or a path collapses mid-flight (the adversity jurisdiction seats the Pivot table) | references/the-council.md |
 | Coverage or depth is questioned, the certification floor is invoked, or the hollows list and queue rows are due for review | references/ceh-plus-matrix.md |

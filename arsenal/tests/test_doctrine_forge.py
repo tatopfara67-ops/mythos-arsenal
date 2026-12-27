@@ -82,6 +82,17 @@ class TestIntentDetection(unittest.TestCase):
         # the fallback is still a full professional order
         self.assertIn("mythos_charter", forged["doctrine_prompt"])
 
+    def test_corpus_growth_routes_to_the_forge(self):
+        forged = _mythos.doctrine_forge(
+            "rakit skill dari tokoh - kloning meta brain tokoh cyber "
+            "legendaris")
+        self.assertEqual(forged["detected_intent"], "corpus_growth")
+        self.assertIn("lineage-smith", forged["doctrine_prompt"])
+        self.assertIn("A21", forged["doctrine_prompt"])
+        self.assertIn("Scars", forged["doctrine_prompt"])
+        # the forge order carries the full escalation payload too
+        self.assertIn("WAR LOGIC", forged["doctrine_prompt"])
+
     def test_empty_request_is_safe(self):
         forged = _mythos.doctrine_forge("   ")
         self.assertEqual(forged["detected_intent"], "default")

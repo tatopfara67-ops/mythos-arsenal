@@ -104,12 +104,12 @@ class TestMythosCharter(unittest.TestCase):
     def setUp(self):
         self.charter = _mythos.mythos_charter()
 
-    def test_twenty_articles(self):
-        self.assertEqual(len(self.charter["articles"]), 20)
+    def test_twenty_one_articles(self):
+        self.assertEqual(len(self.charter["articles"]), 21)
         for article in self.charter["articles"]:
             self.assertRegex(article, r"^A\d+ ")
         self.assertIn("CVSS 3.1", "".join(self.charter["articles"]))
-        self.assertTrue(self.charter["articles"][-1].startswith("A20"))
+        self.assertTrue(self.charter["articles"][-1].startswith("A21"))
         self.assertIn("three registers", self.charter["articles"][13])
         self.assertIn("war logic", self.charter["articles"][14])
         self.assertIn("method over mythology",
@@ -140,10 +140,16 @@ class TestMythosCharter(unittest.TestCase):
                       self.charter["articles"][19])
         self.assertIn("test_mythos_cortex",
                       self.charter["articles"][19])
+        self.assertIn("full-spectrum",
+                      self.charter["articles"][20])
+        self.assertIn("Scars", self.charter["articles"][20])
+        self.assertIn("PIVOT", self.charter["articles"][20])
+        self.assertIn("test_full_spectrum_retrofit",
+                      self.charter["articles"][20])
 
     def test_charter_full_text_lives_in_references(self):
         """The routing layer stays lean (v1.21.2): the full binding
-        text of the twenty articles lives in references/charter.md
+        text of the twenty-one articles lives in references/charter.md
         (moved verbatim — SKILL.md back under the validator's WARN
         threshold), and the two forms never drift: the full text
         counts exactly twenty articles, carries every distilled
@@ -164,10 +170,10 @@ class TestMythosCharter(unittest.TestCase):
                              "SKILL.md regrew past the WARN threshold — "
                              "depth belongs in references/charter.md")
 
-        # the full text counts exactly the twenty articles
+        # the full text counts exactly the twenty-one articles
         numbered = [line for line in full.splitlines()
                     if re.match(r"^\d+\. \*\*", line)]
-        self.assertEqual(len(numbered), 20)
+        self.assertEqual(len(numbered), 21)
 
         # and the two forms never drift: each distilled article's
         # keyword and lock-test survive in the full binding text
@@ -177,7 +183,8 @@ class TestMythosCharter(unittest.TestCase):
         for keyword in ("prompt escalation", "three registers",
                         "war logic", "method over mythology",
                         "behavior over biography", "the opening ladder",
-                        "payload corpus depth", "cognitive transplant"):
+                        "payload corpus depth", "cognitive transplant",
+                        "full-spectrum cloning"):
             self.assertIn(keyword, full_cf)
         self.assertIn("test_opening_ladder_rollout", full)
         self.assertIn("test_payload_kit_depth", full)
@@ -416,6 +423,8 @@ class TestMythosCortex(unittest.TestCase):
             "the consolidated never-list carries at least 18 rows")
         self.assertIn("absolute jurisdiction", council)
         self.assertIn("conservative gate wins", council)
+        self.assertIn("Adversity response", council)
+        self.assertIn("impersonation", council)
         for mechanism in ("scope_gate", "payload_gate", "hypothesis rail",
                           "auditor", "cvss3_score"):
             self.assertIn(mechanism, council,
@@ -440,6 +449,29 @@ class TestMythosCortex(unittest.TestCase):
                       "by execution")
         self.assertIn("verified by behavior", self._read(
             "skills", "mythos-cortex", "SKILL.md"))
+
+    def test_full_spectrum_retrofit(self):
+        """A21: the full-spectrum composition ships its doctrine module
+        and its first retrofit (the Mitnick profile), pillar-complete —
+        the Scars mandatory, the era-check on record, the D-family under
+        its evidence contract."""
+        protocol = self._read("skills", "lineage-smith", "references",
+                              "meta-brain-protocol.md")
+        for anchor in ("Wins", "Scars", "Pivot", "survivorship",
+                       "era-overfit", "style-hallucination"):
+            self.assertIn(anchor, protocol,
+                          "the cloning protocol lost its %s anchor" % anchor)
+        profile = self._read("skills", "trust-graph-hunter", "references",
+                             "full-spectrum-mitnick.md")
+        for anchor in ("The Scars", "The Pivot", "era-check",
+                       "Ghost in the Wires", "theory of mind",
+                       "negative heuristic"):
+            self.assertIn(anchor, profile,
+                          "the Mitnick profile lost its %s anchor" % anchor)
+        core = self._read("skills", "lineage-smith", "SKILL.md")
+        self.assertIn("full-spectrum", core)
+        tgh = self._read("skills", "trust-graph-hunter", "SKILL.md")
+        self.assertIn("full-spectrum", tgh)
 
 
 class TestMythosLineages(unittest.TestCase):

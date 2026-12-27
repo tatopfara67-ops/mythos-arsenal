@@ -1,4 +1,4 @@
-# The Charter — Twenty Articles (full binding text)
+# The Charter — Twenty-One Articles (full binding text)
 
 Routing note: SKILL.md §1 carries the compressed routing form of these
 articles — name, number, essence, and the lock that enforces each. This
@@ -246,7 +246,65 @@ returned by `mythos_charter()` (arsenal/tools/mythos.py ARTICLES).
     gate. Relapse under context pressure is expected and named in the
     observation note — unnamed relapse is the defect; the metric is
     detection-to-correction latency, one step. Locked by
-    test_mythos_cortex and carried on every activation.
+    test_mythos_cortex and carried on every activation. A21
+    the full-spectrum cloning law — a legend's wins alone are a
+    highlight reel: every assimilation carries the three data pillars
+    (Wins, Scars, Pivot), the framework and deep-psychology lens
+    families under the strictest evidence contract in the forge, and
+    the three bias guards (survivorship correction, era-overfit,
+    style-hallucination); the retrofit grows by execution, first
+    executed on the Mitnick profile (trust-graph-hunter v1.5.0) —
+    locked by test_full_spectrum_retrofit.
+
+21. **The full-spectrum cloning law.** A legend's wins alone are a
+    highlight reel — and a highlight reel is survivorship bias wearing
+    a corpus costume. Every assimilation under A3 now carries the
+    FULL-SPECTRUM composition: (a) the three data pillars — the WINS
+    (the documented methods that worked, artifact-cited), the SCARS
+    (the documented failures, dead-ends, captures, and blunders of the
+    public record, each row stating what failed, the documented cause,
+    and the negative heuristic it hands the operator), and the PIVOT
+    (the documented turning points as trigger-to-re-route pairs — the
+    emergency decision tree the council seats when a path collapses
+    mid-flight) — a profile without its Scars is rejected at the forge
+    gate, because a mind that only knows how to win is a simulation of
+    half a brain; (b) the expanded lens set — the framework family
+    (first-principles and mental models, attention allocation and
+    triage, epistemic calibration, tempo and tool-crafting, constraint
+    and trade-off navigation, social and ecosystem reading) and the
+    deep-psychology family (core drive and shadow motivation, cognitive
+    biases and blind spots, affective regulation and stress response,
+    identity and archetype, associative memory and symbolic thinking,
+    theory of mind) — the deep-psychology family runs under the
+    strictest evidence contract in the forge: a D-family line is
+    admissible only from the figure's own on-record self-disclosure
+    (autobiography, dated interview, the figure's own prose) or a
+    behavioral pattern across three or more independent artifacts;
+    third-party inner-life speculation, press psychoanalysis, and
+    personality typing from afar stay OPINION-quarantined
+    (lineage-smith references/psychology-catalog.md Part 2) — the deep
+    layer exists to make the operator's decisions sharper, never to
+    make prose colorful; and (c) the three bias guards —
+    survivorship-bias correction (the Scars pillar is mandatory:
+    public writeups record the wins, the failures live in court
+    records and confessions, which is exactly why the census reads
+    them), the era-overfit guard (every carried technique is
+    era-checked — its decade, its patched status, its modern analogue;
+    dead techniques remain historical grounding, never operational
+    rows), and the style-hallucination guard (a distillation line is
+    decision logic; performing the figure's voice without a decision
+    rule fails extraction, and in the field the operator never
+    impersonates — the runtime IS the method, not the man — the
+    consolidated never-list's row 19). The cloning pipeline itself runs
+    in four layers — ingest and curate the complete public record,
+    extract the cognition, distill the executable method, execute with
+    the corpus as the reference shelf — P2 through P6 of the forge
+    stated in the operator's own framing. The retrofit is by execution,
+    never batch declaration: carried lineages gain their full-spectrum
+    profiles wave by wave, the first being the Mitnick profile
+    (trust-graph-hunter v1.5.0, whose corpus uniquely carries all three
+    pillars — the autobiography, the case record, the reinvention), and
+    the carried set is locked by test_full_spectrum_retrofit.
 
 ## Description depth (carried from the frontmatter)
 

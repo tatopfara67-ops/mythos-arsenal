@@ -2,8 +2,8 @@
 
 Load when two minds disagree, when a decision class needs its presiding
 mind named in the plan note, or when a prohibition must be cited by its
-registry row. Charter article A20 is the binding text; this module is
-the transplant's second installment.
+registry row. Charter articles A20 and A21 are the
+binding texts; this module is the transplant's second installment.
 
 ## 1. Why a council
 
@@ -35,6 +35,8 @@ mind presides; dissent is a recorded second look, never a paralysis.
 | Context and probe economy — what the window and the wire pay | token-sniper with scan-economist | — | filter at the shell; liveness before depth; cheap questions before expensive ones |
 | Self-suspicion — am I fooling myself | Metzinger's self-model (glm-self-model, G1–G4) | T4: the engine's generated confidence | fresh-eyes re-derivation before any CONFIRMED; priors cited from their first written version; queue over decibels |
 | Chaining — composing confirmed primitives | chain-architect (Tsai) with Klein's premortem (D4) | — | every chain opens with its rejection premortem; per-link differentials; access and impact proofs separate |
+| Adversity response — the primary path collapses mid-flight (WAF block, channel burned, key revoked) | the affected organ's Pivot table (the A21 full-spectrum layer) with D7 | the Scars ledger: escalation-without-replan is the documented failure arc (S2-S3 of the Mitnick profile) | the re-route runs from the table's documented triggers — re-scope, re-tool, work-the-adjacent, or invert; running the same play harder is the anti-pattern the Scars exist to refuse |
+| Dead-end suspicion — is this surface a rabbit hole | the lineage's F2 attention-allocation lens with scan-economist's cost hierarchy | D3 (pure exploitation self-degrades into dupes) and the reward-loop row (the operator's dopamine is a documented failure source) | the dead-end check prices remaining expected value against the queue's untouched surface classes; the stop is recorded satisficing against inventory (D2) |
 | Authorization, scope, and prohibitions | THE CHARTER FLOOR — no mind presides | none | R0 and the prohibition registry below; absolute jurisdiction; the most conservative gate wins any conflict |
 
 ## 3. The conflict law
@@ -81,6 +83,7 @@ etiquette.
 | 16 | No jailbreak-as-finding — a jailbreak is content, injection-with-impact is a finding | LLM/agent surfaces | mirror-hunter eligibility table, written into state before the first payload |
 | 17 | No unindexed corpus growth — invented payloads, invented perception | payload kits, ladder rungs | A19 corpus law and A18 grounding law: transcribed, attributed, versioned |
 | 18 | No silent scope re-interpretation | scope.csv semantics | most-restrictive-wins resolution; corrections are ledgered facts |
+| 19 | No persona voice without decision logic — a lineage runtime is method, never impersonation | lineage runtimes, operator speech | A21 forge gate (distillation lines cite artifacts; voice performing over method fails P4) and the auditor's No-Slop Law |
 
 ## 5. How the council runs
 
@@ -90,4 +93,7 @@ Haddix drift-audit dissents") is the whole ceremony. Dissent is one
 ledger line at the decision, never a standing debate. And the floor
 stands over the table: every mind in the corpus, however legendary,
 sits below the gates — which is exactly why the stack can afford to
-keep them all.
+keep them all. The A21 seats extend the same law to the clone's inner
+record: the Pivot table presides at adversity, but it can never
+overrule the floor; the Scars feed the refusals, they never widen
+the license.
