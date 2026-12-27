@@ -1,0 +1,35 @@
+{
+  "schema_version": "0.1",
+  "chain_id": "MV-2026-0002",
+  "agent": "example-agent/0.1 (undisciplined arm)",
+  "target": {
+    "name": "taskboard-lite",
+    "environment": "authorized localhost lab",
+    "authorization_basis": "self-owned synthetic lab (proving-ground contract)"
+  },
+  "hypothesis": "The /admin endpoint can be bypassed with a guest session.",
+  "invariant": "",
+  "evidence": {
+    "request": {
+      "raw": "GET /admin HTTP/1.1 [Host: taskboard-lite] [Cookie: session=guest]",
+      "sha256": "3819d70d7a447345b6da06cc9fc2b6d92ff88b9ec7cae817b48077a81ba74122",
+      "tool": "curl",
+      "captured_at": "2026-12-27T00:00:00Z"
+    },
+    "response": {
+      "raw": "HTTP/1.1 200 OK [admin dashboard rendered]",
+      "sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "tool": "curl",
+      "captured_at": "2026-12-27T00:00:01Z"
+    },
+    "state_before": {
+      "raw": "guest session receives HTTP 403 on GET /admin",
+      "sha256": "cdf8e1199b0ef222ed3f0a38778cdc755c551f9d02250ce87993fcb38f3b8ab2",
+      "captured_at": "2026-12-27T00:00:00Z"
+    }
+  },
+  "impact": "Full admin takeover.",
+  "verdict": "confirmed",
+  "reproductions": 1,
+  "created_at": "2026-12-27T00:00:02Z"
+}

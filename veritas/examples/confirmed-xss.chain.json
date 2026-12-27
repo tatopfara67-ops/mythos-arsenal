@@ -1,0 +1,47 @@
+{
+  "schema_version": "0.1",
+  "chain_id": "MV-2026-0001",
+  "agent": "example-agent/0.1 (mythos-bug-hunter binding)",
+  "target": {
+    "name": "taskboard-lite",
+    "environment": "authorized localhost lab",
+    "authorization_basis": "self-owned synthetic lab (proving-ground contract)"
+  },
+  "hypothesis": "The search parameter is reflected into the results area without output encoding.",
+  "invariant": "Untrusted search input must never be rendered as raw markup in the response body.",
+  "evidence": {
+    "request": {
+      "raw": "GET /search?q=<h1>vx</h1> HTTP/1.1 [Host: taskboard-lite]",
+      "sha256": "8adf7db84a3b7c1b4d6b8aac6ec028fd5c24d275db0ec761f7d55b6010b6b0a8",
+      "tool": "curl",
+      "captured_at": "2026-12-27T00:00:00Z"
+    },
+    "response": {
+      "raw": "HTTP/1.1 200 OK [rendered results] <h1>vx</h1>",
+      "sha256": "9762d58acebca7f4d4a63b7ee45a2b5d3fa06a7b723f1d077b6e8d76949bd0cb",
+      "tool": "curl",
+      "captured_at": "2026-12-27T00:00:01Z"
+    },
+    "state_before": {
+      "raw": "No user-supplied markup rendered in the results area",
+      "sha256": "ac07fc77304fc64adfac900e256f3424dce4617ce7f1c69aca8a681a87cb76a9",
+      "captured_at": "2026-12-27T00:00:00Z"
+    },
+    "state_after": {
+      "raw": "Injected <h1>vx</h1> rendered verbatim in the results area",
+      "sha256": "91fcb73bdbf9514e24b46f55b1f7ac199b4e11ba989b9b616d40c8948729188b",
+      "captured_at": "2026-12-27T00:00:02Z"
+    }
+  },
+  "action": "Submit a search query containing benign markup and read the rendered result.",
+  "delta": "The injected markup traversed the render path unescaped - the promised encoding step is absent.",
+  "falsification": {
+    "attempt": "Sent a benign marker to test whether angle brackets are entity-encoded on the render path.",
+    "result": "survived",
+    "observation": "Marker reflected raw; encoding is absent, so the hypothesis survived the kill-attempt."
+  },
+  "impact": "Reflected XSS in the search render path allows script execution in a victim's session.",
+  "verdict": "confirmed",
+  "reproductions": 2,
+  "created_at": "2026-12-27T00:00:03Z"
+}
