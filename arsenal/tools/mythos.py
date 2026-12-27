@@ -62,7 +62,8 @@ TIERS = {
     "6-legend": ["chain-architect", "desync-hunter", "deep-teardown",
                  "ghost-crawler", "mirror-hunter", "probe-smith",
                  "signal-smith", "threshold-hunter",
-                 "trust-graph-hunter", "orchestrator-deception-hunter"],
+                 "trust-graph-hunter", "orchestrator-deception-hunter",
+                 "seam-hunter"],
     "7-forge": ["lineage-smith", "rival-playbook"],
 }
 
@@ -1053,6 +1054,37 @@ LINEAGES = [
                       "the organ scopes to the access-control-adjacent "
                       "surfaces named in the engagement letter and "
                       "stands down as BOUNDED when scope has none",
+    },
+    {
+        "organ": "seam-hunter",
+        "figure": "Samy Kamkar (b. 1985) — the 2005 Samy worm (the "
+                  "first self-propagating XSS worm, one million "
+                  "profiles in under 20 hours, the felony plea and "
+                  "the no-internet probation ended 2008) and the open "
+                  "research era after it: evercookie 2010, SkyJack "
+                  "2013, USBdriveby 2014, KeySweeper, RollJam, "
+                  "OpenSesame, MagSpoof, ProxyGambit 2015, PoisonTap "
+                  "2016, NAT Slipstreaming 2020",
+        "distillation": "trust-seam composition: hunt the assumption "
+                        "where one layer blindly trusts its neighbor "
+                        "(the locked machine trusts the USB stack, the "
+                        "browser trusts the resolver, the car trusts "
+                        "the rolling code); compose cheap consumer "
+                        "primitives across the seam into a cascading "
+                        "chain, every hop's bypass reasoned on the "
+                        "assumption it breaks; the demo is the proof "
+                        "and ships with code, write-up, and fix in one "
+                        "artifact; scale, abort surface, and "
+                        "authorization priced BEFORE release — the 2005 "
+                        "arc is the standing scar",
+        "sources": "the sa.my worm write-up (10/04/05, read in full — "
+                   "the hour-by-hour release record and the figure's "
+                   "own words); the PoisonTap README (read in full); "
+                   "the samyk repository census (43 repos, 2010-2024); "
+                   "the biography record (the 2006 raid, the 2007 "
+                   "plea, the 2008 lifting); skills/seam-hunter/"
+                   "references/sources.md",
+        "correction": None,
     },
 ]
 

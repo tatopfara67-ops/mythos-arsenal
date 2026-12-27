@@ -53,6 +53,9 @@ BANDS = [
     ("TIER 4 · INCIDENT BRANCH", "t4", [
         ("Tsutomu Shimomura", "Takedown, 1995", "adversary-tracker",
          False),
+        ([("Clifford Stoll", "The Cuckoo's Egg"),
+          ("Marcus Hutchins", "WannaCry killswitch")],
+         None, "killswitch-hunter", True),
     ]),
     ("TIER 5 · CRAFT LINEAGES", "t5", [
         ("Gordon Lyon", "Nmap", "scan-economist", False),
@@ -83,6 +86,8 @@ BANDS = [
          None, "trust-graph-hunter", True),
         ("Deviant Ollam", "Practical Lock Picking", "threshold-hunter",
          True),
+        ("Samy Kamkar", "PoisonTap · the Samy worm", "seam-hunter",
+         True),
     ]),
     ("TIER 7 · FORGE & COMPETITION", "t7", [
         ("the operator", "assimilation doctrine", "lineage-smith",
@@ -96,7 +101,9 @@ COLUMNS = [[0, 1, 2, 3], [4, 5], [6, 7]]
 
 # Hunting organs with no named lineage (house methods) — asserted below.
 HOUSE_METHODS = ["surface-cartographer", "js-recon", "api-surface-mapper",
-                 "injection-lab", "ssrf-playbook"]
+                 "injection-lab", "ssrf-playbook", "aof-hunter",
+                 "php2shell-forensics", "quantum-horizon",
+                 "supply-chain-hunter", "orchestrator-deception-hunter"]
 
 # ---- coverage gate: layout must equal the registry exactly -----------------
 layout_organs = set()
@@ -111,7 +118,7 @@ registry_organs = {e["organ"] for e in LINEAGES}
 assert layout_organs == registry_organs, (
     f"layout != registry\n  missing: {sorted(registry_organs - layout_organs)}"
     f"\n  extra:   {sorted(layout_organs - registry_organs)}")
-assert queue_count == 8, f"queue accents: {queue_count} != 8"
+assert queue_count == 10, f"queue accents: {queue_count} != 10"
 
 # The house-methods card must be exactly the hunting organs (tiers 1-6)
 # that carry no registry entry.
@@ -123,8 +130,8 @@ house_calc = sorted(hunting - registry_organs)
 assert house_calc == sorted(HOUSE_METHODS), (
     f"house methods drift: {house_calc} != {sorted(HOUSE_METHODS)}")
 
-N_ENTRIES = len(LINEAGES)          # 33
-N_FIGURES = N_ENTRIES - 1          # 32 (lineage-smith is the operator's own)
+N_ENTRIES = len(LINEAGES)          # 35
+N_FIGURES = N_ENTRIES - 1          # 34 (lineage-smith is the operator's own)
 
 FILL = {
     "spine": "#D4DCE4", "t1": "#EFECE4", "t2": "#EAE6DC", "t3": "#E5E0D4",

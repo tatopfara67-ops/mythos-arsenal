@@ -40,6 +40,15 @@ doctrine), with the psych-read upgraded for the job first (the
 catalog's v2 layer: the three-pillar output Wins / Scars / Pivot with
 the contrastive and survivorship rules, the cognitive extension
 C1-C6, and the deep-psych layer D1-D6 under the behavior floor). The
+wave-two screening then ran the reading ladder's artifact-class pass
+over all five nominations at once (the platform plugin as the census
+engine where the corpus lives on GitHub) and produced the TENTH
+execution: **Q12, Samy Kamkar**, forged as seam-hunter v1.0.0 — the
+trust-seam composition organ, the first bundle born with its A21
+full-spectrum profile in the birth commit — and the queue's first
+DECLINED retirement: **Q14, Robert Tappan Morris**, retired with
+reasons kept (the G2 empty set: the worm's method lives in
+third-party analyses, never in the figure's own words). The
 retirement records below are the template every future retirement
 follows.
 
@@ -47,7 +56,9 @@ follows.
 
 | # | Candidate | Score | Forge target | The honest gate |
 | - | --------- | ----- | ------------ | --------------- |
-| — | (no scored candidates standing — the wave-two nominations below await the reading ladder before any score is claimed) | | | |
+| Q10 | Bruce Schneier | 9/10 | the threat-model / risk-economics organ (the attack-tree craft — unclaimed ground) | the census classes verified this screening (the essay archive free online since 1998, the 1999 attack-trees essay, fifteen-plus books, the testimony record); the Secrets and Lies preface self-correction is the scar-class anchor; the full ladder run is owed before any forge |
+| Q11 | Kevin Poulsen | 8/10 | the records-and-correlation organ (the OSINT ledger craft — unclaimed ground) | the method record is DEMONSTRATED in the journalism (the 2006 MySpace records-match, multi-sourced via the CJR, NPR, and Wired records) more than stated as doctrine — the explicitness axis scored 1 with the census attached; Kingpin and the case record complete the pillars |
+| Q13 | Peiter Zatko (Mudge) | 8/10 | the disclosure-statesman / security-organization organ (unclaimed ground) | the 1998 Senate testimony and the 2022 whistleblower complaint are primary, public, and method-explicit; corpus volume scored 1 (moderate) with the census attached |
 
 ## Q1 — Dan Kaminsky — RETIRED, assimilated as protocol-forensics
 
@@ -573,21 +584,90 @@ index row, the README counts, and the lineage-graph regen — the
 same queue that carries the pending aof-hunter/token-sniper wiring
 from the prior session.
 
-## The wave-two nominations — pending the reading ladder (not yet scored)
+## Q12 — Samy Kamkar — RETIRED, assimilated as seam-hunter
 
-The operator's directive names further famous public figures of
-cyber history. They are recorded here as NOMINATIONS ONLY: the G1-G6
-reading ladder has not run for any of them, no M1 score is claimed,
-and nothing here is a census — the artifact classes listed are what
-the search pass identified as existing, pending full reading.
+**Score at retirement: 9/10 (corpus 2, explicitness 2, verifiability
+2, non-overlap 1, psych yield 2). Reason: executed end-to-end.** The
+screening ran the ladder over the GitHub-native corpus — the queue's
+first census with the platform plugin as the G1/G2 engine. G1
+enumerated the 43-repository record (2010-2024, the flagship method
+surfaces named per project with the two-decade arc on the dates);
+G2 read the load-bearing artifacts in full: the sa.my worm write-up
+(the figure's own hour-by-hour account of the 2005 release — the
+motive, the fear arc, the abort failure, and the evening vow, all in
+his own words) and the PoisonTap README (the cascading-trust framing,
+the bypass-with-reason table, the Securing-Against section, the Matt
+Austin credit line). G4 argued the overlap against four neighbors and
+won the ground between them: signal-smith owns one medium's grammar,
+probe-smith owns the deep teardown of one target, threshold-hunter
+owns physical entry, chain-architect owns the web kill chain — the
+cross-layer TRUST SEAM, hunted by composing cheap consumer
+primitives, was unclaimed. G5's patterns cleared the three-artifact
+floor (the seam model, the priced primitive, the demo standard —
+each across a decade of independent artifacts). The psych-read ran
+under the A21 contract: the Scars ledger S1-S5 anchors in the
+figure's own write-up and the public case record (the unmodeled
+exponent, the abort that touched the wrong object, the fear-priced
+authorization, the fame motive in his own words, the conviction's
+cost floor), the Pivot table T1-T4 documents the vow-to-research arc
+(2005's evening vow, the served terms, the 2008 lifting, the motive
+re-channeled into the demo-and-disclosure craft), and every D-line
+cites the sa.my self-disclosure or the documented behavioral arc.
+The organ lives at skills/seam-hunter/ — born with the A16 method
+layer (W1-W10: the 2005 floors and the research-era floors), the A17
+runtime with the A18 opening ladder, AND the A21 full-spectrum
+profile in the birth commit (references/full-spectrum-kamkar.md, the
+first birth-commit full-spectrum profile after the Mitnick
+retrofit), wired as the registry's thirty-fifth entry (tier
+6-legend), locked by test_full_spectrum_birth_profile. Retirement
+keeps this record: the first plugin-driven census and the wave-two
+directive's first solo execution.
 
-| Candidate | The territory the record suggests | Artifact classes identified (unread) |
-| --------- | --------------------------------- | ------------------------------------ |
-| Bruce Schneier | the security epistemologist — attack trees, risk economics, the psychology of security; the "security is a process, not a product" corpus | books (Applied Cryptography through A Hacker's Mind), the schneier.com essay archive, congressional testimony |
-| Kevin Poulsen | the dark-past-to-journalist arc — the KIIS-FM caper, the prison years, the Wired investigation era, the Kingpin authorship; the records-and-correlation craft | the Wikipedia record, the Computer History Museum profile, the Kingpin book, the Daily Beast archive |
-| Samy Kamkar | the attack-chain creative — the MySpace worm era, poisonTap, rollJam; small primitives composed into spread | samy.pl project corpus, conference talk records, press archive |
-| Peiter Zatko (Mudge) | the L0pht-to-DARPA-to-whistleblower arc — L0phtCrack, the 1998 Congress testimony, the SEC complaint | the L0pht record, testimony transcripts, the whistleblower complaint, interviews |
-| Robert Tappan Morris | the cautionary lineage — the 1988 worm as the grandmother of unbounded automation; the CFAA-first conviction; the professor turn | the worm record, court record, the MIT record |
+## Q14 — Robert Tappan Morris — RETIRED, declined with reasons kept
+
+**Score at screening: 4/10 (corpus 1, explicitness 0, verifiability
+2, non-overlap 1, psych yield 0). Reason: the method surface lives in
+third-party analyses, not the figure's own words.** The ladder ran
+and the verdict belongs to the census. G1 found the artifact classes
+(the worm source, archived publicly; the 1988-89 case record — three
+years probation, 400 hours community service, the $10,050 fine, the
+first CFAA conviction, verified multi-source; the MIT professor
+record), but G2 found ZERO load-bearing artifacts in the figure's
+own words: the worm's craft is documented by Spafford's and
+Eichin-Rochlis's analyses (excellent, third-party), and the figure
+has not put the method on the record himself in the decades since.
+The explicitness axis scores 0 with the census attached — a deep
+event whose method never surfaces in the figure's own words retires
+at exactly this axis (the ranking rationale's named failure mode,
+now executed once on record). The D-floor fails for the same reason:
+no self-disclosure exists to cite, and press-class inner-life claims
+are never admissible. The cautionary value is real and is NOT
+discarded: the unbounded-automation lesson — a self-propagating
+program without a scale model or an owned abort surface — already
+ships in the stack as the S1/S2 scar rows of the seam-hunter profile
+and the killswitch-hunter abort-surface census. The worm's lesson
+ships without the worm's author. A declined candidate with reasons is
+knowledge: the G2-empty verdict is the template for every
+fame-class nomination to come.
+
+## The wave-two screening record (the reading ladder, run over all five)
+
+The operator's second-wave directive named five famous public
+figures. The screening ran the ladder's artifact-class pass over each
+nomination — the platform plugin as the census engine where the
+corpus lives on GitHub, the search pass where it lives on the open
+web — and the M1 scores are stated per axis with the census rows.
+Two records retired above (Q12 executed, Q14 declined); the three
+standing candidates keep their rows in the running table. The census
+rows, on the record:
+
+| Candidate | G1 artifact classes found | G2 load-bearing, own words | G3 correction record | The verdict |
+| --------- | ------------------------- | -------------------------- | -------------------- | ----------- |
+| Bruce Schneier | the schneier.com essay archive (free, 1998-present), the Crypto-Gram newsletter, fifteen-plus books, the 1999 attack-trees essay, congressional testimony | the essays and books ARE the method surface — explicitness 2 | the Secrets and Lies preface's stated self-correction about Applied Cryptography's premise (on his own site, read-level verified) | 9/10 — nominatable; the threat-model organ is unclaimed ground; the full ladder run owed before the forge |
+| Kevin Poulsen | the Wired investigation archive, Kingpin, the case record, the Computer History Museum profile | the method surfaces in interviews and the journalism's own how-accounts (the 2006 MySpace FOIA-and-code match) — demonstrated more than systematized: explicitness 1 | the hacker-to-journalist arc is itself the documented correction record | 8/10 — nominatable at the floor; the records-correlation organ is unclaimed ground |
+| Samy Kamkar | the samyk repository corpus (43 repos, 2010-2024), samy.pl write-ups, the talk record, the case record | the sa.my write-up and the project READMEs carry the method in his own words — explicitness 2 | the same-day postmortem and the vow, on his own record | RETIRED — executed as seam-hunter (Q12 record above) |
+| Peiter Zatko (Mudge) | the 1998 Senate testimony transcript, L0phtCrack, the 2022 whistleblower complaint, the interview record | the testimony and the complaint are method-explicit primary artifacts — explicitness 2 | the L0pht retrospectives carry the documented reassessments | 8/10 — nominatable; corpus volume 1 stated on the row |
+| Robert Tappan Morris | the worm source (archived), the court record, the MIT record | ZERO — the craft lives in Spafford's and Eichin-Rochlis's third-party analyses | no self-correction record exists to cite | RETIRED — declined with reasons kept (Q14 record above) |
 
 The discipline stands: a nomination retires into an organ only
 through the ladder, the census, the psych-read, and the gates — and
