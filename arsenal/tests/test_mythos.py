@@ -228,10 +228,11 @@ class TestMythosCharter(unittest.TestCase):
 
     def test_tier_registry_lists_all_organs(self):
         tiers = self.charter["tiers"]
-        self.assertEqual(sum(len(v) for v in tiers.values()), 52)
+        self.assertEqual(sum(len(v) for v in tiers.values()), 53)
         self.assertEqual(
             tiers["0-engine"],
             {"glm-self-model": True, "token-sniper": True,
+             "token-thrift": True,
              "mythos-cortex": True, "mythos-meta-brain": True})
         self.assertEqual(tiers["0-master"], {"skill-mythos": True})
         self.assertEqual(sorted(tiers["7-forge"]),
@@ -281,7 +282,7 @@ class TestMythosCharter(unittest.TestCase):
         activation clauses, so EVERY bundle now answers when it fires."""
         from arsenal import server  # local: keeps import order visible
         rows = {r["name"]: r for r in server.list_skills()}
-        self.assertEqual(len(rows), 56)
+        self.assertEqual(len(rows), 57)
         for name, row in rows.items():
             self.assertIn("triggers", row, name)
             self.assertLessEqual(len(row["triggers"]), 240, name)
@@ -337,7 +338,7 @@ class TestMythosCharter(unittest.TestCase):
                 "references/description-depth.md, the frontmatter is the "
                 "routing surface" % (entry, len(desc)))
             worst.append((len(desc), entry))
-        self.assertEqual(len(worst), 56)
+        self.assertEqual(len(worst), 57)
         worst.sort(reverse=True)
         # and the carried depth is not silently deleted: every bundle
         # that was restructured keeps its carryover in
@@ -601,6 +602,39 @@ class TestMythosCortex(unittest.TestCase):
                           "the correlation-hunter census lost its %s "
                           "ledger section" % anchor)
 
+
+    def test_token_thrift_doctrine_lock(self):
+        """The session-level allocation discipline ships complete and
+        stays complete: the four budgets, the allocation law's
+        instrument table, the procedure's phase-boundary pass, and the
+        hard rules — including the resume-from-state law and the
+        routing-budget cap that the authoring wave enforced fleet-wide.
+        The organ is the engine-layer complement to token-sniper
+        (allocation decides WHICH reads pay; sniping decides HOW each
+        read pays) — the lock keeps the boundary stated on both
+        sides."""
+        skill = self._read("skills", "token-thrift", "SKILL.md")
+        for anchor in ("The routing tax", "load-when", "resume",
+                       "routing-budget.md", "session-economy.md",
+                       "context-window-immune",
+                       "The window is the engagement's memory",
+                       "Falsifiers"):
+            self.assertIn(anchor, skill,
+                          "the token-thrift doctrine lost its %s anchor"
+                          % anchor)
+        routing = self._read("skills", "token-thrift",
+                             "references", "routing-budget.md")
+        for anchor in ("20 KiB", "1024", "trigger", "carryover"):
+            self.assertIn(anchor, routing,
+                          "the routing-budget module lost its %s anchor"
+                          % anchor)
+        economy = self._read("skills", "token-thrift",
+                             "references", "session-economy.md")
+        for anchor in ("The resume discipline", "The load ledger",
+                       "The pressure protocol", "The batch discipline"):
+            self.assertIn(anchor, economy,
+                          "the session-economy module lost its %s anchor"
+                          % anchor)
 
     def test_full_spectrum_birth_profile_zatko(self):
         """A21's fifth BIRTH-commit full-spectrum profile:

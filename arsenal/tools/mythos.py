@@ -41,8 +41,8 @@ MODULE_VERSION = "1.26.0"
 SPINE = "mythos-bug-hunter"
 
 TIERS = {
-    "0-engine": ["glm-self-model", "token-sniper", "mythos-cortex",
-                "mythos-meta-brain"],
+    "0-engine": ["glm-self-model", "token-sniper", "token-thrift",
+                "mythos-cortex", "mythos-meta-brain"],
     "0-master": [MODULE],
     "1-recon-mapping": ["surface-cartographer", "subdomain-hunter",
                         "content-discovery", "js-recon", "api-surface-mapper"],
