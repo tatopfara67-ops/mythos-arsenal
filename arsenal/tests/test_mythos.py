@@ -228,12 +228,13 @@ class TestMythosCharter(unittest.TestCase):
 
     def test_tier_registry_lists_all_organs(self):
         tiers = self.charter["tiers"]
-        self.assertEqual(sum(len(v) for v in tiers.values()), 53)
+        self.assertEqual(sum(len(v) for v in tiers.values()), 54)
         self.assertEqual(
             tiers["0-engine"],
             {"glm-self-model": True, "token-sniper": True,
              "token-thrift": True,
-             "mythos-cortex": True, "mythos-meta-brain": True})
+             "mythos-cortex": True, "mythos-meta-brain": True,
+             "council-convener": True})
         self.assertEqual(tiers["0-master"], {"skill-mythos": True})
         self.assertEqual(sorted(tiers["7-forge"]),
                          ["lineage-smith", "rival-playbook"])
@@ -282,7 +283,7 @@ class TestMythosCharter(unittest.TestCase):
         activation clauses, so EVERY bundle now answers when it fires."""
         from arsenal import server  # local: keeps import order visible
         rows = {r["name"]: r for r in server.list_skills()}
-        self.assertEqual(len(rows), 57)
+        self.assertEqual(len(rows), 58)
         for name, row in rows.items():
             self.assertIn("triggers", row, name)
             self.assertLessEqual(len(row["triggers"]), 240, name)
@@ -338,7 +339,7 @@ class TestMythosCharter(unittest.TestCase):
                 "references/description-depth.md, the frontmatter is the "
                 "routing surface" % (entry, len(desc)))
             worst.append((len(desc), entry))
-        self.assertEqual(len(worst), 57)
+        self.assertEqual(len(worst), 58)
         worst.sort(reverse=True)
         # and the carried depth is not silently deleted: every bundle
         # that was restructured keeps its carryover in
@@ -634,6 +635,46 @@ class TestMythosCortex(unittest.TestCase):
                        "The pressure protocol", "The batch discipline"):
             self.assertIn(anchor, economy,
                           "the session-economy module lost its %s anchor"
+                          % anchor)
+
+    def test_council_convener_doctrine_lock(self):
+        """The multi-figure convening protocol ships complete and stays
+        complete: the seat-selection law with its five standing panels,
+        the round protocol bound to the jurisdiction table, the cost
+        law that keeps the panel a designated instrument, and the hard
+        rules — prohibition row 19 (persona voice without decision
+        logic) riding every seat. The lock keeps the boundary stated
+        on both sides: the cortex assigns WHICH mind presides over a
+        decision class; the convener governs what happens when several
+        minds sit at once — a council advises, jurisdiction
+        concludes."""
+        skill = self._read("skills", "council-convener", "SKILL.md")
+        for anchor in ("Seat-Selection Law", "Round Protocol",
+                       "Cost Law", "Hard Rules",
+                       "Seats speak method, never persona",
+                       "charter floor", "seat-matrix.md",
+                       "round-protocol.md", "Falsifiers",
+                       "silent pass", "jurisdiction",
+                       "differential triad"):
+            self.assertIn(anchor, skill,
+                          "the council-convener doctrine lost its %s "
+                          "anchor" % anchor)
+        matrix = self._read("skills", "council-convener",
+                            "references", "seat-matrix.md")
+        for anchor in ("campaign plan review", "threat model audit",
+                       "finding challenge", "disclosure calculus",
+                       "incident postmortem", "contribution contract",
+                       "Composition edge cases"):
+            self.assertIn(anchor, matrix,
+                          "the seat matrix lost its %s anchor" % anchor)
+        protocol = self._read("skills", "council-convener",
+                              "references", "round-protocol.md")
+        for anchor in ("convening note", "METHOD-CITED", "SILENT-PASS",
+                       "OUT-OF-SCOPE", "CHALLENGE", "anti-patterns",
+                       "Persona drift", "Consensus laundering",
+                       "COUNCIL", "COST"):
+            self.assertIn(anchor, protocol,
+                          "the round protocol lost its %s anchor"
                           % anchor)
 
     def test_full_spectrum_birth_profile_zatko(self):

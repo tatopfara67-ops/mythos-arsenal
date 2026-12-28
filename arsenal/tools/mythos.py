@@ -42,7 +42,8 @@ SPINE = "mythos-bug-hunter"
 
 TIERS = {
     "0-engine": ["glm-self-model", "token-sniper", "token-thrift",
-                "mythos-cortex", "mythos-meta-brain"],
+                "mythos-cortex", "mythos-meta-brain",
+                "council-convener"],
     "0-master": [MODULE],
     "1-recon-mapping": ["surface-cartographer", "subdomain-hunter",
                         "content-discovery", "js-recon", "api-surface-mapper"],

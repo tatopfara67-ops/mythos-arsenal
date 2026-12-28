@@ -1,6 +1,6 @@
 ---
 name: skill-mythos
-version: 1.30.0
+version: 1.31.0
 type: ai-skill
 architecture: package
 description: >-
@@ -20,7 +20,7 @@ metadata:
   requires: mythos-arsenal MCP server (arsenal/server.py); mythos-bug-hunter spine v4.3+
 ---
 
-# skill-mythos v1.30.0 — The Master Charter
+# skill-mythos v1.31.0 — The Master Charter
 
 ## 0. What This Skill Is — and Is Not
 
@@ -175,7 +175,7 @@ the load-when table covers every installed organ). Tier summary:
 | Tier | Organs |
 | --- | --- |
 | Spine | mythos-bug-hunter (separate bundle) — the discipline layer: R0-R7 canon, ledger, hypothesis grammar, mechanized closure gates, the Jason Haddix lineage layer |
-| 0 engine | glm-self-model · token-sniper · token-thrift · mythos-cortex · mythos-meta-brain |
+| 0 engine | glm-self-model · token-sniper · token-thrift · mythos-cortex · mythos-meta-brain · council-convener |
 | 0 master | skill-mythos (this bundle) — activation: charter, autonomy protocol, execution doctrine, quality gates |
 | 1 recon & mapping | surface-cartographer · subdomain-hunter · content-discovery · js-recon · api-surface-mapper · ghost-crawler · aas-catalog |
 | 2 access & logic | auth-boundary-mapper · business-logic-hunter · oauth-flow-auditor · cloud-config-auditor |
