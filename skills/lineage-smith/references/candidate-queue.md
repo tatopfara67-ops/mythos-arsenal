@@ -59,6 +59,8 @@ follows.
 | Q10 | Bruce Schneier | 9/10 | ~~the threat-model / risk-economics organ (the attack-tree craft — unclaimed ground)~~ | RETIRED — executed as threat-cartographer (the Q10 record below) |
 | Q11 | Kevin Poulsen | 8/10 | ~~the records-and-correlation organ (the OSINT ledger craft — unclaimed ground)~~ | RETIRED — executed as correlation-hunter (the Q11 record below) |
 | Q13 | Peiter Zatko (Mudge) | 8/10 | ~~the disclosure-statesman / security-organization organ (unclaimed ground)~~ | RETIRED — executed as disclosure-steward (the Q13 record below) |
+| Q15 | Mathy Vanhoef | 9/10 | ~~the wireless-intrusion organ (the CEH matrix's first hollow)~~ | RETIRED — executed as wireless-lineage (the Q15 record below) |
+| Q16 | Lenny Zeltser | 8/10 | ~~the malware reverse-engineering organ (the CEH matrix's fifth hollow)~~ | RETIRED — executed as malware-re-lineage (the Q16 record below) |
 
 ## Q1 — Dan Kaminsky — RETIRED, assimilated as protocol-forensics
 
@@ -822,3 +824,40 @@ a declined nomination retires WITH its reasons kept.
    retirement (a declined candidate with reasons is knowledge).
 3. The queue never claims assimilation. The registry does that, and
    only after M6's gates are green.
+
+
+## Q15 — Mathy Vanhoef — RETIRED, assimilated as wireless-lineage
+
+**Score at retirement: 9/10. Reason: executed end-to-end.** The
+nomination came from the CEH surpass map's own hollows list (§5.1
+wireless intrusion), not from enthusiasm: the hollow named its queue
+row, and the row named its gate — the complete public corpus of a named
+figure. The census read the KRACK paper (CCS 2017) with its disclosure
+site in full, the 2018 follow-up (Release the Kraken, CCS 2018) with its
+patch-audit record, and the FragAttacks paper (USENIX Security 2021)
+with its disclosure site. Three artifacts, one consistent method: the
+protocol state machine is the attack surface, the counter is the target
+rather than the cipher, the standard's design flaws are separated from
+the vendor's implementation flaws, and the tool ships with the finding.
+The organ shipped born with its method layer (W1–W6) and its operator
+protocol (B1–B5); its sources ledger records what was bounded (the WAC4
+slides, the Black Hat handout) and what was NOT read (the Dragonblood
+WPA3 class, 2019 — a queued upgrade, never a claimed capability). The
+hollow is closed at the measured size of the reading.
+
+## Q16 — Lenny Zeltser — RETIRED, assimilated as malware-re-lineage
+
+**Score at retirement: 8/10. Reason: executed end-to-end.** The
+nomination came from the same hollows list (§5.5 deep malware reverse
+engineering). The census read the public record in full: REMnux's site
+and documentation (the toolkit the figure created, its tool categories),
+the lab-design write-up (the sample must interact with simulated
+services so its behavior can be observed while the environment isolates
+it), the free Introduction to Malware Analysis webcast and paper, and
+the public learning-path essay. The method that repeats across the
+record is the discipline the organ ships: contain before contact, build
+the observation lab before execution, triage behavior before code, map
+each tool to its question, separate observation from labeled inference,
+and write the assessment so another analyst can redo it. The paid FOR610
+course materials were NOT read and nothing in the organ rests on them —
+the sources ledger says so, which is what keeps the assimilation honest.

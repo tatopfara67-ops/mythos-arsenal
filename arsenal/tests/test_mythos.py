@@ -228,7 +228,7 @@ class TestMythosCharter(unittest.TestCase):
 
     def test_tier_registry_lists_all_organs(self):
         tiers = self.charter["tiers"]
-        self.assertEqual(sum(len(v) for v in tiers.values()), 56)
+        self.assertEqual(sum(len(v) for v in tiers.values()), 58)
         self.assertEqual(
             tiers["0-engine"],
             {"glm-self-model": True, "token-sniper": True,
@@ -240,11 +240,13 @@ class TestMythosCharter(unittest.TestCase):
                          ["lineage-smith", "rival-playbook"])
         self.assertEqual(sorted(tiers["4-incident"]),
                          ["adversary-tracker", "aof-hunter",
-                          "killswitch-hunter", "php2shell-forensics"])
+                          "killswitch-hunter", "malware-re-lineage",
+                          "php2shell-forensics"])
         self.assertEqual(sorted(tiers["3-deep-technical"]), [
             "cache-playbook", "cloud-config-auditor", "injection-lab",
             "mobile-hunter", "prototype-playbook", "quantum-horizon",
-            "ssrf-playbook", "supply-chain-hunter", "xss-playbook"])
+            "ssrf-playbook", "supply-chain-hunter", "wireless-lineage",
+            "xss-playbook"])
         self.assertEqual(sorted(tiers["5-craft"]), [
             "compliance-cartographer", "feedback-fuzzer", "harness-smith",
             "interior-cartographer",
@@ -284,7 +286,7 @@ class TestMythosCharter(unittest.TestCase):
         activation clauses, so EVERY bundle now answers when it fires."""
         from arsenal import server  # local: keeps import order visible
         rows = {r["name"]: r for r in server.list_skills()}
-        self.assertEqual(len(rows), 60)
+        self.assertEqual(len(rows), 62)
         for name, row in rows.items():
             self.assertIn("triggers", row, name)
             self.assertLessEqual(len(row["triggers"]), 240, name)
@@ -340,7 +342,7 @@ class TestMythosCharter(unittest.TestCase):
                 "references/description-depth.md, the frontmatter is the "
                 "routing surface" % (entry, len(desc)))
             worst.append((len(desc), entry))
-        self.assertEqual(len(worst), 60)
+        self.assertEqual(len(worst), 62)
         worst.sort(reverse=True)
         # and the carried depth is not silently deleted: every bundle
         # that was restructured keeps its carryover in
@@ -710,9 +712,9 @@ class TestMythosCortex(unittest.TestCase):
 
 
 class TestMythosLineages(unittest.TestCase):
-    def test_registry_lists_thirty_eight_lineages_all_installed(self):
+    def test_registry_lists_all_lineages_and_installs_them(self):
         registry = _mythos.mythos_lineages()
-        self.assertEqual(registry["count"], 38)
+        self.assertEqual(registry["count"], 40)
         by_organ = {e["organ"]: e for e in registry["lineages"]}
         for organ in ("adversary-tracker", "scan-economist", "module-smith",
                       "pipeline-smith", "feedback-fuzzer",

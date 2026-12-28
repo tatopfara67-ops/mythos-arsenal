@@ -35,7 +35,7 @@ here (A2 applied to the stack's own self-description).
 | Web server hacking | web server misconfiguration classes | content-discovery, cloud-config-auditor, ghost-crawler (index misconfigs), php2shell-forensics (the viral class) | calibrated walks where every hit means something; origin and delegation signatures (the S3/CDN class); event-driven forensics for viral flaw classes |
 | Web application hacking | the OWASP survey | the tier 1–3 web stack: injection-lab, xss-playbook, ssrf-playbook, business-logic-hunter, auth-boundary-mapper, api-surface-mapper, prototype-playbook, cache-playbook, deep-teardown, js-recon | differential oracles; context-driven XSS with the mXSS layer; IDOR as identifier grammar (Rosen); workflow abuse with race rate-floors; corpus-law payloads, never hand-crafted prose |
 | SQL injection | injection labs and tooling | injection-lab (oracle-driven; sqlmap as oracle only), the variant sweep | extraction as measured rates; variant dimensions (D7) instead of louder repeats; a confirmed bug swept repo-wide by syntax-tree signature |
-| Wireless network hacking | Wi-Fi attack classes | probe-smith (radios opened by promiscuity first), threshold-hunter (the physical boundary) | hollow — see §5.1 |
+| Wireless network hacking | Wi-Fi attack classes | wireless-lineage (the Vanhoef lineage: the radio state machine as the surface, KRACK and FragAttacks as the two flaw classes), probe-smith (radios opened by promiscuity first), threshold-hunter (the physical boundary) | the frame-exchange state machine hunted as a replayable object; design flaws separated from implementation flaws; reproduction on owned equipment as the entry gate to any claim |
 | Mobile platform hacking | mobile platform survey | mobile-hunter (the Miller lineage, with Mulliner) | the shipped binary is a confession; store review is a hypothesis; findings land at the API boundary; the teardown ladder before any network flow |
 | IoT hacking | IoT attack survey | probe-smith (hardware teardown, priced rigs, the lock-bypass ladder), threshold-hunter (OR-logic privilege leakage, the egress reversal) | the probeable interface as ground truth; entry ladders priced rung by rung; detection as the deliverable (Resist/Recognize/React) |
 | Cloud computing | service models and misconfiguration basics | cloud-config-auditor (checks-as-code: stable IDs, CIS citation, drift re-verification), supply-chain-hunter, aof-hunter's cloud identity chain, trust-graph-hunter's directory interior | registry-scope seams; the slopsquatting census; the machine-speed cloud identity chain; the KRBTGT double-reset arithmetic and the eight-source rights census |
@@ -84,14 +84,20 @@ next.
 ## 5. The honest hollows
 
 A professional knows his hollows (rival-playbook's doctrine, turned
-inward). Five, each with today's partial coverage and its queue row:
+inward). Five were named at the last grading; two have since closed by
+execution, and the closure is recorded here rather than quietly
+deleted — a map that forgets its own hollows cannot be audited:
 
-1. **Wireless intrusion** — WPA2/WPA3 attack classes, rogue APs, RF
-   reconnaissance as a hunting discipline. Partial: probe-smith's
-   radio-promiscuity rung, threshold-hunter's physical boundary.
-   Queue: a wireless-lineage organ is a lineage-smith candidate —
-   nomination requires the complete public corpus of a named figure;
-   the forge decides, not enthusiasm.
+1. **Wireless intrusion** — CLOSED 2026-12-28 by execution:
+   wireless-lineage v1.0.0 (the Mathy Vanhoef lineage — the KRACK class,
+   its 2018 patch-audit follow-up, and the FragAttacks class). The
+   partial coverage that preceded it (probe-smith's radio-promiscuity
+   rung, threshold-hunter's physical boundary) is now the organ's
+   W1 census rung and operator boundary rather than the whole of the
+   stack's wireless story. What remains open inside the closed hollow:
+   the WPA3 handshake-downgrade class was not read in full for this
+   distillation (the organ's sources ledger says so), so it is a
+   queued upgrade, not a claimed capability.
 2. **Network credential capture as dedicated craft** — the sniffing
    domain beyond packet translation. Partial: packet-orchestrator
    translates manual traces; adversary-tracker reads beacons. Queue:
@@ -104,9 +110,16 @@ inward). Five, each with today's partial coverage and its queue row:
    readiness (quantum-horizon) and finds misuse as code defects
    (mythos-code-audit); it does not break primitives. That is
    research work, priced accordingly.
-5. **Deep malware reverse engineering** — partial: php2shell-forensics
-   covers the viral PHP class, event-driven. Queue: a general RE organ
-   is a lineage-smith candidate.
+5. **Deep malware reverse engineering** — CLOSED 2026-12-28 by
+   execution: malware-re-lineage v1.0.0 (the Lenny Zeltser lineage —
+   REMnux, the free Introduction to Malware Analysis record, the
+   lab-design write-up). The discipline is containment-first and
+   behavior-first: the observation lab before execution, triage before
+   disassembly, observation separated from labeled inference. What
+   remains open inside the closed hollow: full disassembly and
+   unpacking beyond the triage order stay priced as research, and the
+   organ's own field row is still empty until a real specimen is
+   assessed under it.
 
 The queue rows live in lineage-smith's candidate queue (its census
 artifact rows, G1–G6); hollows close by execution and every closure

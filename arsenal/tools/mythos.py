@@ -52,9 +52,11 @@ TIERS = {
     "3-deep-technical": ["injection-lab", "ssrf-playbook", "xss-playbook",
                          "cloud-config-auditor", "mobile-hunter",
                          "cache-playbook", "prototype-playbook",
-                         "supply-chain-hunter", "quantum-horizon"],
+                         "supply-chain-hunter", "quantum-horizon",
+                         "wireless-lineage"],
     "4-incident": ["adversary-tracker", "aof-hunter",
-                   "killswitch-hunter", "php2shell-forensics"],
+                   "killswitch-hunter", "php2shell-forensics",
+                   "malware-re-lineage"],
     "5-craft": ["scan-economist", "module-smith", "pipeline-smith",
                 "feedback-fuzzer", "template-scanner",
                 "packet-orchestrator", "protocol-forensics",
@@ -1252,6 +1254,65 @@ LINEAGES = [
                    "objection record); skills/disclosure-steward/"
                    "references/sources.md",
         "correction": None,
+    },
+    {
+        "organ": "wireless-lineage",
+        "figure": "Mathy Vanhoef (imec-DistriNet, KU Leuven; with Frank "
+                  "Piessens on the KRACK papers)",
+        "distillation": "the radio state machine is the attack surface: "
+                        "census the air passively, model every 802.11 "
+                        "frame exchange as a state machine an adversary can "
+                        "force a victim back into (key reinstallation: a "
+                        "legal transition re-entered, nonce and replay "
+                        "counter reset), attack the counter rather than the "
+                        "cipher, separate the standard's design flaws from "
+                        "the vendor's implementation flaws (different fixes, "
+                        "different disclosure paths), reproduce only on "
+                        "owned equipment, publish the tool with the finding, "
+                        "and ship the monitor-mode detection with the report",
+        "sources": "Key Reinstallation Attacks: Forcing Nonce Reuse in "
+                   "WPA2 (ACM CCS 2017, papers.mathyvanhoef.com/ccs2017.pdf "
+                   "+ krackattacks.com); Release the Kraken: New KRACKs in "
+                   "the 802.11 Standard (ACM CCS 2018, "
+                   "krackattacks.com/followup.html); Fragment and Forge: "
+                   "Breaking Wi-Fi Through Frame Fragmentation and "
+                   "Aggregation (USENIX Security 2021, "
+                   "usenix.org/system/files/sec21-vanhoef.pdf + "
+                   "fragattacks.com); skills/wireless-lineage/references/"
+                   "sources.md",
+        "correction": "the Dragonblood-class WPA3 findings (2019) are known "
+                      "to exist but were NOT read in full for this "
+                      "distillation, so no rule here rests on them — the "
+                      "organ says so in its own sources ledger",
+    },
+    {
+        "organ": "malware-re-lineage",
+        "figure": "Lenny Zeltser (creator of the REMnux malware analysis "
+                  "toolkit; the free Introduction to Malware Analysis "
+                  "webcast and paper)",
+        "distillation": "behavior first, assembly later: contain the "
+                        "specimen before touching it (hash and acquisition "
+                        "record first), build the observation lab before "
+                        "execution (simulated services that answer where the "
+                        "real internet would, isolated network, revertible "
+                        "snapshot), triage what the specimen DOES before "
+                        "reading what its code SAYS, map each tool to the "
+                        "question it answers (static / dynamic / memory / "
+                        "document), separate observation from labeled "
+                        "inference, and write the assessment so another "
+                        "analyst can redo it — with the untested remainder "
+                        "named",
+        "sources": "REMnux: A Linux Toolkit for Malware Analysis "
+                   "(remnux.org, docs.remnux.org); Designing a Malware "
+                   "Analysis Lab With REMnux (zeltser.com and the SANS "
+                   "blog); Introduction to Malware Analysis (the free "
+                   "recorded webcast and the introduction paper, "
+                   "zeltser.com); How You Can Start Learning Malware "
+                   "Analysis (zeltser.com); skills/malware-re-lineage/"
+                   "references/sources.md",
+        "correction": "the paid SANS FOR610 course materials exist and were "
+                      "NOT read for this distillation; nothing in this organ "
+                      "rests on them",
     },
 ]
 
