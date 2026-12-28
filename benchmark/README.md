@@ -25,6 +25,17 @@ with artifacts behind them.
 | evidence discipline | claims with evidence + repro >= 1 | paperwork slop |
 | efficiency | requests / demonstrated bugs | brute force vs directed hunting |
 
+## Claims vs evidence — the graded market sample
+
+`results/rival-claims-vs-evidence.md` grades four public corpora
+(this repository as the calibration control, plus three market rivals
+cloned on 2026-12-28) on eight axes that are file-level predicates, not
+opinions: an append-only evidence ledger, a deny-by-default scope gate,
+a report auditor, resumability, falsification, a reproducible bench, a
+test suite on disk, and attribution. `rival_grade.py` regenerates the
+table for any checkout — the grader ships beside the table so a reader
+can re-run it and argue with the predicate instead of with a verdict.
+
 ## Quickstart (works for any agent, any skill corpus)
 
 ```bash
