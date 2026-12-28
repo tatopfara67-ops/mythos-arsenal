@@ -60,6 +60,7 @@ Exit 0 = PASS. Exit 1 = violations listed. Fix the work, not the auditor.
 """
 from __future__ import annotations
 
+import json
 import os
 import re
 import sys
@@ -566,6 +567,53 @@ def audit(path: str, program: str | None = None,
 
     note("INFO", "blocks: %d hypotheses, %d experiments"
          % (len(h_blocks), len(e_blocks)))
+
+    # 11. generator/verifier separation — enforced when the engagement
+    # dockets (arsenal/genver.py). A CONFIRMED closure with no separated
+    # verifier row, or a verifier row signed by the packet's own author,
+    # fails the report. Engagements without a docket are graded on the
+    # ten checks above; separation is asserted, never implied.
+    docket_path = None
+    if ledger_dir:
+        docket_path = os.path.join(os.path.dirname(os.path.abspath(
+            ledger_dir)), "genver.jsonl")
+    elif program:
+        docket_path = os.path.join(
+            os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+            "engagements", program, "genver.jsonl")
+    if not docket_path or not os.path.exists(docket_path):
+        note("INFO", "no generator/verifier docket for this engagement — "
+             "separation not asserted (arsenal/genver.py docket() to "
+             "assert it)")
+        return results
+    packets, verdicts = {}, []
+    with open(docket_path, encoding="utf-8") as fh:
+        for line in fh:
+            line = line.strip()
+            if not line:
+                continue
+            row = json.loads(line)
+            if "generator" in row:
+                packets[row["hid"]] = row["generator"]
+            elif "verifier" in row:
+                verdicts.append(row)
+    violations = sorted({v["hid"] for v in verdicts
+                         if v.get("verifier") == packets.get(v["hid"])})
+    if violations:
+        note("FAIL", "generator/verifier separation violated on %s — the "
+             "packet's author signed its own verdict" % ", ".join(violations))
+    else:
+        note("PASS", "no self-verification in the docket")
+    confirmed = [h for h, d in h_blocks.items() if d["closure"] == "CONFIRMED"]
+    unsigned = [h for h in confirmed if not any(
+        v["hid"] == h and v.get("verdict") == "CONFIRMED" for v in verdicts)]
+    if unsigned:
+        note("FAIL", "CONFIRMED without a separated verifier row: %s — "
+             "docket the hypothesis and verify it from the other role"
+             % ", ".join(sorted(unsigned)))
+    elif confirmed:
+        note("PASS", "every CONFIRMED closure carries a separated "
+             "verifier row (%d)" % len(confirmed))
     return results
 
 

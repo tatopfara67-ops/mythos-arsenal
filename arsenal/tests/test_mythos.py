@@ -228,13 +228,13 @@ class TestMythosCharter(unittest.TestCase):
 
     def test_tier_registry_lists_all_organs(self):
         tiers = self.charter["tiers"]
-        self.assertEqual(sum(len(v) for v in tiers.values()), 55)
+        self.assertEqual(sum(len(v) for v in tiers.values()), 56)
         self.assertEqual(
             tiers["0-engine"],
             {"glm-self-model": True, "token-sniper": True,
              "token-thrift": True,
              "mythos-cortex": True, "mythos-meta-brain": True,
-             "council-convener": True})
+             "council-convener": True, "mythos-orchestrator": True})
         self.assertEqual(tiers["0-master"], {"skill-mythos": True})
         self.assertEqual(sorted(tiers["7-forge"]),
                          ["lineage-smith", "rival-playbook"])
@@ -284,7 +284,7 @@ class TestMythosCharter(unittest.TestCase):
         activation clauses, so EVERY bundle now answers when it fires."""
         from arsenal import server  # local: keeps import order visible
         rows = {r["name"]: r for r in server.list_skills()}
-        self.assertEqual(len(rows), 59)
+        self.assertEqual(len(rows), 60)
         for name, row in rows.items():
             self.assertIn("triggers", row, name)
             self.assertLessEqual(len(row["triggers"]), 240, name)
@@ -340,7 +340,7 @@ class TestMythosCharter(unittest.TestCase):
                 "references/description-depth.md, the frontmatter is the "
                 "routing surface" % (entry, len(desc)))
             worst.append((len(desc), entry))
-        self.assertEqual(len(worst), 59)
+        self.assertEqual(len(worst), 60)
         worst.sort(reverse=True)
         # and the carried depth is not silently deleted: every bundle
         # that was restructured keeps its carryover in

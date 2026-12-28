@@ -68,9 +68,10 @@ except ModuleNotFoundError:  # mcp SDK 2.x reduced mcp.server.fastmcp to a
     from fastmcp import FastMCP  # noqa: E402
 
 from arsenal.scope_gate import check_target, load_scope  # noqa: E402
+from arsenal import genver as _genver  # noqa: E402
 from arsenal import hypotheses as _hyp  # noqa: E402
 from arsenal import chain_engine as _chain  # noqa: E402
-from arsenal import ledger, paths, sbb as _sbb  # noqa: E402
+from arsenal import ledger, orchestrator as _orch, paths, sbb as _sbb  # noqa: E402
 from arsenal import payload_gate as _vault  # noqa: E402
 from arsenal import proving_ground as _bench  # noqa: E402
 from arsenal.tools import arsenal_route as _route  # noqa: E402
@@ -467,6 +468,105 @@ def hypothesis_list(program: str, status: str = "") -> dict:
     return _hyp.summary(_norm_program(program), status)
 
 
+# ------------------------------------------------- generator/verifier split
+
+@mcp.tool()
+def hypothesis_docket(program: str, surface: str, obs: str, claim: str,
+                      pred: str, falsifier: str, prior: float,
+                      prior_basis: str, facts: list[str],
+                      generator: str) -> dict:
+    """GENERATOR role — register a hypothesis and seal its blind packet.
+
+    The same spine refusals as hypothesis_register apply underneath; on
+    top of them the claim is sealed into a packet carrying surface,
+    observation, claim, prediction, falsifier, prior and the cited
+    records — and NEVER the generator's reasoning (prior_basis, cue).
+    Returns the packet and its sha256, so a verifier can prove which
+    packet it judged."""
+    return _genver.docket(_norm_program(program), surface, obs, claim,
+                          pred, falsifier, prior, prior_basis, facts,
+                          generator)
+
+
+@mcp.tool()
+def hypothesis_packet(program: str, hid: str) -> dict:
+    """VERIFIER role — the blind packet for one docketed hypothesis.
+
+    Refuses a hypothesis that was never docketed: without a packet there
+    was no separation, and the verdict would be self-grading."""
+    return _genver.packet(_norm_program(program), hid)
+
+
+@mcp.tool()
+def hypothesis_verify(program: str, hid: str, verdict: str,
+                      evidence: list[str], verifier: str,
+                      note: str = "") -> dict:
+    """VERIFIER role — certify or kill a docketed hypothesis.
+
+    Refusals: an actor who authored the packet cannot verify it (role
+    separation); CONFIRMED needs BOTH legs of the differential triad
+    cited (a CONTROL/baseline record and an EXPERIMENT record) and more
+    than one record; then the spine's own closure law applies
+    (retrodiction discarded, INCONCLUSIVE needs a Park record, no
+    second closure)."""
+    return _genver.verify(_norm_program(program), hid, verdict, evidence,
+                          verifier, note)
+
+
+@mcp.tool()
+def separation_status(program: str) -> dict:
+    """The separation ledger: docketed packets, verdicts, and any verdict
+    signed by its own packet's author."""
+    return _genver.status(_norm_program(program))
+
+
+# --------------------------------------------- unified state + the runtime
+
+@mcp.tool()
+def state_save(program: str, phase: str, note: str = "",
+               organs: list[str] | None = None,
+               request_ceiling: int = 0) -> dict:
+    """Write one unified engagement-state snapshot (schema
+    mythos-engagement-state/1): phase, budget, scope digest, ledger
+    high-water, open hypotheses, the organs in play, and the resume
+    point. The ledger numbers are recomputed here — a caller cannot
+    assert them."""
+    return _orch.save(_norm_program(program), phase, note, organs,
+                      request_ceiling or None)
+
+
+@mcp.tool()
+def state_load(program: str) -> dict:
+    """Read the unified state (or {} when the engagement has none)."""
+    state = _orch.load(_norm_program(program))
+    return state if state else {}
+
+
+@mcp.tool()
+def state_resume(program: str) -> dict:
+    """The resumability payload: state, the re-verified ledger numbers, the
+    divergence verdict (the ledger is the authority, the state a cache),
+    the phase-gate verdict, and the next step the ledger supports."""
+    return _orch.resume(_norm_program(program))
+
+
+@mcp.tool()
+def orchestrate(program: str, order: str = "") -> dict:
+    """The runtime's answer to 'what do I do now': the phase contract
+    (allowed tool families, the exit gate and whether it is on record)
+    plus the divergence verdict. It executes nothing — it returns the
+    contract the organs must satisfy."""
+    return _orch.orchestrate(_norm_program(program), order)
+
+
+@mcp.tool()
+def phase_advance(program: str, note: str = "") -> dict:
+    """Gate-checked phase transition. Refuses to move past a phase whose
+    exit-gate record is not in the ledger, and writes the transition
+    itself as a CONTROL record."""
+    return _orch.advance(_norm_program(program), note)
+
+
 # --------------------------------------------------------------- passive
 
 @mcp.tool()
@@ -733,7 +833,7 @@ def main(argv=None) -> int:
     if "--selftest" in argv:
         return _selftest()
     if "--version" in argv:
-        print("mythos-arsenal 1.0.0 (37 tools; charter v1.32.0)")
+        print("mythos-arsenal 1.0.0 (46 tools; charter v1.32.0)")
         return 0
     _require_corpus()
     mcp.run()

@@ -83,17 +83,17 @@ class TestPackaging(unittest.TestCase):
             code = server.main(["--version"])
         self.assertEqual(code, 0)
         self.assertIn("mythos-arsenal", buf.getvalue())
-        self.assertIn("37 tools", buf.getvalue())
+        self.assertIn("46 tools", buf.getvalue())
         buf2 = io.StringIO()
         with redirect_stdout(buf2):
             code2 = server.main(["--selftest"])
         self.assertEqual(code2, 0)
-        self.assertIn("registered MCP tools (37)", buf2.getvalue())
+        self.assertIn("registered MCP tools (46)", buf2.getvalue())
 
     def test_missing_corpus_fails_loudly_with_the_fix(self):
         """A server installed without its corpus refuses to serve: it
         exits 2 with the message that says exactly what to set — the
-        empty-surface failure mode (37 tools that all resolve to
+        empty-surface failure mode (46 tools that all resolve to
         nothing) is the one this prevents."""
         from arsenal import server
         env = dict(os.environ)
