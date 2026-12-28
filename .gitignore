@@ -2,3 +2,8 @@
 /engagements/
 __pycache__/
 *.pyc
+
+# python packaging build artifacts (pip install -e . side effects)
+/build/
+/dist/
+/*.egg-info/

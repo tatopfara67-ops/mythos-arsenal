@@ -714,7 +714,31 @@ def _selftest() -> int:
     return 0
 
 
-if __name__ == "__main__":
-    if "--selftest" in sys.argv:
-        sys.exit(_selftest())
+def _require_corpus() -> None:
+    """The server without the skill corpus is a hand with no arm:
+    fail with the actionable message instead of an empty tool surface."""
+    skills = paths.skills_dir()
+    if not os.path.isdir(skills):
+        sys.stderr.write(
+            "the skill corpus was not found at %s\n"
+            "either run from a checkout (pip install -e . from the repo "
+            "root) or point MYTHOS_ARSENAL_ROOT at the checkout root\n"
+            % skills)
+        sys.exit(2)
+
+
+def main(argv=None) -> int:
+    """Console-script entry (mythos-arsenal): --selftest, --version, serve."""
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if "--selftest" in argv:
+        return _selftest()
+    if "--version" in argv:
+        print("mythos-arsenal 1.0.0 (37 tools; charter v1.32.0)")
+        return 0
+    _require_corpus()
     mcp.run()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

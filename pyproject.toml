@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mythos-arsenal"
+version = "1.0.0"
+description = "The MCP execution hand for the Mythos Arsenal agentic security skill corpus: 37 scope-gated tools, one append-only evidence ledger, a deny-by-default scope gate, a weapons vault with a measured refusal bench, the compliance crosswalk, and the report auditor."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "tatopfara67-ops" }]
+keywords = ["mcp", "security", "pentest", "bug-bounty", "agent", "skills"]
+classifiers = [
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+]
+dependencies = [
+    # pinned to match requirements.txt — the CI gate builds a clean
+    # environment from requirements.txt alone and this file must not
+    # drift from it (locked by test_dependencies_match_requirements)
+    "mcp>=1.2.0,<2",
+    "pyyaml>=6,<7",
+]
+
+[project.urls]
+Repository = "https://github.com/tatopfara67-ops/mythos-arsenal"
+Issues = "https://github.com/tatopfara67-ops/mythos-arsenal/issues"
+
+[project.scripts]
+mythos-arsenal = "arsenal.server:main"
+
+[tool.setuptools]
+packages = ["arsenal", "arsenal.tools"]
+
+[tool.setuptools.package-data]
+"arsenal" = ["wordlists/*.txt"]
