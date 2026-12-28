@@ -139,7 +139,7 @@ Reproduce the numbers from a fresh checkout:
 | The report gate fails fabricated citations | `python3 -m unittest arsenal.tests.test_audit_report` | `OK` |
 | Tactical organs inherit the cognitive kernel at serve time | `python3 -m unittest arsenal.tests.test_cognitive_kernel` | `OK` — get_skill appends the §10 binding block live from mythos-meta-brain, so kernel edits propagate to every organ without touching bundle files |
 | One verdict vocabulary fleet-wide | `python3 -m unittest arsenal.tests.test_cognitive_kernel` | `OK` — DISPROVEN retired (it meant FALSIFIED); closure is CONFIRMED / FALSIFIED / INCONCLUSIVE everywhere, locked against reintroduction |
-| The veritas gate speaks the canonical vocabulary | `cd veritas && python3 -m unittest discover -s tests` | `Ran 13 tests ... OK` — `falsified` canonical, legacy `disproven` chains normalized on read |
+| The veritas v0.2 suite speaks the canonical vocabulary and seals provenance | `cd veritas && python3 -m unittest discover -s tests` | `Ran 32 tests ... OK` — `falsified` canonical, legacy `disproven` normalized on read; v0.2 adds the canonical-serialization locks, the Ed25519 sign/verify roundtrips with tamper controls, the bundle refusal of invalid chains, and the curl adapter's never-fabricate-a-verdict lock — `falsified` canonical, legacy `disproven` chains normalized on read |
 | The lineage registry holds 33 sourced entries | `python3 -c "from arsenal.tools.mythos import LINEAGES; print(len(LINEAGES))"` | `33` |
 | A worked engagement ships a 550-record ledger | `wc -l examples/worked-engagement/ledger/records.md` | `550` |
 | White-box audit is calibrated on real CVEs | [worked example](skills/mythos-code-audit/example/worked-example.md) | CVE-2024-33663 / CVE-2024-33664 rediscovered |

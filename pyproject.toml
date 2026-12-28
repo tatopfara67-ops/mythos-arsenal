@@ -25,6 +25,14 @@ dependencies = [
     "pyyaml>=6,<7",
 ]
 
+[project.optional-dependencies]
+# the veritas signing layer (Ed25519 detached signatures): optional
+# on purpose — the veritas core stays stdlib-only; requirements.txt
+# (the CI authority) installs it so the signing suite runs in CI
+sign = [
+    "cryptography>=42",
+]
+
 [project.urls]
 Repository = "https://github.com/tatopfara67-ops/mythos-arsenal"
 Issues = "https://github.com/tatopfara67-ops/mythos-arsenal/issues"

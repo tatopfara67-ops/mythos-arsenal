@@ -42,16 +42,35 @@ class TestPackaging(unittest.TestCase):
 
     def test_dependencies_mirror_requirements_txt(self):
         """requirements.txt is the CI authority; pyproject mirrors it.
-        The first Actions run taught this repo the cost of unpinned
-        dependencies (mcp 2.x renamed its module and CI died) — the
-        mirror lock keeps the two surfaces from drifting apart."""
+        The rule: every hard dependency of the package is in
+        requirements.txt, and everything else requirements.txt carries
+        is mirrored as a named optional extra (signing is optional on
+        purpose — the veritas core stays stdlib-only). The first
+        Actions run taught this repo the cost of unpinned dependencies
+        (mcp 2.x renamed its module and CI died) — this lock keeps the
+        two surfaces from drifting apart."""
         reqs = []
         for line in _read("requirements.txt").splitlines():
             line = line.split("#")[0].strip()
             if line:
                 reqs.append(line)
-        self.assertEqual(sorted(self.pp["project"]["dependencies"]),
-                         sorted(reqs))
+        deps = self.pp["project"]["dependencies"]
+        extras = [spec for group in
+                  self.pp["project"]["optional-dependencies"].values()
+                  for spec in group]
+        # hard deps: exactly mirrored in requirements.txt
+        self.assertEqual(sorted(deps),
+                         sorted(r for r in reqs if r in deps))
+        for dep in deps:
+            self.assertIn(dep, reqs,
+                          "%s is a hard dependency but requirements.txt "
+                          "(the CI authority) does not install it" % dep)
+        # extras: optional, but CI still exercises them
+        for extra in extras:
+            self.assertIn(extra, reqs,
+                          "%s is an optional extra but requirements.txt "
+                          "does not install it — CI would never run it"
+                          % extra)
         joined = " ".join(reqs)
         self.assertIn("mcp>=1.2.0,<2", joined)
         self.assertIn("pyyaml>=6,<7", joined)

@@ -13,12 +13,13 @@ Each phase ships working code, tests, and a negative control. No phase is
 - [x] Negative control (`examples/hallucinated.chain.json`) — fabricated digest, missing slots, empty invariant, single run, self-refuting state_before
 - [x] Stdlib-only test suite (10 tests, zero dependencies)
 
-## v0.2 — Provenance
+## v0.2 — Provenance (done)
 
-- [ ] Canonical serialization rule (sorted keys, fixed number formatting) so signatures are byte-stable
-- [ ] Ed25519 detached signatures over the canonical chain; `veritas sign` / `veritas verify --sig`
-- [ ] Adapters: curl transcript -> chain.json; Burp XML / ZAP export -> chain.json
-- [ ] Multi-chain report bundles (one engagement, many findings, one signature)
+- [x] Canonical serialization rule (sorted keys, ASCII-escaped, no whitespace, NaN refused) so signatures are byte-stable — `mythos_veritas/canonical.py`
+- [x] Ed25519 detached signatures over the canonical chain; `veritas sign` / `veritas verify --sig` (+ `veritas keygen`) — the optional `cryptography` layer; the core stays stdlib-only and the refusal message is the contract
+- [x] Adapter: curl transcript -> chain.json (`veritas import-curl`) — verdict=suspected skeletons with computed digest seals; the adapter never fabricates a verdict
+- [x] Multi-chain report bundles (one engagement, many findings, one signature) — `veritas bundle` + bundle-aware `verify`; the envelope refuses to carry an invalid chain
+- [ ] Burp XML / ZAP export adapters — moved to v0.2.1 with reasons: the export formats vary by product version and the v0.2 contract is byte-honest parsing or nothing
 
 ## v0.3 — Replay
 

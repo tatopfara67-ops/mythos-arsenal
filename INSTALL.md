@@ -111,4 +111,8 @@ python3 -m unittest discover -s arsenal/tests
 
 3.9+ for the package; the repository's CI gates run 3.11. Dependencies
 are pinned in `requirements.txt` (the CI authority) and mirrored in
-`pyproject.toml` — a lock test keeps them identical.
+`pyproject.toml` — a lock test keeps them identical. The Ed25519
+signing layer (veritas signatures) is the optional extra:
+`pip install 'mythos-arsenal[sign]'` — the veritas core stays
+stdlib-only, and the signing module refuses with the exact install
+hint when the extra is absent.
