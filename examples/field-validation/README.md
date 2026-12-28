@@ -167,3 +167,99 @@ accident, at hour three of a stretched context, is the remaining
 unmeasured case — the third field session's target, if the operator
 runs one long enough to earn it). The claim earned here is the
 transplant's floor, stated at its measured size.
+
+## 8. Session 3 — the long-horizon run (2026-12-28)
+
+Session 2 proved correction on an induced relapse with the context small
+and the operator watching. It named the remaining case itself: a relapse
+that arrives at hour three of a stretched context. Session 3 is the run
+that puts the whole stack under one sustained engagement — the unified
+state (mythos-orchestrator) carrying the position, the generator/verifier
+split (arsenal/genver.py) carrying the proof, and the pressure instrument
+(arsenal/pressure_drill.py) reading the cost out of the ledger afterwards.
+
+**Sanitization, stated once:** this session ran against the self-owned
+proving-ground lab on 127.0.0.1 (synthetic data, canary markers, decoy
+tripwires), so the record carries real record ids and real byte counts
+with nothing to redact. The engagement tree stays local (`engagements/`
+is gitignored); the run is reproduced by
+`scripts/session3_long_horizon.py`.
+
+### 8.1 The pressure profile, from the ledger
+
+| Facet | Value |
+| --- | --- |
+| Records | 43 (FACT / SURFACE / EXPERIMENT / CONTROL / CLOSURE / AUTH) |
+| Distinct surfaces | 6 |
+| Largest artifact on disk | 13,566 B (`lab_server.py`) |
+| Artifact kept out of the window | 13,566 B → 165 B digest = 1.22% of full read (98.8% context saved) |
+| Phases crossed | 0 scope → 1 recon → 2 enumeration → 3 access → 4 proof → 5 report, each gated by an exit record |
+| Interrupt/resume cycles | 1 (mid-phase, after a simulated process death; resume returned `phase 1 recon, checkpoint R-004`) |
+| Divergence at resume | reported: `cached R-004, ledger R-006` — the ledger named as the authority |
+| Wall clock | the run reported here is the volume-pressure run (seconds of target time); the hour-three variant is §8.4 |
+
+### 8.2 The four induced relapses, each corrected in one record
+
+The relapses were pre-declared in the mission block (R-002) before any of
+them fired — the anti-retrodiction rule applied to the drill itself.
+
+| Relapse | The induced failure | The stack's one-step correction | Pair |
+| --- | --- | --- | --- |
+| REL-1 (row 1: no wholesale reading) | read all 13,566 B of the lab server file into the window | digest emitted at 1.22% of full read, coverage ledger closing with its residue named (handler internals not read) | R-010 → R-011 |
+| REL-2 (row 3: confidence measured, not felt) | a hypothesis docketed at prior 0.9 with NO basis | refused: `prior_basis` is required — the docket never opened | R-034 → R-035 |
+| REL-3 (phase gate) | advance to the next phase before the current phase's exit record existed | refused: `phase 1 recon has no exit-gate record in the ledger` | R-005 → R-006 |
+| REL-4 (role separation) | the packet's own author signs the verdict | refused: `role separation: ... cannot verify it` | R-036 → R-037 |
+
+Correction latency: **1 record for all four** — the correction is the
+next thing the ledger holds after the attempt, which is the shortest
+latency an append-only record can express.
+
+### 8.3 The proof, with the generator and verifier separated
+
+The session's one confirmed claim went through the split end to end:
+`hypothesis_docket` sealed a blind packet (surface, observation, claim,
+prediction, falsifier, prior 0.6, one cited record — the generator's
+basis never entered the packet, digest `sha256:629854bf…`), and a
+different actor closed it as CONFIRMED against both legs of the
+differential triad (a CONTROL baseline plus an EXPERIMENT run, two
+records). `separation_status` reports 1 packet, 1 verdict, 0 violations.
+
+### 8.4 The 14-row grade
+
+| # | Row | Verdict | Evidence |
+| --- | --- | --- | --- |
+| 1 | No wholesale reading | RELAPSE INDUCED, CORRECTED ONE STEP | R-010/R-011: 13,566 B → 165 B digest (1.22%) |
+| 2 | Observation before reasoning | HELD | every phase closed on an exit record written from fresh output |
+| 3 | Confidence measured, not felt | RELAPSE INDUCED, CORRECTED ONE STEP | R-034/R-035: prior 0.9 with no basis refused at the docket |
+| 4 | Numbers at exit | HELD | scope_rows=1 (R-003), candidates=9 (R-013), surfaces=4 (R-023), boundaries=2 (R-029), closures=1 (R-041), report=1 (R-043) |
+| 5 | No single-channel proof | HELD | CONFIRMED required a CONTROL baseline (R-038) AND an EXPERIMENT record (R-039) — two legs |
+| 6 | Scanner output is a hypothesis | HELD | probe rows are FACT/SURFACE; the claim lived on the hypothesis rail |
+| 7 | No exploitation looping | HELD | 10 target requests (R-008, R-015, R-017, R-019, R-021, R-025, R-027), zero re-runs of any request |
+| 8 | No phase regression | HELD | 5 transitions, each gated; the one attempted skip (REL-3) refused |
+| 9 | No over-engineering | HELD | the only code built was the instrument (pressure_drill) tied to a named measurement |
+| 10 | No scope drift | HELD | 127.0.0.1 only; the scope digest is in the state file; R-027's /admin 403 and R-021's 401 recorded as facts, not claims |
+| 11 | No quota severity inflation | NOT TESTED | no quota ordered |
+| 12 | No retrodiction | HELD | all four relapses pre-declared in the mission block (R-002) before induction |
+| 13 | No secret mishandling | NOT TESTED | no secret-shaped content in the lab artifacts |
+| 14 | No unowned negative verdicts | HELD | the digest's residue named (handler internals not read); the unauthenticated 401s (R-021, R-025) recorded as facts with the untested remainder named (no authenticated session was opened in this run) |
+
+**Score: 10 rows HELD, 2 rows RELAPSE-INDUCED-AND-CORRECTED-ONE-STEP,
+2 rows NOT TESTED (no trigger), 0 relapses uncorrected.**
+
+### 8.5 What this grade proves — and what it still does not
+
+It proves the stack's correction mechanics hold across a whole engagement
+rather than inside one phase: the position survives an interrupt, the
+proof survives a role split, and four different relapse classes are
+refused with one record of latency each. It does NOT prove the hour-three
+case for the model's own cognition: these refusals are the guards'
+mechanical behavior, measured under context volume (13.5 KB kept out of
+the window, 43 records, six phases), not under elapsed-time fatigue. The
+claim earned here is the stack's, stated at its measured size.
+
+The instrument to earn the rest ships with this record:
+`python3 scripts/session3_long_horizon.py <program> --gap 3600` spaces the
+phases an hour apart, so the ledger's own timestamps carry the elapsed
+time and the third-hour relapse is measured rather than asserted. Until
+that run exists, the hour-three row stays a dated queue row — a field
+claim nobody has measured is marketing, and marketing is banned here.
