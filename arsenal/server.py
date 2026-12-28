@@ -42,9 +42,12 @@ Tool groups:
              assimilated-lineage registry with corrections on record; A13
              prompt escalation — any operator request forged into an
              explicit doctrine order)
-  report     cvss3_score, vrt_classify                      (triage-grade
+  report     cvss3_score, vrt_classify, compliance_map        (triage-grade
              classification: CVSS 3.1 base score, Bugcrowd VRT + P-rating
-             + HackerOne crosswalk, from the shipped official taxonomy)
+             + HackerOne crosswalk, from the shipped official taxonomy; and
+             the framework crosswalk — organs and finding classes onto
+             WSTG v4.2 categories, ASVS v4.0.3 chapters, PTES phases, from
+             the version-pinned map in the compliance-cartographer bundle)
   arsenal    arsenal_route                                 (L4 CLI routing)
 """
 from __future__ import annotations
@@ -71,6 +74,7 @@ from arsenal import ledger, paths, sbb as _sbb  # noqa: E402
 from arsenal import payload_gate as _vault  # noqa: E402
 from arsenal import proving_ground as _bench  # noqa: E402
 from arsenal.tools import arsenal_route as _route  # noqa: E402
+from arsenal.tools import compliance as _compliance  # noqa: E402
 from arsenal.tools import dossier as _dossier  # noqa: E402
 from arsenal.tools import jsrecon as _jsrecon  # noqa: E402
 from arsenal.tools import mythos as _mythos  # noqa: E402
@@ -676,6 +680,21 @@ def vrt_classify(finding_class: str, authenticated: bool = False,
     return _mythos.vrt_classify(finding_class, authenticated,
                                 user_interaction, scope_changed, internal,
                                 sensitive, admin, self_only)
+
+
+@mcp.tool()
+def compliance_map(target: str, framework: str = "") -> dict:
+    """Map an organ or finding class onto the compliance framework rows
+    it covers (WSTG v4.2 categories, ASVS v4.0.3 chapters, PTES phases).
+
+    The enterprise-compliance crosswalk: `target` is an organ name
+    (e.g. auth-boundary-mapper) or a finding class in the vrt_classify
+    vocabulary (e.g. idor); `framework` optionally filters to wstg,
+    asvs, or ptes. Rows the frameworks do not carry (AI surfaces,
+    physical, dependency trust) come back as stated hollows — never
+    faked. Engine-tier organs are refused: engine cognition is not
+    engagement surface."""
+    return _compliance.compliance_map(target, framework)
 
 
 def _selftest() -> int:

@@ -59,7 +59,7 @@ TIERS = {
                 "feedback-fuzzer", "template-scanner",
                 "packet-orchestrator", "protocol-forensics",
                 "interior-cartographer", "harness-smith",
-                "opsec-discipline"],
+                "opsec-discipline", "compliance-cartographer"],
     "6-legend": ["chain-architect", "correlation-hunter",
                  "desync-hunter", "deep-teardown",
                  "disclosure-steward",
@@ -1532,6 +1532,10 @@ REPORTING_TOOLS = {
     "cvss3_score": "spec-exact CVSS v3.1 base score from a vector",
     "vrt_classify": "finding-class -> Bugcrowd VRT + P-rating + H1 "
                     "severity + CVSS template",
+    "compliance_map": "organ or finding-class -> WSTG v4.2 categories, "
+                      "ASVS v4.0.3 chapters, PTES phases, from the "
+                      "version-pinned crosswalk (hollows stated, never "
+                      "faked)",
     "mythos_lineages": "the assimilated-lineage registry: organ, figure, "
                        "distillation, sources, corrections on record",
     "auditor/audit_report.py": "PASS/FAIL gate — exit 0 or the report "

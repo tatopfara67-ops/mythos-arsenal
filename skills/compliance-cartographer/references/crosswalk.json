@@ -1,0 +1,286 @@
+{
+  "map_version": "1.0.0",
+  "mapping_scope": "category-level by design: WSTG categories, ASVS chapters, PTES phases. Sub-item citations are added per engagement from the framework texts the buyer provides; this map never invents sub-ids.",
+  "frameworks": {
+    "wstg": {
+      "name": "OWASP Web Security Testing Guide",
+      "version": "4.2",
+      "categories": {
+        "WSTG-INFO": "Information Gathering",
+        "WSTG-CONF": "Configuration and Deployment Management Testing",
+        "WSTG-IDNT": "Identity Management Testing",
+        "WSTG-ATHN": "Authentication Testing",
+        "WSTG-ATHZ": "Authorization Testing",
+        "WSTG-SESS": "Session Management Testing",
+        "WSTG-INPV": "Input Validation Testing",
+        "WSTG-ERRH": "Error Handling",
+        "WSTG-CRYP": "Cryptography",
+        "WSTG-BUSL": "Business Logic Testing",
+        "WSTG-CLNT": "Client-side Testing",
+        "WSTG-APIT": "API Testing"
+      }
+    },
+    "asvs": {
+      "name": "OWASP Application Security Verification Standard",
+      "version": "4.0.3",
+      "chapters": {
+        "V1": "Architecture, Design and Threat Modeling",
+        "V2": "Authentication",
+        "V3": "Session Management",
+        "V4": "Access Control",
+        "V5": "Validation, Sanitization and Encoding",
+        "V6": "Stored Cryptography",
+        "V7": "Errors and Logging",
+        "V8": "Data Protection",
+        "V9": "Communications",
+        "V10": "Malicious Code",
+        "V11": "Business Logic",
+        "V12": "Files and Resources",
+        "V13": "API and Web Service",
+        "V14": "Configuration"
+      }
+    },
+    "ptes": {
+      "name": "The Penetration Testing Execution Standard",
+      "version": "v7 (2013-07, the standard as published at pentest-standard.org)",
+      "phases": {
+        "intelligence-gathering": "Intelligence Gathering",
+        "threat-modeling": "Threat Modeling",
+        "vulnerability-analysis": "Vulnerability Analysis",
+        "exploitation": "Exploitation",
+        "post-exploitation": "Post Exploitation",
+        "reporting": "Reporting"
+      }
+    }
+  },
+  "engine_tier_excluded": [
+    "glm-self-model", "token-sniper", "token-thrift", "mythos-cortex",
+    "mythos-meta-brain", "council-convener",
+    "engine-tier organs are the operator's own cognition, not engagement surface; they appear in no coverage matrix"
+  ],
+  "organs": {
+    "surface-cartographer": {
+      "wstg": ["WSTG-INFO"], "asvs": [], "ptes": ["intelligence-gathering"],
+      "note": "the asset graph is the WSTG-INFO product; passive-first census"
+    },
+    "subdomain-hunter": {
+      "wstg": ["WSTG-INFO"], "asvs": [], "ptes": ["intelligence-gathering"],
+      "note": "CT-log census; passive"
+    },
+    "content-discovery": {
+      "wstg": ["WSTG-INFO"], "asvs": [], "ptes": ["intelligence-gathering"],
+      "note": "hidden-path census with a 404-baseline control"
+    },
+    "js-recon": {
+      "wstg": ["WSTG-INFO", "WSTG-CLNT"], "asvs": [], "ptes": ["intelligence-gathering"],
+      "note": "shipped client code: routes, ghosts of routes, masked secrets (V8 partial where secrets surface)"
+    },
+    "api-surface-mapper": {
+      "wstg": ["WSTG-INFO", "WSTG-APIT"], "asvs": ["V13"], "ptes": ["intelligence-gathering"],
+      "note": "spec-vs-reality; undocumented endpoints"
+    },
+    "ghost-crawler": {
+      "wstg": ["WSTG-INFO"], "asvs": [], "ptes": ["intelligence-gathering"],
+      "note": "passive indexes first, one bounded probe per candidate"
+    },
+    "aas-catalog": {
+      "wstg": ["WSTG-INFO", "WSTG-ATHN"], "asvs": ["V2"], "ptes": ["intelligence-gathering"],
+      "note": "the authentication attack-surface census"
+    },
+    "auth-boundary-mapper": {
+      "wstg": ["WSTG-ATHN", "WSTG-ATHZ"], "asvs": ["V2", "V4"], "ptes": ["vulnerability-analysis"],
+      "note": "the role-x-resource matrix from probes, not docs"
+    },
+    "oauth-flow-auditor": {
+      "wstg": ["WSTG-ATHN", "WSTG-SESS"], "asvs": ["V2", "V3"], "ptes": ["vulnerability-analysis"],
+      "note": "OAuth 2.0 / OIDC flows; RFC-cited checks with falsifiers"
+    },
+    "business-logic-hunter": {
+      "wstg": ["WSTG-BUSL"], "asvs": ["V11"], "ptes": ["vulnerability-analysis"],
+      "note": "the rules between the rules"
+    },
+    "injection-lab": {
+      "wstg": ["WSTG-INPV"], "asvs": ["V5"], "ptes": ["exploitation"],
+      "note": "interpreter behind an input; differential oracles"
+    },
+    "ssrf-playbook": {
+      "wstg": ["WSTG-INPV"], "asvs": ["V5"], "ptes": ["exploitation"],
+      "note": "server-side fetch; canary callback, one demonstration, then stop"
+    },
+    "xss-playbook": {
+      "wstg": ["WSTG-INPV", "WSTG-CLNT"], "asvs": ["V5"], "ptes": ["exploitation"],
+      "note": "context is the vulnerability; CSP recorded as fact"
+    },
+    "cloud-config-auditor": {
+      "wstg": ["WSTG-CONF"], "asvs": ["V14"], "ptes": ["vulnerability-analysis"],
+      "note": "object storage, CORS, DNS edge; the perimeter is a configuration file"
+    },
+    "mobile-hunter": {
+      "wstg": [], "asvs": [], "ptes": ["vulnerability-analysis"],
+      "note": "OWASP MASVS is the mobile home; WSTG/ASVS web rows apply only where the app serves web content — evidence-mapped only otherwise"
+    },
+    "cache-playbook": {
+      "wstg": ["WSTG-CONF"], "asvs": ["V14"], "ptes": ["exploitation"],
+      "note": "the second silent parser; deception and poisoning rows"
+    },
+    "prototype-playbook": {
+      "wstg": ["WSTG-CLNT"], "asvs": ["V5"], "ptes": ["exploitation"],
+      "note": "object-model surface: pollution, clobbering, message confusion"
+    },
+    "supply-chain-hunter": {
+      "wstg": [], "asvs": ["V10"], "ptes": ["vulnerability-analysis"],
+      "note": "dependency trust has no WSTG 4.2 row; V10 partial; read-only always"
+    },
+    "quantum-horizon": {
+      "wstg": ["WSTG-CRYP"], "asvs": ["V6", "V9"], "ptes": ["vulnerability-analysis"],
+      "note": "the cryptographic inventory priced against the sunset; census and report only"
+    },
+    "mirror-hunter": {
+      "wstg": [], "asvs": [], "ptes": ["exploitation"],
+      "note": "LLM/embedded-AI surfaces have no WSTG 4.2 or ASVS 4.0.3 row — evidence-mapped only, the honest hollow every compliance buyer must be told"
+    },
+    "threat-cartographer": {
+      "wstg": [], "asvs": ["V1"], "ptes": ["threat-modeling"],
+      "note": "the threat model with priced attack trees"
+    },
+    "seam-hunter": {
+      "wstg": ["WSTG-CONF", "WSTG-INPV"], "asvs": ["V1"], "ptes": ["exploitation"],
+      "note": "cross-layer trust seams span categories; the cascade model is the deliverable"
+    },
+    "correlation-hunter": {
+      "wstg": [], "asvs": [], "ptes": ["intelligence-gathering"],
+      "note": "public-record joins; counts ship with denominators"
+    },
+    "disclosure-steward": {
+      "wstg": [], "asvs": [], "ptes": ["reporting"],
+      "note": "systemic-finding escalation; the ladder, not the leap"
+    },
+    "chain-architect": {
+      "wstg": [], "asvs": [], "ptes": ["exploitation"],
+      "note": "the compound kill chain; per-link proofs"
+    },
+    "desync-hunter": {
+      "wstg": ["WSTG-INPV"], "asvs": ["V5"], "ptes": ["exploitation"],
+      "note": "parser-seam asymmetries; request smuggling sits category-INPV with no dedicated 4.2 sub-row"
+    },
+    "deep-teardown": {
+      "wstg": ["WSTG-CLNT"], "asvs": [], "ptes": ["vulnerability-analysis"],
+      "note": "client-artifact dissection before any network flow"
+    },
+    "signal-smith": {
+      "wstg": ["WSTG-INPV"], "asvs": ["V5"], "ptes": ["exploitation"],
+      "note": "precision payload craft; one minimal variation per seam"
+    },
+    "threshold-hunter": {
+      "wstg": [], "asvs": [], "ptes": [],
+      "note": "physical access control is outside WSTG/ASVS/PTES scope — evidence-mapped rows only, never framework rows"
+    },
+    "interior-cartographer": {
+      "wstg": [], "asvs": ["V4"], "ptes": ["post-exploitation"],
+      "note": "the local attack-surface census from a foothold"
+    },
+    "harness-smith": {
+      "wstg": [], "asvs": [], "ptes": ["vulnerability-analysis"],
+      "note": "fuzzing infrastructure; the oracle is declared before the run"
+    },
+    "probe-smith": {
+      "wstg": [], "asvs": [], "ptes": [],
+      "note": "hardware interfaces are outside web-framework scope — evidence-mapped rows only"
+    },
+    "scan-economist": {
+      "wstg": [], "asvs": [], "ptes": ["vulnerability-analysis"],
+      "note": "scan economy; liveness before depth"
+    },
+    "module-smith": {
+      "wstg": [], "asvs": [], "ptes": ["exploitation"],
+      "note": "rankable exploitation modules; access and impact proofs separate"
+    },
+    "pipeline-smith": {
+      "wstg": [], "asvs": [], "ptes": ["intelligence-gathering"],
+      "note": "recon pipelines; small tools, stdout"
+    },
+    "feedback-fuzzer": {
+      "wstg": [], "asvs": [], "ptes": ["vulnerability-analysis"],
+      "note": "novelty-bucketed search with a stopping rule"
+    },
+    "template-scanner": {
+      "wstg": [], "asvs": [], "ptes": ["vulnerability-analysis"],
+      "note": "detection as data; matchers pre-registered"
+    },
+    "packet-orchestrator": {
+      "wstg": [], "asvs": [], "ptes": ["exploitation"],
+      "note": "state-backed automation layered from a manual trace"
+    },
+    "protocol-forensics": {
+      "wstg": [], "asvs": ["V9"], "ptes": ["vulnerability-analysis"],
+      "note": "spec-vs-implementation populations; the class is the target"
+    },
+    "opsec-discipline": {
+      "wstg": [], "asvs": [], "ptes": [],
+      "note": "operator discipline rides every phase; it maps to no framework row and claims none"
+    },
+    "adversary-tracker": {
+      "wstg": [], "asvs": [], "ptes": [],
+      "note": "incident response is defender-side; outside pentest frameworks — evidence-mapped rows only"
+    },
+    "killswitch-hunter": {
+      "wstg": [], "asvs": [], "ptes": [],
+      "note": "incident interdiction is defender-side; evidence-mapped rows only"
+    },
+    "aof-hunter": {
+      "wstg": [], "asvs": [], "ptes": [],
+      "note": "agentic-offensive-framework census is defender-side; detection rows only"
+    },
+    "php2shell-forensics": {
+      "wstg": [], "asvs": [], "ptes": [],
+      "note": "live-incident forensics is defender-side; evidence-mapped rows only"
+    },
+    "lineage-smith": {
+      "wstg": [], "asvs": [], "ptes": [],
+      "note": "forge tier: corpus growth, not engagement surface — never in a matrix"
+    },
+    "rival-playbook": {
+      "wstg": [], "asvs": [], "ptes": [],
+      "note": "forge tier: corpus positioning, not engagement surface"
+    }
+  },
+  "finding_classes": {
+    "sql_injection": {"wstg": ["WSTG-INPV"], "asvs": ["V5"], "ptes": ["exploitation"]},
+    "xss_reflected": {"wstg": ["WSTG-INPV", "WSTG-CLNT"], "asvs": ["V5"], "ptes": ["exploitation"]},
+    "xss_stored": {"wstg": ["WSTG-INPV", "WSTG-CLNT"], "asvs": ["V5"], "ptes": ["exploitation"]},
+    "xssi": {"wstg": ["WSTG-CLNT"], "asvs": ["V5"], "ptes": ["exploitation"]},
+    "ai_output_xss": {"wstg": ["WSTG-CLNT"], "asvs": ["V5"], "ptes": ["exploitation"], "note": "LLM-generated output reaching a sink; the class postdates 4.2 — evidence-mapped with the nearest row named"},
+    "command_injection": {"wstg": ["WSTG-INPV"], "asvs": ["V5"], "ptes": ["exploitation"]},
+    "lfi": {"wstg": ["WSTG-INPV"], "asvs": ["V12"], "ptes": ["exploitation"]},
+    "path_traversal": {"wstg": ["WSTG-INPV"], "asvs": ["V12"], "ptes": ["exploitation"]},
+    "ssti": {"wstg": ["WSTG-INPV"], "asvs": ["V5"], "ptes": ["exploitation"]},
+    "xxe": {"wstg": ["WSTG-INPV"], "asvs": ["V12"], "ptes": ["exploitation"]},
+    "ssrf": {"wstg": ["WSTG-INPV"], "asvs": ["V5"], "ptes": ["exploitation"]},
+    "request_smuggling": {"wstg": ["WSTG-INPV"], "asvs": ["V5"], "ptes": ["exploitation"], "note": "no dedicated WSTG 4.2 sub-row; category-level only"},
+    "rce": {"wstg": ["WSTG-INPV"], "asvs": ["V5"], "ptes": ["exploitation"]},
+    "idor": {"wstg": ["WSTG-ATHZ"], "asvs": ["V4"], "ptes": ["exploitation"]},
+    "auth_bypass": {"wstg": ["WSTG-ATHN"], "asvs": ["V2"], "ptes": ["exploitation"]},
+    "default_credentials": {"wstg": ["WSTG-ATHN"], "asvs": ["V2"], "ptes": ["exploitation"]},
+    "username_enumeration": {"wstg": ["WSTG-IDNT"], "asvs": ["V2"], "ptes": ["vulnerability-analysis"]},
+    "two_fa_bypass": {"wstg": ["WSTG-ATHN"], "asvs": ["V2"], "ptes": ["exploitation"]},
+    "oauth_account_takeover": {"wstg": ["WSTG-ATHN", "WSTG-SESS"], "asvs": ["V2", "V3"], "ptes": ["exploitation"]},
+    "session_fixation": {"wstg": ["WSTG-SESS"], "asvs": ["V3"], "ptes": ["exploitation"]},
+    "session_invalid_persist": {"wstg": ["WSTG-SESS"], "asvs": ["V3"], "ptes": ["exploitation"]},
+    "csrf": {"wstg": ["WSTG-SESS"], "asvs": ["V3"], "ptes": ["exploitation"]},
+    "clickjacking": {"wstg": ["WSTG-CLNT"], "asvs": [], "ptes": ["exploitation"]},
+    "open_redirect": {"wstg": ["WSTG-CLNT"], "asvs": [], "ptes": ["exploitation"]},
+    "cors_misconfiguration": {"wstg": ["WSTG-CONF"], "asvs": ["V14"], "ptes": ["vulnerability-analysis"]},
+    "rate_limit_bypass": {"wstg": ["WSTG-BUSL"], "asvs": ["V11"], "ptes": ["vulnerability-analysis"]},
+    "race_condition": {"wstg": ["WSTG-BUSL"], "asvs": ["V11"], "ptes": ["exploitation"]},
+    "graphql_introspection": {"wstg": ["WSTG-APIT"], "asvs": ["V13"], "ptes": ["vulnerability-analysis"]},
+    "verbose_error": {"wstg": ["WSTG-ERRH"], "asvs": ["V7"], "ptes": ["vulnerability-analysis"]},
+    "directory_listing": {"wstg": ["WSTG-CONF"], "asvs": ["V14"], "ptes": ["vulnerability-analysis"]},
+    "exposed_debug_portal": {"wstg": ["WSTG-CONF"], "asvs": ["V14"], "ptes": ["exploitation"]},
+    "internal_ip_disclosure": {"wstg": ["WSTG-ERRH"], "asvs": ["V7"], "ptes": ["vulnerability-analysis"]},
+    "secrets_exposure": {"wstg": ["WSTG-CONF"], "asvs": ["V8"], "ptes": ["vulnerability-analysis"]},
+    "jwt_disclosure": {"wstg": ["WSTG-SESS"], "asvs": ["V3"], "ptes": ["vulnerability-analysis"]},
+    "subdomain_takeover": {"wstg": ["WSTG-CONF"], "asvs": ["V14"], "ptes": ["exploitation"]},
+    "ai_key_leak": {"wstg": [], "asvs": ["V8"], "ptes": ["vulnerability-analysis"], "note": "AI-surface classes postdate both frameworks — V8 is the nearest row and the gap is stated, not hidden"},
+    "ai_prompt_injection": {"wstg": [], "asvs": [], "ptes": ["exploitation"], "note": "prompt injection has no WSTG 4.2 or ASVS 4.0.3 row — evidence-mapped only; the matrix says so"}
+  }
+}
