@@ -90,6 +90,8 @@ BANDS = [
          True),
         ("Bruce Schneier", "Attack Trees · Beyond Fear",
          "threat-cartographer", True),
+        ("Kevin Poulsen", "the MySpace records join · Kingpin",
+         "correlation-hunter", True),
     ]),
     ("TIER 7 · FORGE & COMPETITION", "t7", [
         ("the operator", "assimilation doctrine", "lineage-smith",
@@ -120,7 +122,7 @@ registry_organs = {e["organ"] for e in LINEAGES}
 assert layout_organs == registry_organs, (
     f"layout != registry\n  missing: {sorted(registry_organs - layout_organs)}"
     f"\n  extra:   {sorted(layout_organs - registry_organs)}")
-assert queue_count == 11, f"queue accents: {queue_count} != 11"
+assert queue_count == 12, f"queue accents: {queue_count} != 12"
 
 # The house-methods card must be exactly the hunting organs (tiers 1-6)
 # that carry no registry entry.

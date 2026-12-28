@@ -59,7 +59,8 @@ TIERS = {
                 "packet-orchestrator", "protocol-forensics",
                 "interior-cartographer", "harness-smith",
                 "opsec-discipline"],
-    "6-legend": ["chain-architect", "desync-hunter", "deep-teardown",
+    "6-legend": ["chain-architect", "correlation-hunter",
+                 "desync-hunter", "deep-teardown",
                  "ghost-crawler", "mirror-hunter", "probe-smith",
                  "signal-smith", "threat-cartographer",
                  "threshold-hunter",
@@ -1124,6 +1125,61 @@ LINEAGES = [
                    "read in full); the Beyond Fear five-step record "
                    "(October 2003); the A Hacker's Mind record (the "
                    "2023 definition); skills/threat-cartographer/"
+                   "references/sources.md",
+        "correction": None,
+    },
+    {
+        "organ": "correlation-hunter",
+        "figure": "Kevin Poulsen (b. 1965) — the phone-hack era "
+                  "(Dark Dante: the KIIS-FM contest rigging, the "
+                  "Pacific Bell break-ins, 18 months underground, the "
+                  "April 1991 arrest, the 51-month sentence — the "
+                  "longest U.S. hacking sentence at the time), the "
+                  "post-release redirection ('When I got out of jail, "
+                  "I was restricted from using computers for a time "
+                  "and I'd always had an interest in writing'), the "
+                  "SecurityFocus years (2000-2005, editorial "
+                  "director), and the journalism record (Wired News/"
+                  "Threat Level senior editor: the 2006 MySpace "
+                  "records join, the 2007 CIPAV court-filing reveal, "
+                  "the 2010 first Manning report, Kingpin 2012, "
+                  "SecureDrop with Aaron Swartz) — Q11, the wave-two "
+                  "queue's records-correlation execution",
+        "distillation": "records correlation as the hunting "
+                        "instrument: the question precedes the join "
+                        "and the join precedes the sweep; the "
+                        "record-class census finds the gateway that "
+                        "normalizes the formats; the join keys and "
+                        "pruning rules are pre-registered with their "
+                        "discard cost; the automated layer is a "
+                        "candidate generator with a huge "
+                        "false-positive rate, never a conclusion "
+                        "layer — every match is hand-verified on a "
+                        "primary field plus corroborating fields "
+                        "(photographs against mugshots, names, "
+                        "radii, ages, employers) before it becomes a "
+                        "claim; every count ships with its "
+                        "denominator and examined fraction (744 "
+                        "confirmed of one-third examined, 497 of "
+                        "those against children); access changes are "
+                        "coverage events, ledgered and routed around; "
+                        "comment before accuse, active harm handed "
+                        "to authority with the story held; the method "
+                        "is released reproducible with its "
+                        "false-positive warning, and the correction "
+                        "lands in the same record that carried the "
+                        "claim",
+        "sources": "the MySpace Predator Caught by Code story (Wired "
+                   "News, October 2006, read in full — the "
+                   "385,932-offender sweep across 46 states, the "
+                   "five-mile radius, the 744-of-one-third honest "
+                   "count); the CJR interview (October 2006, read in "
+                   "full — the join design, the verification ladder, "
+                   "the ethics in his own words); the kingpin.cc "
+                   "author record (the arc in his own account); the "
+                   "Los Angeles Times sentencing record (April 11, "
+                   "1995, read in full — the 51-month sentence, the "
+                   "computer ban); skills/correlation-hunter/"
                    "references/sources.md",
         "correction": None,
     },
