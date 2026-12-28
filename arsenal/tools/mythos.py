@@ -61,6 +61,7 @@ TIERS = {
                 "opsec-discipline"],
     "6-legend": ["chain-architect", "correlation-hunter",
                  "desync-hunter", "deep-teardown",
+                 "disclosure-steward",
                  "ghost-crawler", "mirror-hunter", "probe-smith",
                  "signal-smith", "threat-cartographer",
                  "threshold-hunter",
@@ -1180,6 +1181,74 @@ LINEAGES = [
                    "Los Angeles Times sentencing record (April 11, "
                    "1995, read in full — the 51-month sentence, the "
                    "computer ban); skills/correlation-hunter/"
+                   "references/sources.md",
+        "correction": None,
+    },
+    {
+        "organ": "disclosure-steward",
+        "figure": "Peiter Zatko (\"Mudge\") — the L0pht Heavy "
+                  "Industries years (the Boston hacker think tank; "
+                  "member of Cult of the Dead Cow since 1996; "
+                  "L0phtCrack 1997, the password-auditing tool "
+                  "condemned as a hacking tool and adopted as the "
+                  "administrator's standard), the May 19, 1998 "
+                  "Senate testimony (S. Hrg. 105-609 — asked whether "
+                  "the seven of them could make the Internet "
+                  "unusable for the nation in 30 minutes: \"That's "
+                  "correct. Actually one of us with just a few "
+                  "packets\"), the absorption into the consultancy "
+                  "(@stake), the DARPA program-manager years (Cyber "
+                  "Fast Track: almost one hundred independent "
+                  "research projects funded through the fast-track "
+                  "experiment by its April 2013 close), the industry "
+                  "years (Google from 2013), the Twitter "
+                  "head-of-security record (hired by Jack Dorsey in "
+                  "late 2020, terminated January 2022), and the "
+                  "whistleblower record (the July 2022 filing with "
+                  "the SEC, DOJ, and FTC; the August 23, 2022 "
+                  "disclosure; the September 13, 2022 Senate "
+                  "Judiciary testimony: \"I did not make my "
+                  "whistleblower disclosures out of spite or to "
+                  "harm Twitter. Far from that.\") — Q13, the "
+                  "wave-two queue's final execution",
+        "distillation": "disclosure statesmanship as the hunting "
+                        "instrument: evidence precedes accusation "
+                        "and the pre-dated trail is the defense; "
+                        "the internal ladder runs first and "
+                        "completely — owner, chain, governance "
+                        "body, each rung papered at the moment, "
+                        "exhaustion a ledgered state — and the "
+                        "regulator filing precedes the public "
+                        "voice, always; the organization is the "
+                        "attack surface (access sprawl, tenant "
+                        "seams, the out-of-date fleet, the "
+                        "incentive map), and the dashboard that "
+                        "measures X while implying Y is a finding; "
+                        "every number is sized to its basis and "
+                        "bound to its cause and its fix (\"one of "
+                        "us, a few packets\" — and the router "
+                        "makers already consulted); the fix ships "
+                        "with the warning; the counterattack "
+                        "(\"riddled with inaccuracies\") is "
+                        "answered from the dated record, never the "
+                        "press war; and the oath holds: no spite, "
+                        "duty to the affected",
+        "sources": "the May 19, 1998 Senate hearing record (S. Hrg. "
+                   "105-609 — the National Security Archive's "
+                   "hearing print and OCR, the witness-list "
+                   "structure, the prepared statement's appendix "
+                   "map at pages 71-92); the Lieu-office interview "
+                   "with Space Rogue (the sized exchange, the "
+                   "BGP-cascade cause, the fix-first record, read "
+                   "in full); the August 23, 2022 Washington Post "
+                   "record (the filing's allegations, the "
+                   "incentive structure, the hiring and termination "
+                   "record, the counterattack — read in full); the "
+                   "September 13, 2022 NPR testimony record (the "
+                   "sized warnings, read in full); the Tech Policy "
+                   "Press document collection (the filing's "
+                   "structure, the Q4 2021 risk-committee "
+                   "objection record); skills/disclosure-steward/"
                    "references/sources.md",
         "correction": None,
     },

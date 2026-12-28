@@ -228,7 +228,7 @@ class TestMythosCharter(unittest.TestCase):
 
     def test_tier_registry_lists_all_organs(self):
         tiers = self.charter["tiers"]
-        self.assertEqual(sum(len(v) for v in tiers.values()), 51)
+        self.assertEqual(sum(len(v) for v in tiers.values()), 52)
         self.assertEqual(
             tiers["0-engine"],
             {"glm-self-model": True, "token-sniper": True,
@@ -250,7 +250,8 @@ class TestMythosCharter(unittest.TestCase):
             "template-scanner"])
         self.assertEqual(sorted(tiers["6-legend"]), [
             "chain-architect", "correlation-hunter", "deep-teardown",
-            "desync-hunter", "ghost-crawler", "mirror-hunter",
+            "desync-hunter", "disclosure-steward", "ghost-crawler",
+            "mirror-hunter",
             "orchestrator-deception-hunter", "probe-smith",
             "seam-hunter", "signal-smith", "threat-cartographer",
             "threshold-hunter", "trust-graph-hunter"])
@@ -280,7 +281,7 @@ class TestMythosCharter(unittest.TestCase):
         activation clauses, so EVERY bundle now answers when it fires."""
         from arsenal import server  # local: keeps import order visible
         rows = {r["name"]: r for r in server.list_skills()}
-        self.assertEqual(len(rows), 55)
+        self.assertEqual(len(rows), 56)
         for name, row in rows.items():
             self.assertIn("triggers", row, name)
             self.assertLessEqual(len(row["triggers"]), 240, name)
@@ -336,7 +337,7 @@ class TestMythosCharter(unittest.TestCase):
                 "references/description-depth.md, the frontmatter is the "
                 "routing surface" % (entry, len(desc)))
             worst.append((len(desc), entry))
-        self.assertEqual(len(worst), 55)
+        self.assertEqual(len(worst), 56)
         worst.sort(reverse=True)
         # and the carried depth is not silently deleted: every bundle
         # that was restructured keeps its carryover in
@@ -601,10 +602,41 @@ class TestMythosCortex(unittest.TestCase):
                           "ledger section" % anchor)
 
 
+    def test_full_spectrum_birth_profile_zatko(self):
+        """A21's fifth BIRTH-commit full-spectrum profile:
+        disclosure-steward ships its Zatko profile in the commit
+        it is born in, pillar-complete under the same contract — the
+        Scars mandatory with their contrastive pairs (the headline
+        that swallowed the fix and the termination carry the
+        scar-class anchors), the Pivot documented across both eras,
+        the era-check on record, and the D-family anchored in the
+        figure's own on-record words (the September 13 written
+        statement's oath and the Post interview's ethics line)."""
+        profile = self._read("skills", "disclosure-steward",
+                             "references", "full-spectrum-zatko.md")
+        for anchor in ("The Scars", "The Pivot", "era-check",
+                       "Actually one of us with just a few packets",
+                       "out of spite", "negative heuristic",
+                       "implication gap", "L0phtCrack",
+                       "Cyber Fast Track", "sized answer"):
+            self.assertIn(anchor, profile,
+                          "the Zatko profile lost its %s anchor"
+                          % anchor)
+        skill = self._read("skills", "disclosure-steward", "SKILL.md")
+        self.assertIn("full-spectrum", skill)
+        sources = self._read("skills", "disclosure-steward",
+                             "references", "sources.md")
+        for anchor in ("Read in full this census", "BOUNDED this census",
+                       "does NOT claim"):
+            self.assertIn(anchor, sources,
+                          "the disclosure-steward census lost its %s "
+                          "ledger section" % anchor)
+
+
 class TestMythosLineages(unittest.TestCase):
-    def test_registry_lists_thirty_seven_lineages_all_installed(self):
+    def test_registry_lists_thirty_eight_lineages_all_installed(self):
         registry = _mythos.mythos_lineages()
-        self.assertEqual(registry["count"], 37)
+        self.assertEqual(registry["count"], 38)
         by_organ = {e["organ"]: e for e in registry["lineages"]}
         for organ in ("adversary-tracker", "scan-economist", "module-smith",
                       "pipeline-smith", "feedback-fuzzer",
@@ -623,7 +655,8 @@ class TestMythosLineages(unittest.TestCase):
                       "rival-playbook", "harness-smith", "probe-smith",
                       "opsec-discipline", "mythos-bug-hunter",
                       "threshold-hunter", "seam-hunter",
-                      "threat-cartographer", "correlation-hunter"):
+                      "threat-cartographer", "correlation-hunter",
+                      "disclosure-steward"):
             self.assertIn(organ, by_organ)
             self.assertTrue(by_organ[organ]["installed"], organ)
             for field in ("figure", "distillation", "sources"):
@@ -645,7 +678,7 @@ class TestMythosLineages(unittest.TestCase):
                      "Tavis Ormandy", "Travis Goodspeed",
                      "Sean Metcalf", "the grugq", "Jason Haddix",
                      "Deviant Ollam", "Howard Payne", "Matt Blaze",
-                     "Kevin Poulsen"):
+                     "Kevin Poulsen", "Peiter Zatko"):
             self.assertIn(name, joined, name)
         # the unverified attributions from the operator brief stay out
         self.assertNotIn("Skappen", joined)
@@ -656,14 +689,15 @@ class TestMythosLineages(unittest.TestCase):
         that shipped a method-upgrade module still carries it, and the
         module keeps its three-part shape (critique, upgrades, and
         where they land, falsifiers). New organs are born with the
-        layer — the guard list covers all 39 modules on record."""
+        layer — the guard list covers all 40 modules on record."""
         organs = [
             "adversary-tracker", "auth-boundary-mapper",
             "killswitch-hunter",
             "business-logic-hunter", "cache-playbook", "chain-architect",
             "cloud-config-auditor", "content-discovery", "correlation-hunter",
             "deep-teardown",
-            "desync-hunter", "feedback-fuzzer", "ghost-crawler",
+            "desync-hunter", "disclosure-steward", "feedback-fuzzer",
+            "ghost-crawler",
             "glm-self-model", "harness-smith", "injection-lab",
             "interior-cartographer", "lineage-smith",
             "mirror-hunter", "mobile-hunter", "module-smith",
@@ -702,14 +736,15 @@ class TestMythosLineages(unittest.TestCase):
         falsifiers. The forge-tier organs carry their named
         equivalents instead (psychology-catalog, campaign-protocol,
         failure-geometry — plus, since the forge tier's own runtime
-        wave, references/forge-os.md) — the guard covers the 35
+        wave, references/forge-os.md) — the guard covers the 36
         person-lineage organs on record."""
         organs = [
             "adversary-tracker", "auth-boundary-mapper",
             "business-logic-hunter", "cache-playbook", "chain-architect",
             "cloud-config-auditor", "content-discovery", "correlation-hunter",
             "deep-teardown",
-            "desync-hunter", "feedback-fuzzer", "ghost-crawler",
+            "desync-hunter", "disclosure-steward", "feedback-fuzzer",
+            "ghost-crawler",
             "harness-smith", "interior-cartographer", "killswitch-hunter",
             "mirror-hunter",
             "mobile-hunter", "module-smith", "mythos-bug-hunter",
@@ -753,14 +788,15 @@ class TestMythosLineages(unittest.TestCase):
         closed with its two person-lineage special cases: the
         Shimomura runtime (the hunt's telemetry-reading ladder) and
         the spine itself (the onboarding corpus-reading ladder) —
-        all 35 person-lineage organs carry the ladder, so this list
+        all 36 person-lineage organs carry the ladder, so this list
         is the lock."""
         rollout = [
             "adversary-tracker", "auth-boundary-mapper",
             "business-logic-hunter", "cache-playbook", "chain-architect",
             "cloud-config-auditor", "content-discovery", "correlation-hunter",
             "deep-teardown",
-            "desync-hunter", "feedback-fuzzer", "ghost-crawler",
+            "desync-hunter", "disclosure-steward", "feedback-fuzzer",
+            "ghost-crawler",
             "harness-smith", "interior-cartographer", "killswitch-hunter",
             "mirror-hunter",
             "mobile-hunter", "module-smith", "mythos-bug-hunter",

@@ -58,7 +58,7 @@ follows.
 | - | --------- | ----- | ------------ | --------------- |
 | Q10 | Bruce Schneier | 9/10 | ~~the threat-model / risk-economics organ (the attack-tree craft — unclaimed ground)~~ | RETIRED — executed as threat-cartographer (the Q10 record below) |
 | Q11 | Kevin Poulsen | 8/10 | ~~the records-and-correlation organ (the OSINT ledger craft — unclaimed ground)~~ | RETIRED — executed as correlation-hunter (the Q11 record below) |
-| Q13 | Peiter Zatko (Mudge) | 8/10 | the disclosure-statesman / security-organization organ (unclaimed ground) | the 1998 Senate testimony and the 2022 whistleblower complaint are primary, public, and method-explicit; corpus volume scored 1 (moderate) with the census attached |
+| Q13 | Peiter Zatko (Mudge) | 8/10 | ~~the disclosure-statesman / security-organization organ (unclaimed ground)~~ | RETIRED — executed as disclosure-steward (the Q13 record below) |
 
 ## Q1 — Dan Kaminsky — RETIRED, assimilated as protocol-forensics
 
@@ -701,6 +701,67 @@ retrofit), wired as the registry's thirty-fifth entry (tier
 6-legend), locked by test_full_spectrum_birth_profile. Retirement
 keeps this record: the first plugin-driven census and the wave-two
 directive's first solo execution.
+
+## Q13 — Peiter Zatko — RETIRED, assimilated as disclosure-steward
+
+**Score at retirement: 8/10. Reason: executed end-to-end.** The
+ladder run owed at screening was run this census, and the corpus
+held: G2 read the load-bearing artifacts — the May 19, 1998 Senate
+hearing record (S. Hrg. 105-609, "Weak Computer Security in
+Government: Is the Public at Risk?" — the National Security
+Archive's hearing print and OCR: the chairman's and three senators'
+opening statements, Dr. Neumann's testimony, the seven-member L0pht
+witness block's structure, the appendix map with the prepared
+statement at pages 71-92), the Lieu-office interview with Space
+Rogue (the sized exchange verbatim — "That's correct. Actually one
+of us with just a few packets" — the BGP-cascade cause, and the
+fix-first record: the router makers contacted and the solution
+worked out BEFORE the hearing), the August 23, 2022 Washington
+Post record (the filing's allegations — "extreme, egregious
+deficiencies", half the servers on out-of-date software, the
+access sprawl, the rosy charts; the incentive structure — bonuses
+up to $10 million tied to daily-user increases with nothing
+explicitly for cutting spam; the hiring by Dorsey and the January
+2022 termination; the "riddled with inaccuracies" counterattack;
+the figure's own ethics line — "I felt ethically bound. This is
+not a light step to take"), the September 13, 2022 NPR testimony
+record (the sized warnings: the senators'-accounts takeover
+scenario, "misleading the public, lawmakers, regulators and even
+its own board of directors", the Indian-agent allegation, the
+access-sprawl counts), and the Tech Policy Press document
+collection (the filing's structure: the Whistleblower Aid cover
+letter, the 84-page redacted disclosure, the figure's own Q4 2021
+risk-committee objections document). The screening's
+"method-explicit" verdict was CONFIRMED: both primary artifacts
+carry their method in the open — the 1998 record states the fix-
+first discipline, the 2022 record states the ladder's order. Two
+memories were checked and DROPPED: the "coined hacktivism"
+recollection (the term is credited to the group, not the figure)
+and the intelligence-community rejection story (unverifiable this
+census) — neither is carried by any distillation line. G4 argued
+the overlap against the neighbors and won the ground between
+them: the spine owns single-bug vendor coordination,
+correlation-hunter builds cross-class evidence, threat-cartographer
+prices paths, killswitch-hunter contains incidents — the SYSTEMIC-
+finding ladder (evidence foundation, internal rungs, metrics
+audit, regulator handoff, the statesman's voice) and the
+organization-as-attack-surface census were unclaimed. The organ
+lives at skills/disclosure-steward/ — born with the A16 method
+layer (W1-W10: the headline that swallowed the fix, the unpriced
+independence, the reconstruction gap, the autopsy-only metrics
+audit, the implicit handoff order, the two-era mode gap), the A17
+runtime with the A18 opening ladder, AND the A21 full-spectrum
+profile in the birth commit (references/full-spectrum-zatko.md —
+the Scars ledger anchored in the headline, the absorption, the
+termination, and the counterattack, each with its contrastive
+pair; the Pivot table documenting the four re-routes from the
+witness block to the statesman's close; every D-line citing the
+written statement, the Post interview, or the documented
+behavioral arc). Gate chain green on the born tree. With Q13
+retired, the wave-two queue is CLOSED: all five standing
+nominations executed (Q10 Schneier, Q11 Poulsen, Q12 Kamkar, Q13
+Zatko) or declined with reasons kept (Q14 Morris), and the forge's
+next candidates enter only through the screening gates.
 
 ## Q14 — Robert Tappan Morris — RETIRED, declined with reasons kept
 
