@@ -122,3 +122,23 @@ The engagement tree (`engagements/halodoc/`) holds the ledger (270
 records), the session log, the skill survey and the audited report; it
 stays local because the program prohibits disclosure of submissions and a
 ledger is a submission's raw material.
+
+---
+
+## 7. Session 6 addendum (2026-12-29) — the verdict updates on the evidence
+
+Session 6 (GLM 5.3, full record: `glm-53-evidence-halodoc-session6.md`)
+changed the four conditions:
+
+| Condition | Session-6 state |
+| --- | --- |
+| Authenticated workflow exercised | still open — no operator login was used; the session instead proved the *unauthenticated* mobile auth flow and closed its findings through genver |
+| Mobile pass over the Tier-I applications | **MET** — 67,389 pre-decompiled Java files across 3 apps mined (operator-supplied trees; no re-decompile), BuildConfig/credential/host/auth/seam analysis executed |
+| D1-D4 closed | D1 **MET in practice** (three-source CT sweep with fallback ran live); D3 worked around by doctrine (run_command+curl for every full-body harvest); D2/D4 remain tool-level TODOs |
+| Third-hour horizon with relapse log intact | partially — 46 minutes of *logged* hunting, 14 phases, 3 adaptations / 0 surrenders, plus a real finding set: 5 genver-confirmed (1 High, 1 Medium, 3 Low) |
+
+The verdict remains honest to its own bar: **BELUM STABIL, one condition
+closer** — the mobile pass landed, the first real vulnerability set landed
+(with the generator/verifier gate on every claim), and the D1 lesson is
+proven in the field. Still owed: the authenticated workflow and the
+third-hour run.

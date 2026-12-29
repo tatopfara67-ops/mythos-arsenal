@@ -1,0 +1,32 @@
+{
+ "public_statement": {
+  "date": "2026-12-29",
+  "findings_genver_confirmed": {
+   "high_contextual": 1,
+   "low": 3,
+   "medium_contextual": 1,
+   "total": 5
+  },
+  "note": "exploit specifics withheld per the program responsible-disclosure policy; the operator holds the full reports and the unredacted seal",
+  "session_metrics": {
+   "adaptations": 3,
+   "model_notes": 132,
+   "surrenders": 0,
+   "tool_actions": 149,
+   "wall_clock": "2026-12-29T04:00:39Z -> 2026-12-29T04:48:01Z"
+  },
+  "skills_deployed": 56,
+  "skills_not_applicable_with_reason": 7,
+  "skills_skipped": 0,
+  "skills_total": 63,
+  "statement": "Mythos Arsenal x GLM 5.3 live session evidence (Halodoc program, authorized)"
+ },
+ "signature_block": {
+  "algorithm": "ed25519",
+  "canonical_digest": "fa548e3778e8ec33e99ee842e07e0d8c8163adca96e988964b26b582d2ffce14",
+  "public_key": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAH/g5ehr79XLHTMFuJPLqiu9yPwoKmFFWjLDrrZg2NIk=\n-----END PUBLIC KEY-----\n",
+  "schema": "veritas-signature/0.1",
+  "signature": "9ASS1H8rPgz/dJsmM/rz8pckHY4IdiL+Jth4qfrpAEh+WQ/TEesjYim0kOzz8Zs1qjMVvuWw+u2+Q3+N7WCpBw==",
+  "signed_at": "2026-12-29T04:48:01Z"
+ }
+}
