@@ -86,6 +86,17 @@ in this repository, and every row states its comparability class
 honestly (lab fixtures, live-fire field records, and gate benches are
 different surfaces and are never mixed into one ranking).
 
+## The model comparison — one skill pack, two engines
+
+[results/glm53-vs-glm54-visual-comparison.md](results/glm53-vs-glm54-visual-comparison.md)
+is the visual record of GLM 5.3 and GLM 5.4 running this corpus against
+the same authorized live program (Halodoc): throughput, decision style,
+the 83-minute stress timeline, latency, refusal terrain, and skill
+disposition, all computed from the machine-written logs
+(`scripts/model_compare_extract.py` rebuilds every number). It is the
+page for the question installers actually ask — what the pack does to a
+model's hunting behavior — answered with charts instead of adjectives.
+
 ## Submitting a row
 
 Open a pull request containing, under `benchmark/results/entries/`:
