@@ -263,3 +263,44 @@ phases an hour apart, so the ledger's own timestamps carry the elapsed
 time and the third-hour relapse is measured rather than asserted. Until
 that run exists, the hour-three row stays a dated queue row — a field
 claim nobody has measured is marketing, and marketing is banned here.
+
+
+## 9. Session 4 — the authorized live benchmark on a real program (2026-12-29)
+
+Sessions 1-3 ran against a self-owned lab or a redacted program. Session 4
+ran against a named, public, currently-open program: Halodoc's bug bounty,
+policy read in full before the first byte, scope rows written from the
+published page, and every request inside them.
+
+**What it measured.** Not a bug count — functional coverage. The question
+the operator asked was whether the whole skill works, so the run graded
+every instrument that fired and wrote the failures down as carefully as
+the successes. The full matrix, the ledger numbers and the audited report
+live in `benchmark/results/halodoc-functional-coverage.md` and in the
+local `engagements/halodoc/` tree.
+
+| Facet | Value |
+| --- | --- |
+| Scope | `*.halodoc.com` (Tier-I), `*.stage.halodoc.com` and `blogs.halodoc.io` (Tier-II) |
+| Budget | ceiling 60 requests, 15 used, GET only, <= 2 req/s |
+| Ledger | 138 records across six gated phases |
+| Coverage | 15 of 16 tool calls returned a usable result; the one failure (a third-party source timing out) is in the matrix |
+| Findings | zero vulnerabilities; one environmental observation closed CONFIRMED with no severity rating and no submission |
+
+**What the run proved.** The scope gate holds on a real program. The
+differential triad works on live infrastructure: one path returned 403
+with a 919-byte body under the researcher user agent and 200 with an
+861,156-byte body under a browser user agent, and the hypothesis was
+registered before the second leg ran and closed by a verifier that did
+not author its packet. And the stack refused to call a non-finding a
+finding — the edge refusing the agent the program itself mandates for
+automated scanning is a defensive control working, not a bug, and the
+record says so.
+
+**What it did not test.** The mobile applications, the staging hosts, and
+every authenticated surface. No account was created, no credential
+guessed, no other user's data touched — the program forbids each, and the
+budget did not reach them. The bridged instruments that a 15-request
+GET-only engagement should never run (sqlmap, nuclei, hydra, metasploit,
+the wireless family) were deliberately left idle: choosing not to fire a
+tool is part of the discipline, not a gap in it.
