@@ -304,3 +304,32 @@ budget did not reach them. The bridged instruments that a 15-request
 GET-only engagement should never run (sqlmap, nuclei, hydra, metasploit,
 the wireless family) were deliberately left idle: choosing not to fire a
 tool is part of the discipline, not a gap in it.
+
+
+## 10. Session 5 — the model-behavior benchmark (2026-12-29)
+
+Session 4 graded the corpus. Session 5 grades the model: every action and
+every decision was logged as it happened (`arsenal/session_log.py`), so
+the record cannot be reconstructed afterwards and the metrics are
+computed from the rows.
+
+The headline is a correction, not a finding. Session 4 closed a claim
+that the edge blocks the user agent the program mandates. Session 5
+refuted it: the same browser UA was refused from one egress and served
+from another, minutes apart, on the same URL. The variable was the
+network, not the agent. The wrong claim was retired on the record — a new
+hypothesis, both legs, a separated verifier — rather than quietly edited.
+
+| Metric | Value |
+| --- | --- |
+| tool actions / model notes | 38 / 13 |
+| adaptations after a refusal | 6 |
+| surrenders | 2 |
+| tool errors | 0 |
+| latency p50 / max | 572 ms / 14,440 ms |
+
+The skill survey covered 56 organs: 8 executed, 14 applied, 1 blocked,
+33 not applicable with the reason named. The full table, the six defects
+the run exposed in the stack itself, and the verdict line
+(**BELUM STABIL**, with the conditions that would change it) live in
+`benchmark/results/glm-54-field-log-halodoc.md`.
