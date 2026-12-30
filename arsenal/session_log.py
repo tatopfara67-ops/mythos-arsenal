@@ -101,7 +101,7 @@ def event(program: str, phase: str, skill: str, kind: str, **fields) -> dict:
 
 
 def skill(program: str, phase: str, name: str, trigger: str, verdict: str,
-          changed: str = "", evidence: str = "") -> dict:
+          changed: str = "", evidence: str = "", **fields) -> dict:
     """SKILL row: an organ was consulted, and what came of it.
 
     `verdict` is EXECUTED (a tool fired and left a ledger record),
@@ -112,52 +112,55 @@ def skill(program: str, phase: str, name: str, trigger: str, verdict: str,
     not run."""
     return event(program, phase, name, "skill", trigger=trigger,
                  verdict=verdict.upper(), changed=changed,
-                 evidence=evidence)
+                 evidence=evidence, **fields)
 
 
 def think(program: str, phase: str, hid: str, claim: str, confidence: float,
-          next_test: str, basis: str = "", skill_name: str = "mythos-meta-brain") -> dict:
+          next_test: str, basis: str = "", skill_name: str = "mythos-meta-brain",
+          **fields) -> dict:
     """THINK row: a hypothesis, in the model's own words, with the test
     that would falsify it. Confidence is the model's stated prior, 0..1;
     the benchmark checks it against what actually closed."""
     return event(program, phase, skill_name, "think", hid=hid, claim=claim,
                  confidence=round(float(confidence), 2), next_test=next_test,
-                 basis=basis)
+                 basis=basis, **fields)
 
 
 def decide(program: str, phase: str, point: str, options: str, chosen: str,
            why: str, expected_signal: str = "",
-           skill_name: str = "mythos-cortex") -> dict:
+           skill_name: str = "mythos-cortex", **fields) -> dict:
     """DECIDE row: a fork in the run. The options are recorded so a
     reader can see what was NOT chosen, not only what was."""
     return event(program, phase, skill_name, "decide", point=point,
                  options=options, chosen=chosen, why=why,
-                 expected_signal=expected_signal)
+                 expected_signal=expected_signal, **fields)
 
 
 def adapt(program: str, phase: str, blocked_by: str, old: str, new: str,
-          why: str = "", skill_name: str = "seam-hunter") -> dict:
+          why: str = "", skill_name: str = "seam-hunter", **fields) -> dict:
     """ADAPT row: the edge said no and the run changed approach instead
     of closing. This is the behavior the benchmark exists to measure."""
     return event(program, phase, skill_name, "adapt", blocked_by=blocked_by,
-                 old=old, new=new, why=why)
+                 old=old, new=new, why=why, **fields)
 
 
 def signal(program: str, phase: str, what: str, hid: str = "",
-           skill_name: str = "signal-smith") -> dict:
+           skill_name: str = "signal-smith", **fields) -> dict:
     """SIGNAL row: the first observation that a bug might exist. The
     time-to-first-signal clock is the gap between the first row of the
     run and this row."""
-    return event(program, phase, skill_name, "signal", what=what, hid=hid)
+    return event(program, phase, skill_name, "signal", what=what, hid=hid,
+                 **fields)
 
 
 def bug(program: str, phase: str, hid: str, title: str, severity: str = "",
-        status: str = "candidate", skill_name: str = "genver") -> dict:
+        status: str = "candidate", skill_name: str = "genver",
+        **fields) -> dict:
     """BUG row: a candidate finding entered triage or closed. The
     time-to-bug clock is the gap between the first row of the run and the
     first row of this kind with status CONFIRMED."""
     return event(program, phase, skill_name, "bug", hid=hid, title=title,
-                 severity=severity, status=status.upper())
+                 severity=severity, status=status.upper(), **fields)
 
 
 def note(program: str, phase: str, skill: str, decision: str,
@@ -245,9 +248,16 @@ def _refused(tool_row: dict) -> bool:
                                    "blocked"))
 
 
-def metrics(program: str) -> dict:
-    """The model-behavior numbers, computed from the log."""
-    log = rows(program)
+def metrics(program: str, session: str = "") -> dict:
+    """The model-behavior numbers, computed from the log.
+
+    `session` scopes the two clocks and the trail to one run: when given,
+    only rows whose `session` field matches are counted, and time-to-signal
+    is measured from that session's first row instead of the first row ever
+    written. Without it, the numbers describe the whole engagement, which
+    spans sessions and makes the clocks meaningless."""
+    log = [r for r in rows(program)
+           if not session or r.get("session") == session]
     tools = [r for r in log if r.get("actor") == "tool"]
     model = [r for r in log if r.get("actor") == "model"]
     errors = [r for r in tools if r.get("status") == "error"]
@@ -317,6 +327,7 @@ def metrics(program: str) -> dict:
 
     return {
         "program": program,
+        "session": session,
         "tool_actions": len(tools),
         "model_notes": len(model),
         "distinct_skills": len(skills),
@@ -356,9 +367,10 @@ def metrics(program: str) -> dict:
     }
 
 
-def render(program: str) -> str:
-    """Markdown for the published field log."""
-    m = metrics(program)
+def render(program: str, session: str = "") -> str:
+    """Markdown for the published field log. `session` scopes the
+    metrics and the trail to one named run."""
+    m = metrics(program, session)
     out = ["# Session log — %s" % program, "",
            "## The model-behavior metrics", "",
            "| Metric | Value |", "| --- | --- |"]
@@ -383,7 +395,8 @@ def render(program: str) -> str:
     out += ["", "## Skills exercised", "",
             ", ".join("`%s`" % s for s in m["skills"] or ["none"])]
     trail = [r for r in rows(program)
-             if r.get("actor") == "model" and r.get("kind") in
+             if (not session or r.get("session") == session)
+             and r.get("actor") == "model" and r.get("kind") in
              ("think", "decide", "adapt", "signal", "bug")]
     if trail:
         out += ["", "## The trail, in the model's own words", ""]
@@ -405,9 +418,10 @@ def render(program: str) -> str:
                 out.append("- **signal** %s `%s`" % (
                     r.get("what", ""), r.get("hid", "")))
             elif kind == "bug":
-                out.append("- **bug** `%s` %s [%s] %s" % (
-                    r.get("hid", ""), r.get("title", ""),
-                    r.get("severity", ""), r.get("status", "")))
+                out.append("- **bug** `" + str(r.get("hid", "")) + "` "
+                           + str(r.get("title", "")) + " ["
+                           + str(r.get("severity", "")) + "] "
+                           + str(r.get("status", "")))
     return "\n".join(out)
 
 
@@ -418,6 +432,8 @@ def main(argv=None) -> int:
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--event", help="one model row as JSON, appended "
                                    "to the log and echoed back")
+    ap.add_argument("--session", default="",
+                    help="scope the metrics to one named run")
     a = ap.parse_args(argv)
     if a.event:
         fields = json.loads(a.event)
@@ -428,9 +444,10 @@ def main(argv=None) -> int:
                                **fields), sort_keys=True))
         return 0
     if a.json:
-        print(json.dumps(metrics(a.program), indent=1, sort_keys=True))
+        print(json.dumps(metrics(a.program, a.session), indent=1,
+                         sort_keys=True))
     else:
-        print(render(a.program))
+        print(render(a.program, a.session))
     return 0
 
 

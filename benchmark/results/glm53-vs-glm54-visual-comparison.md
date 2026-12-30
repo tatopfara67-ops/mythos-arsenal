@@ -131,6 +131,30 @@ minute-16 claim was wrong and the stack caught it. The product this corpus
 sells is that GLM 5.3's minute-44 claims are still standing, because
 eleven weaker hypotheses died first.
 
+## Session 8 addendum — the same vector, deeper, and two of our own claims retired
+
+Session 8 (2026-12-30) worked the auth/OTP vector for 26 minutes with the
+cognitive recorder running, and produced four corrections — two of them
+against this corpus's own prior claims:
+
+| Clock (session 8) | Value |
+| --- | --- |
+| window | 1,559 s (26 min) |
+| time to first signal | 425 s (7.1 min) |
+| time to first confirmed bug | 1,559 s (the window's last row) |
+| decision latency (think -> decide) | 8 s |
+| adaptations / surrenders | 2 / 0 |
+
+What the deeper run changed: the "no per-number limiter" claim from
+session 7 is wrong (a 30-second window and a 3-per-channel rolling quota
+hold), the "egress-keyed UA gate" falsification is wrong (the gate is
+UA-format-keyed and the documented app format passes from a non-ID
+egress), the alor validation door does not exist where it was assumed,
+and H-011 stays conditional because doctors.api authenticates by header,
+not cookie. Both findings remain HIGH with their conditions now stated
+precisely. The full trail:
+[glm-53-session8-cognitive-trail.md](glm-53-session8-cognitive-trail.md).
+
 ## What this page deliberately does not show
 
 Exploit specifics of unreported findings — endpoints, payloads, parameter

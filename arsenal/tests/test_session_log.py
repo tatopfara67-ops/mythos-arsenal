@@ -189,6 +189,23 @@ class TestCognitiveTrail(unittest.TestCase):
                     "adaptation_latency_p50_s"):
             self.assertEqual(m[key], 0, key)
 
+    def test_a_session_scopes_the_trail_and_its_clocks(self):
+        """Two runs share one log; the clocks must start at the run, not
+        at the first row ever written."""
+        _sl.note(self.program, "recon", "x", "y", "z")  # an older run
+        _sl.event(self.program, "recon", "x", "note", session="run-b")
+        _sl.signal(self.program, "proof", "first signal of run b",
+                   "H-020", session="run-b")
+        m_all = _sl.metrics(self.program)
+        m_b = _sl.metrics(self.program, session="run-b")
+        self.assertEqual(m_all["signals"], 1)
+        self.assertEqual(m_b["signals"], 1)
+        self.assertEqual(m_b["session"], "run-b")
+        self.assertLessEqual(m_b["time_to_first_signal_s"],
+                             m_all["time_to_first_signal_s"])
+        text_b = _sl.render(self.program, session="run-b")
+        self.assertIn("first signal of run b", text_b)
+
 
 if __name__ == "__main__":
     unittest.main()
