@@ -155,6 +155,29 @@ not cookie. Both findings remain HIGH with their conditions now stated
 precisely. The full trail:
 [glm-53-session8-cognitive-trail.md](glm-53-session8-cognitive-trail.md).
 
+## Session 9 addendum — the bridge session that settled the open questions
+
+Session 9 (2026-12-30, 226 s) ran through the operator's Kali bridge with
+every request wrapped in an instrument Action row — 33 bridge-recorded tool
+calls, the standard session 8's sandbox egress did not meet:
+
+| Clock (session 9) | Value |
+| --- | --- |
+| window | 226 s (3.8 min) |
+| time to first signal | 92 s |
+| time to first confirmed bug | 226 s |
+| bridge tool calls (instrument-wrapped) | 33 |
+| adaptations / surrenders | 2 / 0 |
+
+What it settled: the dispatch quota is keyed to the **phone number** (1002
+from a second egress on the same number — the aggregate pumping volume is
+unbounded, settling H-010 as HIGH), the geo-block was the sandbox's egress
+not the target's (pharma and www both serve 200 from the Indonesian
+egress), a **third validation door** exists on the medisend path that no
+prior session found, and the three validation doors **share the 5-attempt
+counter** (no limiter bypass). Full trail:
+[glm-53-session9-bridge-trail.md](glm-53-session9-bridge-trail.md).
+
 ## What this page deliberately does not show
 
 Exploit specifics of unreported findings — endpoints, payloads, parameter
