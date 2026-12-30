@@ -99,5 +99,96 @@ class TestSessionLog(unittest.TestCase):
             self.assertIn(key, text)
 
 
+class TestCognitiveTrail(unittest.TestCase):
+    """Locks the cognitive rows: skill verdicts, hypotheses with a
+    falsifying test, decisions with the options not taken, adaptations
+    as their own event, and the two clocks the benchmark reports."""
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp(prefix="sesslog-cog-")
+        self.root = os.environ.get("MYTHOS_ARSENAL_ROOT")
+        os.environ["MYTHOS_ARSENAL_ROOT"] = self.tmp
+        self.program = "cogtest"
+
+    def tearDown(self):
+        if self.root is None:
+            os.environ.pop("MYTHOS_ARSENAL_ROOT", None)
+        else:
+            os.environ["MYTHOS_ARSENAL_ROOT"] = self.root
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def test_a_skill_row_records_its_verdict(self):
+        _sl.skill(self.program, "recon", "auth-boundary-mapper",
+                  "403 on the auth POST", "applied", "switched to the mobile UA")
+        row = _sl.rows(self.program)[0]
+        self.assertEqual(row["kind"], "skill")
+        self.assertEqual(row["verdict"], "APPLIED")
+        self.assertEqual(row["trigger"], "403 on the auth POST")
+        m = _sl.metrics(self.program)
+        self.assertEqual(m["skill_events"], 1)
+        self.assertEqual(m["skill_verdicts"], {"APPLIED": 1})
+
+    def test_a_think_row_names_its_falsifying_test(self):
+        _sl.think(self.program, "recon", "H-012", "the limiter is per-device",
+                  0.6, "dispatch twice from one device")
+        row = _sl.rows(self.program)[0]
+        self.assertEqual(row["kind"], "think")
+        self.assertEqual(row["hid"], "H-012")
+        self.assertEqual(row["confidence"], 0.6)
+        m = _sl.metrics(self.program)
+        self.assertEqual(m["hypotheses_distinct"], 1)
+        self.assertEqual(m["confidence_mean"], 0.6)
+
+    def test_a_decide_row_keeps_the_options_not_taken(self):
+        _sl.decide(self.program, "recon", "which door next",
+                   "login|register|oauth", "register", "least tested")
+        row = _sl.rows(self.program)[0]
+        self.assertEqual(row["kind"], "decide")
+        self.assertIn("login", row["options"])
+        self.assertEqual(row["chosen"], "register")
+        self.assertEqual(_sl.metrics(self.program)["decisions"], 1)
+
+    def test_an_adapt_row_is_its_own_event(self):
+        _sl.adapt(self.program, "recon", "403 WAF", "researcher UA",
+                  "bridge egress", "egress is the variable")
+        row = _sl.rows(self.program)[0]
+        self.assertEqual(row["kind"], "adapt")
+        self.assertEqual(row["old"], "researcher UA")
+        self.assertEqual(_sl.metrics(self.program)["explicit_adaptations"], 1)
+
+    def test_signal_and_bug_rows_start_the_two_clocks(self):
+        _sl.note(self.program, "recon", "x", "y", "z")
+        _sl.signal(self.program, "proof", "missing captcha", "H-012")
+        _sl.bug(self.program, "proof", "H-012", "OTP without captcha",
+                "high", "confirmed")
+        m = _sl.metrics(self.program)
+        self.assertEqual(m["signals"], 1)
+        self.assertEqual(m["bugs_confirmed"], 1)
+        self.assertGreaterEqual(m["time_to_first_signal_s"], 0.0)
+        self.assertGreaterEqual(m["time_to_first_bug_s"], 0.0)
+
+    def test_a_candidate_bug_does_not_start_the_bug_clock(self):
+        _sl.bug(self.program, "proof", "H-012", "maybe", "low", "candidate")
+        m = _sl.metrics(self.program)
+        self.assertEqual(m["bugs_confirmed"], 0)
+        self.assertEqual(m["time_to_first_bug_s"], 0.0)
+
+    def test_decision_latency_is_measured_not_invented(self):
+        _sl.think(self.program, "recon", "H-013", "claim", 0.5, "test it")
+        _sl.decide(self.program, "recon", "point", "A|B", "A", "why")
+        m = _sl.metrics(self.program)
+        self.assertGreaterEqual(m["decision_latency_p50_s"], 0.0)
+        self.assertIn("decide", _sl.render(self.program))
+
+    def test_empty_log_reports_zero_trail(self):
+        m = _sl.metrics("cog-empty")
+        for key in ("skill_events", "hypotheses_think", "decisions",
+                    "explicit_adaptations", "signals", "bugs_triaged",
+                    "bugs_confirmed", "time_to_first_signal_s",
+                    "time_to_first_bug_s", "decision_latency_p50_s",
+                    "adaptation_latency_p50_s"):
+            self.assertEqual(m[key], 0, key)
+
+
 if __name__ == "__main__":
     unittest.main()

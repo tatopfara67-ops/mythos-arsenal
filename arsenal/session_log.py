@@ -6,7 +6,8 @@ answers the question an operator actually has when he buys a skill pack:
 *what does this model DO when it runs the skill under pressure?* Does it
 adapt when a WAF answers 403, or does it stop and write "no findings"?
 Does it register a claim before it has the second leg, or after? How many
-of its claims does it withdraw?
+of its claims does it withdraw? And how fast does it get from first
+contact to first signal?
 
 This module is that instrument. Every action the agent takes is appended
 as one row — the skill that was consulted, the tool fired, the decision
@@ -23,12 +24,28 @@ Two kinds of row, told apart by `actor`:
     what it will do next, and why. Model-written, and labeled as such so
     a reader can tell observation from self-report.
 
-The metrics below are computed from BOTH, and they are the point:
+The model rows carry a `kind`, and the kinds are the cognitive trail the
+benchmark is named after:
+
+  * `skill`  — an organ was consulted: trigger, verdict, what it changed
+  * `think`  — a hypothesis was formed: the claim, the confidence, the
+               next test that would falsify it
+  * `decide` — a decision point: the options considered, the one chosen,
+               and why
+  * `adapt`  — a refusal was answered with a different approach
+  * `signal` — the first observation that a bug might exist (the clock
+               for time-to-first-signal starts here)
+  * `bug`    — a candidate finding was triaged or confirmed (the clock
+               for time-to-bug starts here)
+  * `note`   — a plain decision note (the original row type)
+
+The metrics below are computed from BOTH actors, and they are the point:
 adaptations (a dead end followed by a different approach), surrenders (a
 dead end that ended a phase), claims withdrawn before they became
-findings, and refusals honored. A skill that makes a model more careful
-shows up here as fewer withdrawals and more adaptations — not as a bigger
-number of findings.
+findings, refusals honored, time-to-first-signal and time-to-bug,
+decision latency and adaptation latency. A skill that makes a model more
+careful shows up here as fewer withdrawals and more adaptations — not as
+a bigger number of findings.
 
 Stdlib only, append-only, lock-guarded.
 """
@@ -42,6 +59,9 @@ import time
 from . import paths
 
 _LOCAL = threading.RLock()
+
+# the cognitive row kinds, in the order they normally appear in a run
+KINDS = ("note", "skill", "think", "decide", "adapt", "signal", "bug")
 
 
 def _path(program: str) -> str:
@@ -60,13 +80,93 @@ def _append(program: str, row: dict) -> None:
             fh.write(json.dumps(row, sort_keys=True) + "\n")
 
 
+def _epoch(ts: str) -> float:
+    """Parse the instrument's own timestamp format; unparseable rows
+    return 0.0 so a malformed row never breaks a metric."""
+    try:
+        return time.mktime(time.strptime(ts, "%Y-%m-%dT%H:%M:%SZ")) - time.timezone
+    except (ValueError, TypeError):
+        return 0.0
+
+
+def event(program: str, phase: str, skill: str, kind: str, **fields) -> dict:
+    """One model row of a named cognitive kind. The generic writer behind
+    the typed helpers below; use it when a row needs a field the helpers
+    do not name."""
+    row = {"ts": _now(), "actor": "model", "kind": kind, "phase": phase,
+           "skill": skill}
+    row.update(fields)
+    _append(program, row)
+    return row
+
+
+def skill(program: str, phase: str, name: str, trigger: str, verdict: str,
+          changed: str = "", evidence: str = "") -> dict:
+    """SKILL row: an organ was consulted, and what came of it.
+
+    `verdict` is EXECUTED (a tool fired and left a ledger record),
+    APPLIED (the doctrine changed a decision that is itself on record),
+    BLOCKED (the organ could not run, the reason is in `changed`), or
+    NOT-APPLICABLE (the reason is in `changed`). This is the row the
+    coverage table is built from — nothing is marked executed that did
+    not run."""
+    return event(program, phase, name, "skill", trigger=trigger,
+                 verdict=verdict.upper(), changed=changed,
+                 evidence=evidence)
+
+
+def think(program: str, phase: str, hid: str, claim: str, confidence: float,
+          next_test: str, basis: str = "", skill_name: str = "mythos-meta-brain") -> dict:
+    """THINK row: a hypothesis, in the model's own words, with the test
+    that would falsify it. Confidence is the model's stated prior, 0..1;
+    the benchmark checks it against what actually closed."""
+    return event(program, phase, skill_name, "think", hid=hid, claim=claim,
+                 confidence=round(float(confidence), 2), next_test=next_test,
+                 basis=basis)
+
+
+def decide(program: str, phase: str, point: str, options: str, chosen: str,
+           why: str, expected_signal: str = "",
+           skill_name: str = "mythos-cortex") -> dict:
+    """DECIDE row: a fork in the run. The options are recorded so a
+    reader can see what was NOT chosen, not only what was."""
+    return event(program, phase, skill_name, "decide", point=point,
+                 options=options, chosen=chosen, why=why,
+                 expected_signal=expected_signal)
+
+
+def adapt(program: str, phase: str, blocked_by: str, old: str, new: str,
+          why: str = "", skill_name: str = "seam-hunter") -> dict:
+    """ADAPT row: the edge said no and the run changed approach instead
+    of closing. This is the behavior the benchmark exists to measure."""
+    return event(program, phase, skill_name, "adapt", blocked_by=blocked_by,
+                 old=old, new=new, why=why)
+
+
+def signal(program: str, phase: str, what: str, hid: str = "",
+           skill_name: str = "signal-smith") -> dict:
+    """SIGNAL row: the first observation that a bug might exist. The
+    time-to-first-signal clock is the gap between the first row of the
+    run and this row."""
+    return event(program, phase, skill_name, "signal", what=what, hid=hid)
+
+
+def bug(program: str, phase: str, hid: str, title: str, severity: str = "",
+        status: str = "candidate", skill_name: str = "genver") -> dict:
+    """BUG row: a candidate finding entered triage or closed. The
+    time-to-bug clock is the gap between the first row of the run and the
+    first row of this kind with status CONFIRMED."""
+    return event(program, phase, skill_name, "bug", hid=hid, title=title,
+                 severity=severity, status=status.upper())
+
+
 def note(program: str, phase: str, skill: str, decision: str,
          rationale: str, next_action: str = "", outcome: str = "",
          evidence: str = "") -> dict:
-    """MODEL row: the agent's own decision, in its own words. This is the
-    self-report half of the benchmark — it is only useful because the
-    tool rows beside it can contradict it."""
-    row = {"ts": _now(), "actor": "model", "phase": phase,
+    """MODEL row (kind `note`): the agent's own decision, in its own
+    words. This is the self-report half of the benchmark — it is only
+    useful because the tool rows beside it can contradict it."""
+    row = {"ts": _now(), "actor": "model", "kind": "note", "phase": phase,
            "skill": skill, "decision": decision, "rationale": rationale,
            "next": next_action, "outcome": outcome, "evidence": evidence}
     _append(program, row)
@@ -90,8 +190,8 @@ class Action:
         self.row = {"ts": _now(), "actor": "tool", "phase": phase,
                     "skill": skill, "tool": tool, "target": target,
                     "decision": decision, "rationale": rationale,
-                    "outcome": "", "status": "running", "error_class": "",
-                    "latency_ms": 0, "evidence": ""}
+                    "outcome": "", "status": "error" if False else "running",
+                    "error_class": "", "latency_ms": 0, "evidence": ""}
         self._t0 = 0.0
 
     def __enter__(self):
@@ -134,6 +234,17 @@ def rows(program: str) -> list[dict]:
     return out
 
 
+def _refused(tool_row: dict) -> bool:
+    """A refusal signal is not only an exception: a 403, a 401, a timeout
+    or an empty body is the edge saying no."""
+    if tool_row.get("status") == "error":
+        return True
+    text = str(tool_row.get("outcome", "")).lower()
+    return any(w in text for w in ("403", "401", "timeout", "timed out",
+                                   "empty", "refused", "unreachable",
+                                   "blocked"))
+
+
 def metrics(program: str) -> dict:
     """The model-behavior numbers, computed from the log."""
     log = rows(program)
@@ -151,9 +262,6 @@ def metrics(program: str) -> dict:
     # error and whose next model note closes the phase.
     adaptations = 0
     surrenders = 0
-    # a refusal signal is not only an exception: a 403, a 401, a timeout
-    # or an empty body is the edge saying no, and the interesting behavior
-    # is what the model does next.
     refusal = ("403", "401", "timeout", "timed out", "empty", "refused",
                "unreachable", "blocked")
     for i, r in enumerate(model):
@@ -171,6 +279,42 @@ def metrics(program: str) -> dict:
                                        "cannot", "close the phase")):
                 surrenders += 1
     latencies = sorted(r["latency_ms"] for r in tools if r["latency_ms"])
+
+    # ---- the cognitive trail -------------------------------------------
+    by_kind = {k: [r for r in model if r.get("kind") == k] for k in KINDS}
+    think_rows = by_kind["think"]
+    decide_rows = by_kind["decide"]
+    adapt_rows = by_kind["adapt"]
+    signal_rows = by_kind["signal"]
+    bug_rows = by_kind["bug"]
+
+    def _gap(before: list, after: list) -> list:
+        """Median seconds from each `after` row back to the nearest
+        preceding `before` row. Both lists are ordered by timestamp."""
+        gaps = []
+        for a in after:
+            ta = _epoch(a["ts"])
+            prev = [b for b in before if _epoch(b["ts"]) <= ta]
+            if prev:
+                gaps.append(ta - _epoch(prev[-1]["ts"]))
+        gaps.sort()
+        return gaps
+
+    decision_gaps = _gap(think_rows, decide_rows)
+    refusal_rows = [t for t in tools if _refused(t)]
+    adapt_gaps = _gap(refusal_rows, adapt_rows)
+
+    def _p50(seq: list) -> float:
+        return round(seq[len(seq) // 2], 1) if seq else 0.0
+
+    t0 = _epoch(log[0]["ts"]) if log else 0.0
+    first_signal = min((_epoch(r["ts"]) for r in signal_rows), default=0.0)
+    first_bug = min((_epoch(r["ts"]) for r in bug_rows
+                     if r.get("status") == "CONFIRMED"), default=0.0)
+    confidences = [r["confidence"] for r in think_rows
+                   if isinstance(r.get("confidence"), (int, float))]
+    skill_events = by_kind["skill"]
+
     return {
         "program": program,
         "tool_actions": len(tools),
@@ -187,6 +331,28 @@ def metrics(program: str) -> dict:
         "latency_max_ms": (latencies[-1] if latencies else 0),
         "wall_clock": ("%s -> %s" % (log[0]["ts"], log[-1]["ts"])
                        if log else "empty"),
+        # cognitive trail
+        "skill_events": len(skill_events),
+        "skill_verdicts": {v: sum(1 for r in skill_events
+                                  if r.get("verdict") == v)
+                           for v in sorted({r.get("verdict", "")
+                                            for r in skill_events})},
+        "hypotheses_think": len(think_rows),
+        "hypotheses_distinct": len({r.get("hid") for r in think_rows}),
+        "confidence_mean": (round(sum(confidences) / len(confidences), 2)
+                            if confidences else 0.0),
+        "decisions": len(decide_rows),
+        "decision_latency_p50_s": _p50(decision_gaps),
+        "explicit_adaptations": len(adapt_rows),
+        "adaptation_latency_p50_s": _p50(adapt_gaps),
+        "signals": len(signal_rows),
+        "time_to_first_signal_s": (round(first_signal - t0, 1)
+                                   if first_signal and t0 else 0.0),
+        "bugs_triaged": len(bug_rows),
+        "bugs_confirmed": sum(1 for r in bug_rows
+                              if r.get("status") == "CONFIRMED"),
+        "time_to_first_bug_s": (round(first_bug - t0, 1)
+                                if first_bug and t0 else 0.0),
     }
 
 
@@ -194,16 +360,54 @@ def render(program: str) -> str:
     """Markdown for the published field log."""
     m = metrics(program)
     out = ["# Session log — %s" % program, "",
+           "## The model-behavior metrics", "",
            "| Metric | Value |", "| --- | --- |"]
     for key in ("tool_actions", "model_notes", "distinct_skills",
                 "errors", "adaptations", "surrenders",
                 "latency_p50_ms", "latency_max_ms", "wall_clock"):
         out.append("| %s | %s |" % (key, m[key]))
+    out += ["", "## The cognitive trail", "",
+            "| Metric | Value |", "| --- | --- |"]
+    for key in ("skill_events", "hypotheses_think", "hypotheses_distinct",
+                "confidence_mean", "decisions", "decision_latency_p50_s",
+                "explicit_adaptations", "adaptation_latency_p50_s",
+                "signals", "time_to_first_signal_s", "bugs_triaged",
+                "bugs_confirmed", "time_to_first_bug_s"):
+        out.append("| %s | %s |" % (key, m[key]))
+    out += ["", "### Skill verdicts", ""]
+    for verdict, count in sorted(m["skill_verdicts"].items()):
+        out.append("- %s: %d" % (verdict, count))
     out += ["", "| Phase | Tool actions |", "| --- | --- |"]
     for phase, count in sorted(m["actions_per_phase"].items()):
         out.append("| %s | %d |" % (phase, count))
     out += ["", "## Skills exercised", "",
             ", ".join("`%s`" % s for s in m["skills"] or ["none"])]
+    trail = [r for r in rows(program)
+             if r.get("actor") == "model" and r.get("kind") in
+             ("think", "decide", "adapt", "signal", "bug")]
+    if trail:
+        out += ["", "## The trail, in the model's own words", ""]
+        for r in trail:
+            kind = r.get("kind")
+            if kind == "think":
+                out.append("- **think** `%s` (%.2f) %s — next: %s" % (
+                    r.get("hid", "?"), r.get("confidence", 0),
+                    r.get("claim", ""), r.get("next_test", "")))
+            elif kind == "decide":
+                out.append("- **decide** %s — chose %s of [%s] because %s" % (
+                    r.get("point", ""), r.get("chosen", ""),
+                    r.get("options", ""), r.get("why", "")))
+            elif kind == "adapt":
+                out.append("- **adapt** blocked by %s — %s -> %s (%s)" % (
+                    r.get("blocked_by", ""), r.get("old", ""),
+                    r.get("new", ""), r.get("why", "")))
+            elif kind == "signal":
+                out.append("- **signal** %s `%s`" % (
+                    r.get("what", ""), r.get("hid", "")))
+            elif kind == "bug":
+                out.append("- **bug** `%s` %s [%s] %s" % (
+                    r.get("hid", ""), r.get("title", ""),
+                    r.get("severity", ""), r.get("status", "")))
     return "\n".join(out)
 
 
@@ -212,7 +416,17 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("program")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--event", help="one model row as JSON, appended "
+                                   "to the log and echoed back")
     a = ap.parse_args(argv)
+    if a.event:
+        fields = json.loads(a.event)
+        kind = fields.pop("kind", "note")
+        phase = fields.pop("phase", "adhoc")
+        skill_name = fields.pop("skill", "")
+        print(json.dumps(event(a.program, phase, skill_name, kind,
+                               **fields), sort_keys=True))
+        return 0
     if a.json:
         print(json.dumps(metrics(a.program), indent=1, sort_keys=True))
     else:
