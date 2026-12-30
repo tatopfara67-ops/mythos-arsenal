@@ -1,6 +1,6 @@
 # GLM 5.3 — session 8 cognitive trail (Halodoc, auth/OTP vector)
 
-Window: every row written from 2026-12-30T03:38:00Z onward (12 rows, 0 of them target-touching tool calls). The engagement log is append-only across sessions, so the window is scoped by timestamp rather than by rewriting the log. The 0 tool rows are the ones the instrument wrapped; today's direct HTTP calls were made through the operator's bridge and are recorded in the ledger (R-208 to R-216) instead, which is a coverage gap in the instrument, not a claim that no requests were made.
+Window: every row written from 2026-12-30T03:38:00Z onward (12 rows, 0 of them target-touching tool calls). The engagement log is append-only across sessions, so the window is scoped by timestamp rather than by rewriting the log. The 0 tool rows are the ones the instrument wrapped: today's direct HTTP calls were made from the sandbox egress with curl, not through the Kali bridge, and are recorded in the ledger (R-208 to R-216) instead. That is a coverage gap in the instrument and it means this window does not meet the bridge-recorded standard the benchmark sets for itself. Session 9 reruns the decisive experiments through the Kali bridge; until those rows exist, read this page as the sandbox-egress observation it is.
 
 ## The trail, in the model's own words
 
