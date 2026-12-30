@@ -1,14 +1,14 @@
 # GLM 5.3 — session 11 trail (Halodoc, the phone-free challenge)
 
-Operator order, doctrine-forged: **3 bugs without any phone number, OTP, or credentials — never ask the operator for anything; work slowly and methodically with the full Arsenal.** Window: every row from 2026-12-30T05:05:00Z onward (134 rows, 116 target-touching bridge calls, each wrapped in an instrument Action row). Same target, no vector switch.
+Operator order, doctrine-forged: **3 bugs without any phone number, OTP, or credentials — never ask the operator for anything; work slowly and methodically with the full Arsenal.** Window: every row from 2026-12-30T05:05:00Z onward (156 rows, 136 target-touching bridge calls, each wrapped in an instrument Action row). Same target, no vector switch.
 
 ## The clocks
 
 | Clock | Value |
 | --- | --- |
-| window length | 1890.0 s |
+| window length | 2137.0 s |
 | explicit adaptations | 2 |
-| bridge tool calls | 116 |
+| bridge tool calls | 136 |
 
 ## The trail, in the model's own words
 
@@ -29,6 +29,7 @@ Operator order, doctrine-forged: **3 bugs without any phone number, OTP, or cred
 - **bug** `H-010` dangling Leadpages CNAME takeover: marketing.medisend.halodoc.com and stage-marketing.medisend.halodoc.com are unclaimed on custom-proxy.leadpages.net [medium] CONFIRMED
 - **bug** `H-012` alor data routes without authentication [] FALSIFIED
 - **bug** `H-011` RS portal clinical routes without authentication [] FALSIFIED
+- **bug** `H-013` user-location endpoint resolves third-party locations without auth [] FALSIFIED
 
 ## What the session settled
 
