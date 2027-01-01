@@ -19,7 +19,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(
 
 from arsenal import ledger  # noqa: E402
 from arsenal.tools import dossier as _dossier  # noqa: E402
-from arsenal.tools import jsrecon, passive, probe  # noqa: E402
+from arsenal.tools import jsrecon, passive, probe, util  # noqa: E402
 from arsenal.tools import arsenal_route as _route  # noqa: E402
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(
@@ -314,5 +314,85 @@ class TestTools(unittest.TestCase):
         self.assertIn("25", out["output_head"])
 
 
+class TestFieldFixes(unittest.TestCase):
+    """Each test is a defect the Halodoc field benchmark recorded
+    (2026-12-25): the CT fallback ladder, the UA env hook, the
+    ledger-economical DNS batch, and the structured net-error return."""
+
+    SCOPE = ("127.0.0.1,in_scope,lab declaration,,,op,\n"
+             "*.example.com,recon_only,artifact-bbp,,,op,\n"
+             "*.invalid,recon_only,artifact-dns,,,op,\n")
+
+    @classmethod
+    def setUpClass(cls):
+        cls.root = tempfile.mkdtemp()
+        os.environ["MYTHOS_ARSENAL_ROOT"] = cls.root
+        with open(os.path.join(cls.root, "scope.csv"), "w") as fh:
+            fh.write(cls.SCOPE)
+        cls.program = "field-fixes"
+
+    @classmethod
+    def tearDownClass(cls):
+        os.environ.pop("MYTHOS_ARSENAL_ROOT", None)
+
+    def test_ct_ladder_falls_back_when_crtsh_fails(self):
+        def _boom(domain, timeout):
+            raise OSError("crt.sh down")
+
+        def _rescue(domain, timeout):
+            return {"www.example.com", "example.com"}
+
+        old = dict(passive._CT_FUNCS)
+        passive._CT_FUNCS["crt.sh"] = _boom
+        passive._CT_FUNCS["certspotter"] = _rescue
+        try:
+            res = passive.ct_subdomains(self.program, "example.com")
+        finally:
+            passive._CT_FUNCS.clear()
+            passive._CT_FUNCS.update(old)
+        self.assertTrue(res["ok"])
+        self.assertEqual(res["source"], "certspotter")
+        self.assertEqual(res["count"], 2)
+        self.assertFalse(res["attempts"][0]["ok"])
+        self.assertTrue(res["attempts"][1]["ok"])
+        # the failed rung is ledgered, never silent
+        gists = " ".join(s["gist"] for s in ledger.summary(self.program))
+        self.assertIn("unreachable: OSError", gists)
+
+    def test_dns_batch_collapses_identical_nxdomain(self):
+        res = passive.dns_resolve_batch(
+            self.program,
+            ["127.0.0.1", "one.invalid", "two.invalid", "three.invalid"])
+        self.assertTrue(res["ok"])
+        self.assertEqual([r["host"] for r in res["resolved"]],
+                         ["127.0.0.1"])
+        self.assertEqual(len(res["failed"]), 3)
+        self.assertEqual(res["collapsed"], 2)
+        self.assertEqual(res["records_written"], 2)  # 1 signal + 1 noise
+        gists = " ".join(s["gist"] for s in ledger.summary(self.program))
+        self.assertIn("NXDOMAIN/unresolvable x3", gists)
+
+    def test_http_probe_net_error_is_structured_not_raised(self):
+        out = probe.http_probe(self.program, "http://127.0.0.1:1/")
+        self.assertFalse(out["ok"])
+        self.assertIn("error", out)
+        self.assertTrue(out["rid"].startswith("R-"))
+        gists = " ".join(s["gist"] for s in ledger.summary(self.program))
+        self.assertIn("network-error", gists)
+
+    def test_ua_env_hook(self):
+        old = os.environ.pop("MYTHOS_ARSENAL_UA", None)
+        try:
+            os.environ["MYTHOS_ARSENAL_UA"] = "qori/security_researcher"
+            self.assertEqual(util.current_ua(), "qori/security_researcher")
+            os.environ["MYTHOS_ARSENAL_UA"] = "bad\r\nX-Injected: 1"
+            self.assertEqual(util.current_ua(), util.DEFAULT_UA)
+        finally:
+            os.environ.pop("MYTHOS_ARSENAL_UA", None)
+            if old is not None:
+                os.environ["MYTHOS_ARSENAL_UA"] = old
+
+
 if __name__ == "__main__":
     unittest.main()
+

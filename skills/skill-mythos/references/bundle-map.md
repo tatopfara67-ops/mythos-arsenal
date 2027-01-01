@@ -139,10 +139,10 @@ work.
 | --- | --- | --- |
 | loader | `list_skills`, `get_skill`, `get_skill_reference` | always first; metadata before bodies |
 | charter | `mythos_charter`, `mythos_lineages`, `doctrine_forge` | session start; lineage questions; EVERY operator instruction (A13) |
-| governance | `scope_check`, `auth_status` | before any traffic; R0 |
+| governance | `scope_check`, `scope_explain`, `auth_status` | before any traffic; R0 — `scope_explain` names the winning row and the rule when a refusal surprises |
 | evidence | `ledger_append`, `ledger_summary`, `ledger_read`, `ledger_merge` | continuously; merge at phase boundaries |
 | hypothesis | `hypothesis_register`, `hypothesis_close`, `hypothesis_list` | Phase 2 — pre-registration as refusals: no facts, no hypothesis; three-state closure only, retrodiction discarded |
-| passive | `ct_subdomains`, `dns_resolve` | Phase 1, recon_only surfaces |
+| passive | `ct_subdomains`, `dns_resolve`, `dns_resolve_batch` | Phase 1, recon_only surfaces — the CT rung is a fallback ladder; the DNS batch collapses identical NXDOMAIN rows |
 | active | `http_probe`, `content_discover`, `api_introspect`, `js_analyze` | Phase 1–3, in_scope surfaces |
 | cartography | `dossier_add`, `dossier_render`, `dossier_summary` | Phase 1; evidence-cited only |
 | brain | `sbb_declare`, `sbb_decide`, `sbb_apply` | incident branch only |

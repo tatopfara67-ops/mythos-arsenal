@@ -182,6 +182,36 @@ class TestHypotheses(unittest.TestCase):
         out = hyp.close(self.program, h["id"], "FALSIFIED", [ev])
         self.assertIn("mistake-ledger", out["calibration"])
 
+    def test_register_refuses_duplicate_claim(self):
+        """One claim, one H-id: re-registering the same surface+claim is
+        refused with the existing id, so a second defect can never inherit
+        the first one's number by accident."""
+        first = self._register()
+        with self.assertRaises(ValueError) as ctx:
+            self._register()
+        self.assertIn("duplicate hypothesis", str(ctx.exception))
+        self.assertIn(first["id"], str(ctx.exception))
+        self.assertEqual(hyp.audit_ids(self.program)["duplicates"], {})
+
+    def test_audit_ids_surfaces_a_raw_duplicate_id(self):
+        """Field defect (Halodoc): two different defects were both recorded
+        as H-010. _fold keeps the last row per id, so the overwrite is
+        silent — the raw-file audit is what makes it visible."""
+        self._register()
+        self._register(claim="a different mechanism")
+        path = hyp._path(self.program)
+        row = {"id": "H-001", "surface": "s", "obs": "o", "claim": "c",
+               "pred": "p", "falsifier": "f", "prior": 0.5,
+               "prior_basis": "b", "facts": [], "cue": "",
+               "status": "open", "registered": "2026-01-01T00:00:00Z",
+               "record": "R-001"}
+        with open(path, "a", encoding="utf-8") as fh:
+            fh.write(json.dumps(row) + "\n")
+        audit = hyp.audit_ids(self.program)
+        self.assertEqual(audit["duplicates"], {"H-001": 2})
+        self.assertEqual(audit["gaps"], [])
+
 
 if __name__ == "__main__":
     unittest.main()
+

@@ -31,7 +31,7 @@ MAX_OUT_LINES = 200
 MAX_OUT_BYTES = 12288
 SNIPPET = 130            # per-line snippet cap in reports
 
-# --- severity ladder (checked in order; first hit classifies) -----------
+# --- severity ladder (context-gated; see _classify_severity) -----------
 SEVERITY = [
     ("CRITICAL", re.compile(r"(?i)\b(critical|severe|fatal|catastrophic)\b")),
     ("HIGH", re.compile(r"(?i)\bhigh\b")),
@@ -39,6 +39,55 @@ SEVERITY = [
     ("LOW", re.compile(r"(?i)\blow\b")),
     ("INFO", re.compile(r"(?i)\binfo(rmational)?\b")),
 ]
+# Explicit severity markers — these classify wherever they appear.
+SEV_MARKER = re.compile(
+    r"(?i)(?:\bsever(?:ity|e)\b\s*[:=]?\s*"
+    r"(critical|high|medium|moderate|low|info(?:rmational)?)"
+    r"|\[(critical|high|medium|moderate|low|info(?:rmational)?)\]"
+    r"|\b(critical|high|medium|moderate|low|info(?:rmational)?)\s+severity\b"
+    r"|\bcvss\b[^\n]{0,40}?\b(critical|high|medium|moderate|low)\b)")
+_SEV_WORD = {"critical": "CRITICAL", "high": "HIGH", "medium": "MEDIUM",
+             "moderate": "MEDIUM", "low": "LOW", "info": "INFO",
+             "informational": "INFO"}
+# A severity/security context anchor: without one, a bare English word is
+# prose, not a finding.
+SEV_CONTEXT = re.compile(
+    r"(?i)\b(severity|sev|risk|vuln(?:erability|erable)?|cve|cwe|owasp|"
+    r"exploit|finding|advisory|impact|cvss|priority|blocker|urgent|"
+    r"issue|bug|flaw|attack|threat|incident|misconfig(?:uration)?|"
+    r"xss|injection|ssrf|csrf|rce|lfi|rfi|xxe|redirect|takeover|"
+    r"credential|secret|exposure|bypass|escalation|"
+    r"deserializ(?:ation|ed))\b")
+# CSS/layout prose that produced the field false positives ("high z-index").
+SEV_PROSE = re.compile(
+    r"(?i)(z-index|line-height|font(?:-size|-weight|-family)?|"
+    r"background|border|margin|padding|width|height|color|opacity|"
+    r"highlight|higher|highest|lower|lowest|low-end|high-end|"
+    r"layout|align|spacing|radius|shadow|transition|animation)")
+
+
+def _classify_severity(line: str):
+    """Context-gated severity for one line, or None.
+
+    Field defect (Halodoc benchmark, 2026-12-25): bare `\bhigh\b` matched
+    `high z-index` in a page's inline CSS and produced two false HIGH
+    findings in an otherwise clean digest. Rule: an explicit severity
+    marker always classifies; otherwise a bare word needs a severity or
+    security context anchor on the same line, and CSS/layout prose never
+    classifies. CRITICAL words stay unconditional (pre-existing contract).
+    """
+    marker = SEV_MARKER.search(line)
+    if marker:
+        word = next((g for g in marker.groups() if g), "").lower()
+        return _SEV_WORD.get(word)
+    if SEV_PROSE.search(line):
+        return None
+    for label, rx in SEVERITY:
+        if rx.search(line):
+            if label == "CRITICAL" or SEV_CONTEXT.search(line):
+                return label
+            return None
+    return None
 
 # --- credential-shaped lines -------------------------------------------
 SECRET = re.compile(
@@ -202,15 +251,15 @@ class Digest(object):
         if NOISE_RULE.match(s) or NOISE_STAMP.match(s):
             self.counts["noise"] += 1
             return
-        for label, rx in SEVERITY:
-            if rx.search(s):
-                self.counts["finding"] += 1
-                self.sev[label] += 1
-                if label == "CRITICAL" and len(self.crit_details) < 8:
-                    self.crit_details.append((lineno, s[:150]))
-                elif label == "HIGH" and len(self.high_details) < 6:
-                    self.high_details.append((lineno, s[:150]))
-                return
+        label = _classify_severity(s)
+        if label:
+            self.counts["finding"] += 1
+            self.sev[label] += 1
+            if label == "CRITICAL" and len(self.crit_details) < 8:
+                self.crit_details.append((lineno, s[:150]))
+            elif label == "HIGH" and len(self.high_details) < 6:
+                self.high_details.append((lineno, s[:150]))
+            return
         if SECRET.search(s):
             self.counts["finding"] += 1
             self.secret_count += 1

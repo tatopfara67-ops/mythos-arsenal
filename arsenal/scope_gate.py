@@ -15,6 +15,12 @@ Row classes:
 
 House doctrine: a rule without enforcement is a suggestion. This module IS
 the enforcement; the tools cannot bypass it because they all route through it.
+
+Decision order (most restrictive wins — documented because it shadowed a
+real engagement): denied > canary-only > recon_only > in_scope. A wildcard
+`recon_only` row therefore shadows a more specific `in_scope` row for any
+ACTIVE request; passive recon still passes. Use `explain()` to see every
+candidate row and the rule that decided.
 """
 from __future__ import annotations
 
@@ -240,6 +246,47 @@ def check_target(target: str, active: bool = True,
         True,
         "authorized for passive recon only: artifact %r" % row.auth_artifact,
         row.target, row.klass, row.auth_artifact)
+
+
+def explain(target: str, active: bool = True,
+            scope_path: str | None = None) -> dict:
+    """Operator-facing twin of check_target: the same decision, plus every
+    candidate row and the rule that decided.
+
+    Field defect (Halodoc benchmark, 2026-12-25): `blogs.halodoc.io` was
+    refused because the wildcard `*.halodoc.io` recon_only row shadowed the
+    specific in_scope row the operator expected to win. The gate was right
+    (most restrictive wins) but the shadowing was invisible. This function
+    lists each matching row with its match rank and class, and names the
+    deciding rule, so a refusal can be explained instead of guessed at.
+    """
+    rows = load_scope(scope_path)
+    scheme, host, port, path = _split_target(target)
+    url = "%s://%s%s%s" % (scheme or "http", host,
+                            ":" + port if port else "", path)
+    matches = [(rank, row) for row in rows
+               if (rank := _row_matches(row, scheme, host, port, url))]
+    candidates = [
+        {"row": row.line_no, "target": row.target, "class": row.klass,
+         "rank": rank, "artifact": row.auth_artifact}
+        for rank, row in sorted(matches, key=lambda m: (m[0], m[1].line_no))]
+    result = check_target(target, active=active, scope_path=scope_path)
+    if not matches:
+        rule = "no-match (deny-by-default)"
+    elif any(row.klass == "denied" for _r, row in matches):
+        rule = "denied-overrides (an explicit denial beats every other row)"
+    elif all(row.klass == "canary" for _r, row in matches):
+        rule = "canary-only (callback collectors are not test targets)"
+    elif any(row.klass == "recon_only" for _r, row in matches):
+        rule = ("most-restrictive-wins: recon_only shadows in_scope for "
+                "active requests" if active else
+                "most-restrictive-wins: recon_only authorizes passive recon")
+    else:
+        rule = "strongest-precedence (then lowest row number)"
+    return {"target": target, "active": active,
+            "authorized": result.authorized, "reason": result.reason,
+            "class": result.klass, "winning_row": result.matched,
+            "rule": rule, "candidates": candidates}
 
 
 def check_canary(target: str,

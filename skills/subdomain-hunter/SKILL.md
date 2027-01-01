@@ -1,6 +1,6 @@
 ---
 name: subdomain-hunter
-version: 2.3.1
+version: 2.4.0
 type: ai-skill
 architecture: package
 description: >-
@@ -69,18 +69,25 @@ applied inside the takeover discipline (§4) and detailed in
 
 ## 3. The Ladder — Cheapest Signal First
 
-1. **Certificate transparency** — `ct_subdomains(program, domain)`. Reads a
-   public database; the target is never touched. Offline egress returns
-   `ok=False` gracefully — record it and move down the ladder, never pretend.
+1. **Certificate transparency** — `ct_subdomains(program, domain)`. Reads
+   public databases; the target is never touched. Since v2.4.0 the rung is
+   a **fallback ladder** (crt.sh → certspotter → hackertarget): a failed or
+   empty rung is ledgered and the next one runs, so a single-source outage
+   can no longer blank the rung (the field defect that once required a
+   manual certspotter rescue). Only an exhausted ladder returns `ok=False`.
 2. **Passive CLI routing** — if the environment has `subfinder` or
    `amass -passive`, `arsenal_route(program, "subfinder", domain, "-silent")`
    harvests aggregated passive sources. Scanner output is a hypothesis about
    existence, not a finding (R5): each discovered name still needs resolution
    evidence before it becomes a SURFACE record.
-3. **Resolution round** — `dns_resolve(program, name)` for every candidate.
-   Only resolving names are surfaces. Record wildcard behavior FIRST:
-   resolve two random non-existent names; if they resolve, every "live"
-   claim downstream must say "live-or-wildcard" until proven otherwise.
+3. **Resolution round** — `dns_resolve_batch(program, hosts)` for the
+   candidate list (or `dns_resolve(program, name)` for one host). Only
+   resolving names are surfaces. The batch mode is ledger-economical: one
+   record per resolved host, ONE collapsed record per identical NXDOMAIN
+   class (a 228-host round once burned 210 identical records). Record
+   wildcard behavior FIRST: resolve two random non-existent names; if they
+   resolve, every "live" claim downstream must say "live-or-wildcard" until
+   proven otherwise.
 4. **Permutation round** — only when the asset space is thin: generate
    permuted candidates (dev/staging/uat/internal prefixes, `-word` and
    `word2` joins — the generator table is in `references/sources.md`) and

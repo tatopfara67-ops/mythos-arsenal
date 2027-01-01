@@ -125,6 +125,53 @@ def _check_text(field: str, value: str) -> str:
     return value
 
 
+def _norm_key(surface: str, claim: str) -> str:
+    """Case/whitespace-folded identity of a hypothesis claim."""
+    return " ".join(("%s|%s" % (surface, claim)).casefold().split())
+
+
+def _find_duplicate(rows: dict[str, dict], surface: str,
+                    claim: str) -> str | None:
+    key = _norm_key(surface, claim)
+    for hid, row in rows.items():
+        if _norm_key(str(row.get("surface", "")),
+                     str(row.get("claim", ""))) == key:
+            return str(hid)
+    return None
+
+
+def audit_ids(program: str) -> dict:
+    """Raw-file audit of the H-id namespace for one program.
+
+    Field defect (Halodoc, sessions 7-12): two different defects were both
+    recorded as H-010. `_fold` keeps the LAST row per id, so a duplicate id
+    is a silent overwrite of the earlier hypothesis — the registry would
+    never surface it. This audit reads the raw file and reports duplicate
+    ids and sequence gaps so the collision is visible and fixable.
+    """
+    path = _path(program)
+    seen: dict[str, int] = {}
+    if os.path.isfile(path):
+        with open(path, encoding="utf-8", errors="replace") as fh:
+            for line in fh:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    row = json.loads(line)
+                except ValueError:
+                    continue
+                hid = str(row.get("id", ""))
+                if _HID_RE.match(hid):
+                    seen[hid] = seen.get(hid, 0) + 1
+    duplicates = {hid: count for hid, count in seen.items() if count > 1}
+    nums = sorted(int(_HID_RE.match(hid).group(1)) for hid in seen)
+    present = set(nums)
+    gaps = [n for n in range(1, (nums[-1] if nums else 0) + 1)
+            if n not in present]
+    return {"count": len(seen), "duplicates": duplicates, "gaps": gaps}
+
+
 def register(program: str, surface: str, obs: str, claim: str, pred: str,
              falsifier: str, prior: float, prior_basis: str,
              facts: list[str], cue: str = "") -> dict:
@@ -167,6 +214,12 @@ def register(program: str, surface: str, obs: str, claim: str, pred: str,
             fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
             try:
                 rows = _fold(program)
+                duplicate = _find_duplicate(rows, surface, claim)
+                if duplicate is not None:
+                    raise ValueError(
+                        "duplicate hypothesis: %s already registers this "
+                        "surface+claim — cite %s instead of re-registering "
+                        "(one claim, one H-id)" % (duplicate, duplicate))
                 hid = _next_id(rows)
                 ts = _now()
                 rec = ledger.append(

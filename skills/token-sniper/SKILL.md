@@ -1,6 +1,6 @@
 ---
 name: token-sniper
-version: 1.0.0
+version: 1.0.1
 type: ai-skill
 architecture: package
 description: >-
@@ -193,6 +193,15 @@ is in references/gold-patterns.md), then use its gold pattern — the
 generic severity regex is the fallback, the tool-specific pattern is
 the scalpel. Findings from a digest are leads until confirmed against
 the ledger-bearing evidence trail of the engagement.
+
+**The severity context rule (v1.0.1).** A bare severity word is prose
+until the line proves otherwise: `severity: high`, `[high]`,
+`high severity`, and `CVSS … high` always classify, but a bare `high`,
+`medium`, `low`, or `info` needs a severity/security anchor on the same
+line (vuln, CVE, exploit, finding, XSS, …) and never matches CSS/layout
+prose. The rule was earned in the field: `high z-index` in a page's
+inline CSS produced two false HIGH findings in an otherwise clean
+digest. CRITICAL words stay unconditional.
 
 ## 7. Code Comprehension without Wholesale Reads
 

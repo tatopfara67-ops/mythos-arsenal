@@ -47,6 +47,17 @@ Rules of combination:
    recon_only target + any active organ): the scope class decides,
    and the refusal is ledgered.
 
+**The scope decision order — most restrictive wins.** When several
+scope.csv rows match one target, the gate decides in this order:
+`denied` > canary-only > `recon_only` > `in_scope`. Consequence the
+field made expensive: a wildcard `recon_only` row (e.g. `*.halodoc.io`)
+shadows a more specific `in_scope` row for any ACTIVE request, even
+when the operator expected the specific row to win. The gate is right;
+the shadowing is the trap. When a refusal surprises you, call
+`scope_explain(target, active)` — it lists every candidate row with its
+match rank and class and names the rule that decided. Passive recon
+still passes a `recon_only` shadow; only active requests are refused.
+
 ## 4. The loop
 
 ```

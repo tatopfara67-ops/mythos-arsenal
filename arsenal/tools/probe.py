@@ -64,13 +64,24 @@ def http_probe(program: str, url: str, method: str = "GET",
         note = (note + " canary poll").strip()
     else:
         util.require_scope(program, url, active=True)
-    r = util.http_fetch(url, method=method, headers=headers, body=body,
-                        timeout=timeout)
+    try:
+        r = util.http_fetch(url, method=method, headers=headers, body=body,
+                            timeout=timeout)
+    except Exception as exc:  # URLError, socket.timeout, ConnectionReset…
+        # Field defect (Halodoc benchmark, 2026-12-25): a network failure
+        # raised out of http_probe and crash-looped the first api.prod
+        # caller. A dead target is an observation, not an exception.
+        rid = ledger.append(program, "%s %s" % (method, url.split("//", 1)[-1][:100]),
+                            url, "network-error %s" % exc.__class__.__name__,
+                            "", tag, note)
+        return {"ok": False, "rid": rid, "url": url,
+                "error": "%s: %s" % (exc.__class__.__name__, exc)}
     rid = ledger.append(program, "%s %s" % (method, url.split("//", 1)[-1][:100]),
                         url, "%s %s" % (r["status"], (r["reason"] or "")[:40]),
                         "%dB" % len(r["body"]), tag,
                         (note + " sha12=%s" % r["sha12"]).strip())
     out = util.compact(r)
+    out["ok"] = True
     out["rid"] = rid
     if save_body and r["body"]:
         out["artifact"] = util.save_artifact(

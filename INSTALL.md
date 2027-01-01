@@ -1,7 +1,7 @@
 # Installing the Mythos Arsenal — the MCP distribution guide
 
 The corpus is two things: **skill bundles** (Markdown doctrine, loaded
-by any agent) and **the arsenal** (a FastMCP server, 37 scope-gated
+by any agent) and **the arsenal** (a FastMCP server, 48 scope-gated
 tools). This guide installs the server and wires it into an MCP
 client. The skills ride along — the server serves them.
 
@@ -10,7 +10,7 @@ client. The skills ride along — the server serves them.
 ```bash
 git clone https://github.com/tatopfara67-ops/mythos-arsenal
 cd mythos-arsenal && pip install -e .
-mythos-arsenal --selftest    # must print: registered MCP tools (37)
+mythos-arsenal --selftest    # must print: registered MCP tools (48)
 ```
 
 The editable install (`-e`) keeps the checkout's `skills/` tree live —
@@ -95,8 +95,8 @@ cd mythos-arsenal && python3 -m arsenal.server --selftest
 ## Verifying an install
 
 ```bash
-mythos-arsenal --version     # mythos-arsenal 1.0.0 (37 tools; charter v1.32.0)
-mythos-arsenal --selftest    # registered MCP tools (37) ... import OK
+mythos-arsenal --version     # mythos-arsenal 1.0.0 (48 tools; charter v1.32.0)
+mythos-arsenal --selftest    # registered MCP tools (48) ... import OK
 ```
 
 Then from the checkout, the full gate chain (validator, unit tests,

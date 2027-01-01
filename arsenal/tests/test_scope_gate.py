@@ -7,7 +7,7 @@ import unittest
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(
     os.path.abspath(__file__)))))
 
-from arsenal.scope_gate import check_canary, check_target  # noqa: E402
+from arsenal.scope_gate import check_canary, check_target, explain  # noqa: E402
 
 SCOPE = """# comment line
 127.0.0.1,in_scope,lab declaration,,,op,
@@ -140,6 +140,27 @@ class TestScopeGate(unittest.TestCase):
         self.assertFalse(res.authorized)
         self.assertIn("denied", res.reason)
 
+    def test_explain_names_the_shadowing_rule(self):
+        """Field defect (Halodoc benchmark): a wildcard recon_only row
+        shadowed the specific in_scope row and the operator could not see
+        why. explain() lists every candidate and names the rule."""
+        shadow = ("*.example.com,recon_only,artifact-bbp,,,op,\n"
+                  "blogs.example.com,in_scope,artifact-blog,,,op,\n")
+        path = os.path.join(self.tmp, "shadow.csv")
+        with open(path, "w") as fh:
+            fh.write(shadow)
+        out = explain("blogs.example.com", active=True, scope_path=path)
+        self.assertFalse(out["authorized"])
+        self.assertIn("most-restrictive-wins", out["rule"])
+        classes = {c["class"] for c in out["candidates"]}
+        self.assertEqual(classes, {"recon_only", "in_scope"})
+        self.assertEqual(out["winning_row"], "*.example.com")
+        # the same rows authorize passive recon — the rule is named
+        passive = explain("blogs.example.com", active=False, scope_path=path)
+        self.assertTrue(passive["authorized"])
+        self.assertIn("passive recon", passive["rule"])
+
 
 if __name__ == "__main__":
     unittest.main()
+

@@ -186,6 +186,25 @@ class SniperEngineTests(unittest.TestCase):
         self.assertEqual(out.returncode, 2)
         self.assertIn("not found", out.stderr)
 
+    def test_severity_context_gate_kills_css_prose_fp(self):
+        """Field defect (Halodoc benchmark): `high z-index` in inline CSS
+        produced two false HIGH findings. Bare severity words now need a
+        severity/security context; explicit markers always classify."""
+        scan = "\n".join([
+            "div.modal { z-index: 9999; }",
+            "high z-index on the overlay layer",
+            "medium confidence, needs a second run",
+            "severity: high on /api/admin",
+            "[high] reflected XSS in /search",
+            "the vulnerability risk is high",
+        ]) + "\n"
+        out = self.snipe(self.write("css.txt", scan))
+        self.assertEqual(out.returncode, 0, out.stderr)
+        self.assertIn("HIGH=3", out.stdout)     # marker + bracket + context
+        self.assertIn("MEDIUM=0", out.stdout)   # prose confidence is not a sev
+        self.assertNotIn("z-index: 9999; }", out.stdout.split("coverage")[0])
+
 
 if __name__ == "__main__":
     unittest.main()
+

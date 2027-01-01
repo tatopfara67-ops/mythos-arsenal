@@ -68,6 +68,7 @@ except ModuleNotFoundError:  # mcp SDK 2.x reduced mcp.server.fastmcp to a
     from fastmcp import FastMCP  # noqa: E402
 
 from arsenal.scope_gate import check_target, load_scope  # noqa: E402
+from arsenal import scope_gate as _scope_gate  # noqa: E402
 from arsenal import genver as _genver  # noqa: E402
 from arsenal import hypotheses as _hyp  # noqa: E402
 from arsenal import chain_engine as _chain  # noqa: E402
@@ -263,6 +264,14 @@ def scope_check(target: str, active: bool = True) -> dict:
     active=True simulates an active request (needs class in_scope);
     active=False simulates passive sources (recon_only suffices)."""
     return check_target(target, active=active).as_dict()
+
+
+@mcp.tool()
+def scope_explain(target: str, active: bool = True) -> dict:
+    """Why did the gate decide what it decided? Every candidate row, the
+    winning row, and the rule (most-restrictive-wins included) — the
+    operator-facing twin of scope_check."""
+    return _scope_gate.explain(target, active=active)
 
 
 @mcp.tool()
@@ -584,6 +593,16 @@ def dns_resolve(program: str, host: str) -> dict:
     return _passive.dns_resolve(_norm_program(program), host)
 
 
+@mcp.tool()
+def dns_resolve_batch(program: str, hosts: list[str],
+                      collapse_nxdomain: bool = True) -> dict:
+    """Resolve a host list with ledger-economical bookkeeping: one record
+    per resolved host, one collapsed record per identical NXDOMAIN class
+    (the field fix for the 210-identical-record DNS round). Passive."""
+    return _passive.dns_resolve_batch(_norm_program(program), hosts,
+                                      collapse_nxdomain=collapse_nxdomain)
+
+
 # ---------------------------------------------------------------- active
 
 @mcp.tool()
@@ -833,7 +852,7 @@ def main(argv=None) -> int:
     if "--selftest" in argv:
         return _selftest()
     if "--version" in argv:
-        print("mythos-arsenal 1.0.0 (46 tools; charter v1.32.0)")
+        print("mythos-arsenal 1.0.0 (48 tools; charter v1.32.0)")
         return 0
     _require_corpus()
     mcp.run()

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import io
+import os
 import time
 import urllib.error
 import urllib.request
@@ -10,7 +11,25 @@ import urllib.request
 from .. import ledger
 from ..scope_gate import CheckResult, ScopeViolation, guard, guard_canary
 
-UA = "MythosArsenal/1.0 (authorized-research; scope-gated)"
+DEFAULT_UA = "MythosArsenal/1.0 (authorized-research; scope-gated)"
+# Legacy alias: the import-time default. Runtime callers use current_ua()
+# so an operator's MYTHOS_ARSENAL_UA set after import still applies.
+UA = DEFAULT_UA
+
+
+def current_ua() -> str:
+    """The User-Agent every arsenal request carries.
+
+    Field defect (Halodoc benchmark, 2026-12-25): the UA was hardcoded, so a
+    program that mandates a researcher UA (e.g. `security_researcher`)
+    could only be satisfied by monkeypatching this module. The env hook
+    `MYTHOS_ARSENAL_UA` fixes that without touching code. Values containing
+    CR/LF are refused (header-injection guard) and fall back to the default.
+    """
+    raw = os.environ.get("MYTHOS_ARSENAL_UA", "").strip()
+    if raw and "\r" not in raw and "\n" not in raw:
+        return raw
+    return DEFAULT_UA
 
 
 def require_scope(program: str, target: str, active: bool = True) -> CheckResult:
@@ -57,7 +76,7 @@ def http_fetch(url: str, method: str = "GET", headers: dict | None = None,
     Never raises for HTTP status codes; raises only on network failure.
     """
     req = urllib.request.Request(url, method=method.upper())
-    req.add_header("User-Agent", UA)
+    req.add_header("User-Agent", current_ua())
     for k, v in (headers or {}).items():
         req.add_header(k, v)
     data = body.encode("utf-8") if body is not None else None
