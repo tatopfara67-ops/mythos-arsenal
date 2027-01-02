@@ -13,7 +13,7 @@
 
 ## A. Sudah ditutup
 
-Komit: `1a45d02` (1 Januari 2027) — terverifikasi di remote `main`.
+### Gelombang 1 — komit `1a45d02`
 
 | ID | Masalah | Bukti lapangan | Perbaikan | Tes pengunci |
 |---|---|---|---|---|
@@ -26,54 +26,55 @@ Komit: `1a45d02` (1 Januari 2027) — terverifikasi di remote `main`.
 | K-7 | Dua defect berbeda berbagi ID H-010 | Kegagalan anti-otomasi OTP dan takeover Leadpages sama-sama tercatat sebagai H-010 | `register` menolak duplikat surface+claim; `audit_ids` memeriksa berkas mentah untuk ID ganda dan celah penomoran | `test_register_refuses_duplicate_claim`, `test_audit_ids_surfaces_a_raw_duplicate_id` |
 | K-8 | Instrumentasi dan dokumentasi tertinggal | 6 dari 10 alat tanpa kolom ms/ctx; README menyatakan 59 bundle/37 alat/277 tes padahal realita 62/48/332 | Waktu ditambahkan ke alat pasif dan probe; seluruh hitungan disinkronkan; versi dua bundle dinaikkan | Validator bundle + tes kemasan |
 
-**Dampak neto:** 332 unit test (naik dari 324), 62 bundle lolos validator, 48 alat MCP, auditor PASS. Tidak ada skill atau alat yang dihapus; dua alat baru ditambahkan (`dns_resolve_batch`, `scope_explain`).
+### Gelombang 2 — komit `aba9175`
+
+| ID | Masalah | Bukti lapangan | Perbaikan | Tes pengunci |
+|---|---|---|---|---|
+| B1 | Cakupan organ tidak pernah diukur instrumen | Rekor Sesi 12: 17 baris skill pada 11 sesi, 13 dari 62 organ menyala | `session_log.metrics` menghitung roster, organ tereksekusi, rasio, dan daftar organ yang tidak jalan; `render` mencetak tabel cakupan | `test_coverage_counts_executed_organs_against_roster` |
+| B2 | Amplop balik alat tidak standar | 6 dari 10 alat tanpa `ms`; tidak ada alat yang mengembalikan ukuran konteks | `util.envelope` menambahkan `ok`, `ms`, `ctx_bytes` ke semua alat jaringan: ct_subdomains, dns_resolve, dns_resolve_batch, http_probe, content_discover, api_introspect, js_analyze | `test_network_tools_return_the_envelope` |
+| B6 | Registry takeover belum punya fingerprint Leadpages | H-001 tidak bisa dinaikkan kelas tanpa fingerprint bertanggal | Baris Leadpages ditambahkan dengan bukti lapangan 2026-12-25 (marker 404 "No page is linked to this domain." + sibling yang sudah diklaim); Figma Sites ditandai jangan diklaim sampai marker teramati | Tabel signature + catatan larangan klaim |
+| B7 | Artefak besar bisa terbaca penuh ke konteks | Empat artefak 1.083.440 byte; pembacaan penuh 270.860 token vs digest 2.871 | Artefak di atas 200 KB ditandai `artifact_oversize` + `digest_hint`; bukti tetap disimpan di disk, tidak masuk konteks | `test_oversize_artifact_is_flagged_not_read` |
+| B8 | Audit H-ID hanya per program | Tabrakan H-010 terjadi lintas sesi/program | `hypotheses.audit_ids_aggregate` memeriksa semua engagement dan melaporkan klaim yang sama di lebih dari satu program; audit per program kini hanya menghitung baris registrasi (baris closure bukan duplikat) | `test_aggregate_audit_sees_cross_program_claim` |
+
+**Dampak neto gelombang 2:** 336 unit test (naik dari 332), validator PASS 62 bundle, selftest 48 alat, auditor PASS. Tidak ada fitur lama yang dihapus.
+
+---
+
+## A2. Sudah tersedia sebelum catatan ini (diverifikasi ulang)
+
+Dua item yang sempat dicurigai terbuka ternyata sudah ada di repo. Jangan dikerjakan ulang:
+
+- **State terpadu (P0-C).** `arsenal/orchestrator.py` sudah menyimpan satu schema `mythos-engagement-state/1` di `engagements/<program>/state.json`, dengan atomic write (`tmp + os.replace`), angka ledger yang dihitung ulang dari ledger (bukan dari kata caller), deteksi divergensi saat resume, dan phase gate yang menolak transisi tanpa record exit-gate. Ini menutup kebutuhan state Meta-Brain/Bug Hunter/Agent Architecture dalam satu format.
+- **Orchestrator runtime (P1).** `orchestrate`, `phase_advance`, dan `state_resume` sudah menjalankan kontrak fase dari ledger. Eksekusi tetap di tangan operator karena doktrin generator/verifier memisahkan pembuat klaim dari penverifikasi; tidak ada executor otonom yang hilang, yang hilang justru kalau executor otonom ditambahkan.
 
 ---
 
 ## B. Masih terbuka — kerjakan berurut
-
-### B1. Cakupan organ rendah (13 dari 62)
-- **Bukti:** rekor Sesi 12 (komit `96d112f`) mencatat 17 baris skill pada 11 sesi dan 13 dari 62 organ yang benar-benar menyala.
-- **Sudah dikerjakan:** disiplin full-roster dibuat struktural — organ yang dieksekusi memuat kerangkanya dari bridge bundle yang tersinkron.
-- **Belum:** cakupan belum menjadi gerbang. Tambahkan rasio organ tereksekusi terhadap roster di session log, dan tolak sesi yang tidak menjalankan organ wajib fase tersebut.
-- **Ukuran sukses:** rasio cakupan tercetak di setiap akhir sesi dan dibandingkan dengan sesi sebelumnya.
-
-### B2. Instrumentasi belum seragam
-- **Bukti:** kolom ms/ctx kosong untuk sebagian besar alat pada lembar Metrik Skill.
-- **Sudah dikerjakan:** alat pasif dan probe kini mengembalikan `ms`.
-- **Belum:** `ctx_bytes` belum ada di semua alat. Standarkan amplop balik `ok, ms, ctx_bytes, rid` untuk seluruh alat MCP.
-- **Ukuran sukses:** satu tes memastikan setiap alat mengembalikan keempat kunci.
-
-### B3. State terpadu (P0-C)
-- **Bukti:** handoff Sesi 38 menandai item ini TERBUKA; state Meta-Brain, Bug Hunter, dan Agent Architecture belum satu format.
-- **Risiko:** resume antar sesi bisa kehilangan status atau membaca format lama.
-- **Arah:** pohon `engagements/` dengan atomic writes; satu schema state untuk ketiganya; migrasi pembaca untuk format lama (jangan hapus format lama sebelum pembaca migrasi terbukti).
-- **Ukuran sukses:** resume dari state sesi sebelumnya memuat kernel dan daftar hipotesis tanpa kehilangan baris.
-
-### B4. Orchestrator runtime (P1)
-- **Bukti:** handoff Sesi 38 menandai TERBUKA (fase 5 roadmap).
-- **Risiko:** orkestrasi masih mengandalkan disiplin prompt, bukan mekanisme runtime.
-- **Arah:** loader kernel di lapisan orkestrasi sudah ada (`get_skill` menyuntikkan binding); langkah berikutnya adalah eksekusi fase yang dipinjam dari state, bukan dari ingatan model.
 
 ### B5. CI GitHub terkunci billing
 - **Bukti:** setiap run Actions gagal dengan pola yang sama — job dibuat, nol langkah berjalan.
 - **Dampak:** gerbang hanya hijau di lokal; PR eksternal tidak terlindungi.
 - **Aksi:** operator menyelesaikan billing akun GitHub. Tidak ada perbaikan kode yang bisa mengubah ini.
 
-### B6. Fingerprint takeover belum lengkap
-- **Bukti:** rekomendasi P2 benchmark — registry belum punya fingerprint Leadpages dan Figma Sites, sehingga H-001 tidak bisa dinaikkan kelas tanpa fingerprint bertanggal.
-- **Arah:** tambahkan fingerprint bertanggal ke `references/takeover-signatures.md` dan uji pada lab sendiri; jangan klaim verifikasi pada penyedia pihak ketiga tanpa bukti.
+### B6-residual. Marker Figma Sites belum terverifikasi
+- **Bukti:** lapangan hanya melihat Figma Sites yang sudah diklaim (academy, halocoins, research); tidak ada marker unclaimed yang teramati.
+- **Aturan:** jangan tambahkan baris Figma ke tabel signature sebelum marker bertanggal direkam dari observasi terkendali. Klaim tanpa marker adalah hallucination risk.
 
-### B7. Artefak besar masih keluar konteks
-- **Bukti:** empat artefak terbesar total 1.083.440 byte; pembacaan penuh diperkirakan 270.860 token, digest 2.871 token (1,06 persen).
-- **Sudah dikerjakan:** token-sniper menutup kasus ini dengan digest.
-- **Belum:** belum ada aturan wajib yang menolak pembacaan penuh artefak di atas ambang tertentu. Tambahkan penolakan terstruktur di `http_probe`/`save_artifact` untuk artefak di atas 200 KB, arahkan ke digest.
-- **Ukuran sukses:** artefak besar tidak pernah masuk konteks tanpa digest, terbukti oleh tes.
+### B1-residual. Cakupan diukur, belum ditegakkan
+- **Sudah:** rasio cakupan tercetak di `session_log.metrics` dan `render`.
+- **Belum:** belum ada gerbang yang menolak penutupan sesi bila organ wajib fase tidak dieksekusi. Tambahkan aturan per fase (organ minimum) dan uji dengan sesi sengaja kurang.
 
-### B8. H-ID lintas program
-- **Bukti:** tabrakan H-010 terjadi pada sesi berbeda; audit saat ini berbasis satu program.
-- **Belum:** tidak ada registry lintas program. Tambahkan audit agregat pada tingkat engagement yang mendeteksi ID dan klaim yang sama di seluruh program.
-- **Ukuran sukses:** `audit_ids` agregat melaporkan tabrakan lintas program.
+### B2-residual. Alat tata kelola sengaja dikecualikan
+- **Sudah:** semua alat jaringan memakai amplop `ok, ms, ctx_bytes`.
+- **Belum:** alat murni tata kelola/kueri (list_skills, scope_check, cvss3_score, dan sejenisnya) tidak punya `ms` karena tidak melakukan I/O; ini keputusan desain, bukan celah. Catat di dokumentasi agar tidak dianggap kelalaian.
+
+### B9. Hitungan README belum dikunci tes
+- **Bukti:** drift 59/37/277 ke 62/48/336 baru terlihat saat diaudit.
+- **Arah:** tambahkan tes yang membaca README/INSTALL dan membandingkan angka bundle/alat/tes dengan realita (validator, selftest, jumlah test). Satu tes mencegah seluruh kelas drift ini.
+
+### B10. Envelope `ctx_bytes` belum masuk dokumentasi skill
+- **Sudah:** alat mengembalikannya.
+- **Belum:** SKILL.md spine/meta-brain belum menyebut arti `ctx_bytes` dan kapan operator harus memakai angka itu. Tambahkan satu paragraf di referensi ekonomi token.
 
 ---
 
@@ -95,6 +96,7 @@ Komit: `1a45d02` (1 Januari 2027) — terverifikasi di remote `main`.
 | 2026-12-25 s.d. 2026-12-31 | Sesi 6-12: 9 temuan, termasuk H-010 ganda dan H-011 CORS bersyarat | Temuan dilaporkan; cacat pembukuan diperbaiki |
 | 2026-12-28 | Antrean wave-two dan token-thrift selesai; CI mulai menunjukkan pola billing-lock | CI masih terbuka (B5) |
 | 2027-01-01 | Komit 1a45d02: delapan kelemahan ditutup, hitungan disinkronkan | Selesai |
+| 2027-01-02 | Komit aba9175: cakupan organ, amplop alat, penjaga artefak besar, audit lintas program, fingerprint Leadpages | Selesai |
 
 ---
 
@@ -102,7 +104,7 @@ Komit: `1a45d02` (1 Januari 2027) — terverifikasi di remote `main`.
 
 ```bash
 cd repo/agentic-skills
-python3 -m unittest discover -s arsenal/tests          # 332 test
+python3 -m unittest discover -s arsenal/tests          # 336 test
 python3 scripts/validate_skill.py --all                # 62 bundle, 1 warning
 python3 -m arsenal.server --selftest                   # 48 alat MCP
 python3 auditor/audit_report.py examples/worked-engagement/report.md
