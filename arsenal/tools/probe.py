@@ -64,6 +64,7 @@ def http_probe(program: str, url: str, method: str = "GET",
         note = (note + " canary poll").strip()
     else:
         util.require_scope(program, url, active=True)
+    started = time.monotonic()
     try:
         r = util.http_fetch(url, method=method, headers=headers, body=body,
                             timeout=timeout)
@@ -74,8 +75,9 @@ def http_probe(program: str, url: str, method: str = "GET",
         rid = ledger.append(program, "%s %s" % (method, url.split("//", 1)[-1][:100]),
                             url, "network-error %s" % exc.__class__.__name__,
                             "", tag, note)
-        return {"ok": False, "rid": rid, "url": url,
-                "error": "%s: %s" % (exc.__class__.__name__, exc)}
+        return util.envelope({"ok": False, "rid": rid, "url": url,
+                              "error": "%s: %s" % (exc.__class__.__name__,
+                                                   exc)}, started)
     rid = ledger.append(program, "%s %s" % (method, url.split("//", 1)[-1][:100]),
                         url, "%s %s" % (r["status"], (r["reason"] or "")[:40]),
                         "%dB" % len(r["body"]), tag,
@@ -86,7 +88,11 @@ def http_probe(program: str, url: str, method: str = "GET",
     if save_body and r["body"]:
         out["artifact"] = util.save_artifact(
             program, "%s.body" % rid, r["body"])
-    return out
+        if util.artifact_oversize(r["body"]):
+            out["artifact_oversize"] = True
+            out["digest_hint"] = ("token-sniper: digest the artifact, "
+                                  "never read it wholesale")
+    return util.envelope(out, started)
 
 
 def _calibrate(program: str, base: str, timeout: int) -> dict:
@@ -128,6 +134,7 @@ def content_discover(program: str, base_url: str, wordlist: str = "default",
     the product, signal is. Extension '' (bare path) is always included.
     """
     util.require_scope(program, base_url, active=True)
+    started = time.monotonic()
     base = base_url.rstrip("/")
     words = _load_wordlist(wordlist)[:max_requests]
     exts = list(dict.fromkeys([""] + list(extensions or [])))
@@ -169,8 +176,8 @@ def content_discover(program: str, base_url: str, wordlist: str = "default",
             findings.append({"path": "/" + path_, "status": status,
                              "size": size, "rid": rid,
                              "location": r["location"][:120]})
-    return {"ok": True, "base": base, "probes": probe_count,
-            "calibration": cal, "findings": findings}
+    return util.envelope({"ok": True, "base": base, "probes": probe_count,
+                          "calibration": cal, "findings": findings}, started)
 
 
 def api_introspect(program: str, base_url: str, timeout: int = 12,
@@ -179,6 +186,7 @@ def api_introspect(program: str, base_url: str, timeout: int = 12,
     list + one GraphQL introspection POST). Read-only queries only, with
     a courteous delay between requests — authorized is not unlimited."""
     util.require_scope(program, base_url, active=True)
+    started = time.monotonic()
     base = base_url.rstrip("/")
     found = []
     for endpoint in _DOC_ENDPOINTS:
@@ -231,5 +239,6 @@ def api_introspect(program: str, base_url: str, timeout: int = 12,
                     program, "api_%s.body" % endpoint.strip("/").replace("/", "_"),
                     r["body"])
         found.append(entry)
-    return {"ok": True, "base": base, "probed": len(_DOC_ENDPOINTS),
-            "found": found}
+    return util.envelope({"ok": True, "base": base,
+                          "probed": len(_DOC_ENDPOINTS),
+                          "found": found}, started)

@@ -10,6 +10,7 @@ Secrets policy (hard rule, mechanically enforced here):
 from __future__ import annotations
 
 import re
+import time
 
 from .. import ledger
 from . import util
@@ -48,14 +49,16 @@ def js_analyze(program: str, url: str, timeout: int = 20) -> dict:
     total is sent to the target.
     """
     util.require_scope(program, url, active=True)
+    started = time.monotonic()
     r = util.http_fetch(url, timeout=timeout)
     rid = ledger.append(program, "js_analyze", "fetch %s" % url,
                         "%s %dB" % (r["status"], len(r["body"])),
                         "%dB" % len(r["body"]), "FACT",
                         "sha12=%s" % r["sha12"])
     if r["status"] != 200 or not r["body"]:
-        return {"ok": False, "rid": rid, "status": r["status"],
-                "error": "asset not retrievable (status %s)" % r["status"]}
+        return util.envelope({"ok": False, "rid": rid, "status": r["status"],
+                              "error": "asset not retrievable (status %s)"
+                                       % r["status"]}, started)
     text = r["body"].decode("utf-8", "replace")
     artifact = util.save_artifact(
         program, "js_%s.body" % rid, r["body"])
@@ -89,7 +92,7 @@ def js_analyze(program: str, url: str, timeout: int = 20) -> dict:
         % (len(endpoints), len(secrets), len(sourcemaps)),
         "%dB" % len(r["body"]), "SURFACE",
         "artifact=%s" % artifact)
-    return {
+    return util.envelope({
         "ok": True, "rid": rid, "surface_rid": rid_surface,
         "status": r["status"], "artifact": artifact,
         "endpoints": endpoints[:120],
@@ -97,4 +100,4 @@ def js_analyze(program: str, url: str, timeout: int = 20) -> dict:
         "commented_routes": commented[:40],
         "secret_hints": secrets[:20],
         "sourcemaps": sourcemaps[:10],
-    }
+    }, started)

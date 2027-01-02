@@ -162,7 +162,11 @@ def audit_ids(program: str) -> dict:
                 except ValueError:
                     continue
                 hid = str(row.get("id", ""))
-                if _HID_RE.match(hid):
+                # count registration rows only: a closure row legitimately
+                # repeats the id, and counting it would flag every closed
+                # hypothesis as a duplicate
+                if (_HID_RE.match(hid)
+                        and str(row.get("status", "")).lower() == "open"):
                     seen[hid] = seen.get(hid, 0) + 1
     duplicates = {hid: count for hid, count in seen.items() if count > 1}
     nums = sorted(int(_HID_RE.match(hid).group(1)) for hid in seen)
@@ -170,6 +174,42 @@ def audit_ids(program: str) -> dict:
     gaps = [n for n in range(1, (nums[-1] if nums else 0) + 1)
             if n not in present]
     return {"count": len(seen), "duplicates": duplicates, "gaps": gaps}
+
+
+def audit_ids_aggregate() -> dict:
+    """Cross-program audit of the H-id namespace.
+
+    The Halodoc collision (two different defects both recorded as H-010)
+    happened across sessions; a per-program audit cannot see the same
+    claim registered under another program slug. This walks every
+    engagement directory, runs the raw audit per program, and reports the
+    same surface+claim appearing in more than one program.
+    """
+    base = paths.engagements_dir()
+    programs: dict[str, dict] = {}
+    claims: dict[str, list[tuple[str, str]]] = {}
+    if os.path.isdir(base):
+        for name in sorted(os.listdir(base)):
+            if not os.path.isdir(os.path.join(base, name)):
+                continue
+            audit = audit_ids(name)
+            if audit["count"]:
+                programs[name] = audit
+            for hid, row in _fold(name).items():
+                key = _norm_key(str(row.get("surface", "")),
+                                str(row.get("claim", "")))
+                claims.setdefault(key, []).append((name, str(hid)))
+    collisions = []
+    for key, owners in claims.items():
+        langs = {owner[0] for owner in owners}
+        if len(langs) > 1:
+            collisions.append({
+                "programs": sorted(langs),
+                "ids": [owner[1] for owner in owners],
+                "claim_key": key[:120],
+            })
+    return {"programs": programs,
+            "cross_program_claim_collisions": collisions}
 
 
 def register(program: str, surface: str, obs: str, claim: str, pred: str,

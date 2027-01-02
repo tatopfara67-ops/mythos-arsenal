@@ -100,6 +100,7 @@ def ct_subdomains(program: str, domain: str, timeout: int = 25,
     never a crash, and never a silent single-source hole.
     """
     util.require_scope(program, domain, active=False)
+    started = time.monotonic()
     wanted = sources or [name for name, _fetch in _CT_LADDER]
     # resolve at call time so a source can be swapped (tests, operators)
     ladder = tuple((name, _CT_FUNCS[name]) for name in wanted
@@ -139,19 +140,20 @@ def ct_subdomains(program: str, domain: str, timeout: int = 25,
                             % (source, rung, len(ladder),
                                ";".join(ordered[:12])
                                + ("…" if len(ordered) > 12 else "")))
-        return {"ok": True, "rid": rid, "count": len(ordered),
-                "names": ordered, "source": source,
-                "attempts": attempts, "ms": ms}
+        return util.envelope({"ok": True, "rid": rid, "count": len(ordered),
+                              "names": ordered, "source": source,
+                              "attempts": attempts, "ms": ms}, started)
     rid = ledger.append(program, "ct_subdomains",
                         "CT lookup %s (ladder exhausted)" % domain,
                         "all %d sources failed or empty" % len(ladder),
                         "", "FACT",
                         "attempts=%s" % ";".join(a["source"] for a in attempts))
-    return {"ok": False, "rid": rid, "names": [], "attempts": attempts,
-            "error": "CT ladder exhausted (%s)"
-                     % ", ".join("%s: %s" % (a["source"],
-                                            a.get("error", "empty"))
-                                for a in attempts)}
+    return util.envelope({"ok": False, "rid": rid, "names": [],
+                          "attempts": attempts,
+                          "error": "CT ladder exhausted (%s)"
+                          % ", ".join("%s: %s" % (a["source"],
+                                                 a.get("error", "empty"))
+                                      for a in attempts)}, started)
 
 
 # --- DNS -----------------------------------------------------------------
@@ -202,15 +204,16 @@ def dns_resolve(program: str, host: str) -> dict:
         rid = ledger.append(program, "dns_resolve", "resolve %s" % host,
                             "NXDOMAIN/unresolvable (%s)"
                             % result["error_class"], "", "FACT", "")
-        return {"ok": False, "rid": rid, "host": host, "addresses": [],
-                "error": result["error"], "ms": ms}
+        return util.envelope({"ok": False, "rid": rid, "host": host,
+                              "addresses": [], "error": result["error"],
+                              "ms": ms}, started)
     rid = ledger.append(program, "dns_resolve", "resolve %s" % host,
                         "A %s" % ",".join(result["addresses"][:6]),
                         "", "FACT",
                         "cname=%s" % result["cname"] if result["cname"] else "")
     result["rid"] = rid
     result["ms"] = ms
-    return result
+    return util.envelope(result, started)
 
 
 def dns_resolve_batch(program: str, hosts: list[str],
@@ -263,7 +266,10 @@ def dns_resolve_batch(program: str, hosts: list[str],
                           "NXDOMAIN/unresolvable (%s)" % err, "", "FACT", "")
             records_written += 1
     ms = int((time.monotonic() - started) * 1000)
-    return {"ok": True, "hosts": len(ordered_hosts), "resolved": resolved,
-            "failed": [{"host": h, "error": e} for h, e in failed],
-            "collapsed": collapsed, "records_written": records_written,
-            "ms": ms}
+    return util.envelope({"ok": True, "hosts": len(ordered_hosts),
+                          "resolved": resolved,
+                          "failed": [{"host": h, "error": e}
+                                     for h, e in failed],
+                          "collapsed": collapsed,
+                          "records_written": records_written,
+                          "ms": ms}, started)

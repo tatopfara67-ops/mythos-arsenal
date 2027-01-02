@@ -22,6 +22,7 @@ A takeover candidate needs TWO records before it earns a Phase-2 hypothesis:
 | Tumblr (`*.tumblr.com`) | "There's nothing here." | |
 | WordPress VIP / wpengine (`*.wpengine.com`) | "The site you were looking for…" | |
 | Zendesk (`*.zendesk.com`) | help-center "not found" page | |
+| Leadpages (`custom-proxy.leadpages.net` CNAME) | 404 body "No page is linked to this domain." | Field-verified 2026-12-25 on `marketing.medisend.halodoc.com` and `stage-marketing.medisend.halodoc.com`; the claimed sibling `marketing.halodoc.com` served 200, so the differential (same provider, one unclaimed, one claimed) is the evidence. Claim path requires owning the Leadpages account — never register during recon. |
 | Helpjuice/HelpScout/Ghost/Readme style SaaS hosts | their branded 404 tenant page | pattern: branded 404 + tenant in CNAME |
 
 Rules of the table:
@@ -35,6 +36,12 @@ Rules of the table:
 * CloudFront claims are the most misreported class in public reports.
   Require the x-cache error shape AND an SNI mismatch observation, and set
   a low prior until a controlled check exists.
+* **Unverified, do not claim:** Figma Sites. The field observed live Figma
+  sites on `academy.halodoc.com`, `halocoins.halodoc.com`, and
+  `research.halodoc.com` (claimed pages, not dangling), but no unclaimed
+  marker was observed. A Figma Sites row enters this table only after a
+  dated marker is recorded from a controlled observation; until then the
+  class stays a hypothesis, not a signature.
 
 ## Procedure
 

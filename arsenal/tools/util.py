@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import io
+import json
 import os
 import time
 import urllib.error
@@ -118,6 +119,36 @@ def compact(r: dict, body_limit: int = 0) -> dict:
             out[key] = val[:120]
     if body_limit:
         out["body_head"] = r["body"][:body_limit].decode("utf-8", "replace")
+    return out
+
+
+OVERSIZE_ARTIFACT = 200_000  # bytes; above this, digest instead of reading
+
+
+def artifact_oversize(payload: bytes) -> bool:
+    """Field rule: a body past 200 KB is evidence on disk, never context.
+    The tool return carries the flag so the operator (and the cortex) is
+    told to digest it with token-sniper instead of reading it wholesale."""
+    return len(payload) > OVERSIZE_ARTIFACT
+
+
+def envelope(out: dict, started: float) -> dict:
+    """The standard tool-return envelope: ok, ms, ctx_bytes.
+
+    Field defect this closes: six of ten network tools returned no timing
+    and none returned the context size, so the skill economy could not be
+    measured from the field. `ms` is preserved when the tool measured it
+    itself; `ctx_bytes` is the serialized size of the return before the
+    field is added (an honest estimate, not a pretence of exactness).
+    """
+    out.setdefault("ok", True)
+    if "ms" not in out:
+        out["ms"] = int((time.monotonic() - started) * 1000)
+    if "ctx_bytes" not in out:
+        try:
+            out["ctx_bytes"] = len(json.dumps(out, default=str))
+        except Exception:
+            out["ctx_bytes"] = 0
     return out
 
 

@@ -206,6 +206,22 @@ class TestCognitiveTrail(unittest.TestCase):
         text_b = _sl.render(self.program, session="run-b")
         self.assertIn("first signal of run b", text_b)
 
+    def test_coverage_counts_executed_organs_against_roster(self):
+        skills = os.path.join(self.tmp, "skills")
+        for name in ("organ-a", "organ-b", "organ-c"):
+            os.makedirs(os.path.join(skills, name), exist_ok=True)
+        os.environ["MYTHOS_ARSENAL_SKILLS"] = skills
+        self.addCleanup(os.environ.pop, "MYTHOS_ARSENAL_SKILLS", None)
+        _sl.skill(self.program, "recon", "organ-a", "trigger", "EXECUTED")
+        _sl.skill(self.program, "recon", "organ-b", "trigger", "BLOCKED")
+        cov = _sl.metrics(self.program)["coverage"]
+        self.assertEqual(cov["roster"], 3)
+        self.assertEqual(cov["executed"], 1)
+        self.assertEqual(cov["ratio"], round(1 / 3, 3))
+        self.assertEqual(cov["missing"], ["organ-b", "organ-c"])
+        self.assertIn("Organ coverage", _sl.render(self.program))
+
 
 if __name__ == "__main__":
     unittest.main()
+

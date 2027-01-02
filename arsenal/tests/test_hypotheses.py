@@ -211,7 +211,27 @@ class TestHypotheses(unittest.TestCase):
         self.assertEqual(audit["duplicates"], {"H-001": 2})
         self.assertEqual(audit["gaps"], [])
 
+    def test_aggregate_audit_sees_cross_program_claim(self):
+        self._register()
+        other = "unit-hyp-2"
+        ledger.append(other, "curl", "GET /admin", "403", "0B", "FACT", "")
+        hyp.register(other, surface="t.example/admin",
+                     obs="403 differs from WAF 403",
+                     claim="path-based ACL bypassable by prefix",
+                     pred="prefix /admin/../public returns 200",
+                     falsifier="3 bypass variants all fail",
+                     prior=0.35, prior_basis="class frequency",
+                     facts=["R-001"])
+        audit = hyp.audit_ids_aggregate()
+        self.assertIn(self.program, audit["programs"])
+        self.assertIn(other, audit["programs"])
+        self.assertEqual(len(audit["cross_program_claim_collisions"]), 1)
+        collision = audit["cross_program_claim_collisions"][0]
+        self.assertEqual(collision["programs"],
+                         sorted([other, self.program]))
+
 
 if __name__ == "__main__":
     unittest.main()
+
 

@@ -237,6 +237,17 @@ def rows(program: str) -> list[dict]:
     return out
 
 
+def _roster() -> list[str]:
+    """The organ roster: every bundle directory under skills/.
+    Field defect this closes: the benchmark could say 13 of 62 organs
+    fired, but the instrument never computed the ratio itself."""
+    d = paths.skills_dir()
+    if not os.path.isdir(d):
+        return []
+    return sorted(n for n in os.listdir(d)
+                  if os.path.isdir(os.path.join(d, n)))
+
+
 def _refused(tool_row: dict) -> bool:
     """A refusal signal is not only an exception: a 403, a 401, a timeout
     or an empty body is the edge saying no."""
@@ -325,6 +336,19 @@ def metrics(program: str, session: str = "") -> dict:
                    if isinstance(r.get("confidence"), (int, float))]
     skill_events = by_kind["skill"]
 
+    # ---- organ coverage (executed organs against the roster) ----------
+    executed = sorted({r.get("skill") for r in skill_events
+                       if r.get("verdict") == "EXECUTED" and r.get("skill")})
+    roster = _roster()
+    coverage = {
+        "roster": len(roster),
+        "executed": len(executed),
+        "ratio": (round(len(executed) / len(roster), 3)
+                  if roster else 0.0),
+        "missing": [n for n in roster if n not in executed],
+        "unrostered": [n for n in executed if n not in roster],
+    }
+
     return {
         "program": program,
         "session": session,
@@ -348,6 +372,7 @@ def metrics(program: str, session: str = "") -> dict:
                                   if r.get("verdict") == v)
                            for v in sorted({r.get("verdict", "")
                                             for r in skill_events})},
+        "coverage": coverage,
         "hypotheses_think": len(think_rows),
         "hypotheses_distinct": len({r.get("hid") for r in think_rows}),
         "confidence_mean": (round(sum(confidences) / len(confidences), 2)
@@ -392,6 +417,13 @@ def render(program: str, session: str = "") -> str:
     out += ["", "| Phase | Tool actions |", "| --- | --- |"]
     for phase, count in sorted(m["actions_per_phase"].items()):
         out.append("| %s | %d |" % (phase, count))
+    out += ["", "## Organ coverage", "",
+            "| Metric | Value |", "| --- | --- |",
+            "| roster | %d |" % m["coverage"]["roster"],
+            "| executed | %d |" % m["coverage"]["executed"],
+            "| ratio | %.3f |" % m["coverage"]["ratio"],
+            "| missing | %s |" % (", ".join(m["coverage"]["missing"][:12])
+                                  or "none")]
     out += ["", "## Skills exercised", "",
             ", ".join("`%s`" % s for s in m["skills"] or ["none"])]
     trail = [r for r in rows(program)

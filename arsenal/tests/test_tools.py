@@ -313,6 +313,33 @@ class TestTools(unittest.TestCase):
         self.assertIn("-rate", out["output_head"])
         self.assertIn("25", out["output_head"])
 
+    def test_network_tools_return_the_envelope(self):
+        outs = {
+            "probe": probe.http_probe(self.program, self.lab.base + "/"),
+            "dns": passive.dns_resolve(self.program, "127.0.0.1"),
+            "intro": probe.api_introspect(self.program, self.lab.base),
+            "js": jsrecon.js_analyze(self.program,
+                                     self.lab.base + "/app.js"),
+        }
+        for out in outs.values():
+            for key in ("ok", "ms", "ctx_bytes"):
+                self.assertIn(key, out)
+        # a primary ledger record carries rid; the introspection sweep
+        # writes many records and reports them per finding instead
+        for name in ("probe", "dns", "js"):
+            self.assertIn("rid", outs[name])
+
+    def test_oversize_artifact_is_flagged_not_read(self):
+        from unittest import mock
+        fake = {"status": 200, "reason": "OK", "headers": {},
+                "body": b"x" * 300000, "ms": 1, "sha12": "abc123",
+                "location": ""}
+        with mock.patch("arsenal.tools.util.http_fetch",
+                        return_value=fake):
+            out = probe.http_probe(self.program, "http://127.0.0.1:1/big")
+        self.assertTrue(out["artifact_oversize"])
+        self.assertIn("token-sniper", out["digest_hint"])
+        self.assertNotIn("body", out)
 
 class TestFieldFixes(unittest.TestCase):
     """Each test is a defect the Halodoc field benchmark recorded
@@ -393,6 +420,8 @@ class TestFieldFixes(unittest.TestCase):
                 os.environ["MYTHOS_ARSENAL_UA"] = old
 
 
+
 if __name__ == "__main__":
     unittest.main()
+
 
