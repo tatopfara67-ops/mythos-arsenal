@@ -38,7 +38,7 @@
 
 **Dampak neto gelombang 2:** 336 unit test (naik dari 332), validator PASS 62 bundle, selftest 48 alat, auditor PASS. Tidak ada fitur lama yang dihapus.
 
-### Gelombang 3 — komit sesi ini
+### Gelombang 3 — komit `5414692`
 
 | ID | Masalah | Bukti | Perbaikan | Tes pengunci |
 |---|---|---|---|---|
