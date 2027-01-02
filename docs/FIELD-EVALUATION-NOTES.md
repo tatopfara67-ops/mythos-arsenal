@@ -38,6 +38,17 @@
 
 **Dampak neto gelombang 2:** 336 unit test (naik dari 332), validator PASS 62 bundle, selftest 48 alat, auditor PASS. Tidak ada fitur lama yang dihapus.
 
+### Gelombang 3 — komit sesi ini
+
+| ID | Masalah | Bukti | Perbaikan | Tes pengunci |
+|---|---|---|---|---|
+| B1-residual | Cakupan diukur tapi tidak ditegakkan | Sesi bisa ditutup tanpa organ wajib fase | `session_log.coverage_gate(program, phase)` mengembalikan organ wajib yang belum tereksekusi; daftar minimum per fase tercatat di `PHASE_MINIMUM_ORGANS` | `test_coverage_gate_refuses_a_phase_missing_mandatory_organs` |
+| B9 | Hitungan README bisa tertinggal lagi | Drift 59/37/277 baru ketahuan saat diaudit | Tes membaca README dan membandingkan angka bundle/alat/tes dengan realita direktori skills, anotasi `@mcp.tool()`, dan metode `test_` | `test_readme_counts_are_locked_to_reality` |
+| Baru | Installasi tidak punya satu perintah pemeriksaan | Operator harus menebak corpus, scope, dan ledger saat memasang | `mythos-arsenal --doctor`: corpus, scope.csv, ledger writable, dnspython opsional, registry MCP; WARN tidak menggagalkan, FAIL menggagalkan | `test_doctor_passes_on_a_complete_install`, `test_doctor_fails_when_the_corpus_is_missing` |
+| B10 | `ctx_bytes` belum dijelaskan | Operator tidak tahu cara memakai angka itu | Paragraf amplop balik di `token-thrift/references/session-economy.md` dan `bundle-map.md`, termasuk pengecualian alat tata kelola | Validator + doktrin |
+
+**Dampak neto gelombang 3:** 340 unit test, validator PASS 62 bundle, selftest 48 alat, auditor PASS.
+
 ---
 
 ## A2. Sudah tersedia sebelum catatan ini (diverifikasi ulang)
@@ -60,24 +71,6 @@ Dua item yang sempat dicurigai terbuka ternyata sudah ada di repo. Jangan dikerj
 - **Bukti:** lapangan hanya melihat Figma Sites yang sudah diklaim (academy, halocoins, research); tidak ada marker unclaimed yang teramati.
 - **Aturan:** jangan tambahkan baris Figma ke tabel signature sebelum marker bertanggal direkam dari observasi terkendali. Klaim tanpa marker adalah hallucination risk.
 
-### B1-residual. Cakupan diukur, belum ditegakkan
-- **Sudah:** rasio cakupan tercetak di `session_log.metrics` dan `render`.
-- **Belum:** belum ada gerbang yang menolak penutupan sesi bila organ wajib fase tidak dieksekusi. Tambahkan aturan per fase (organ minimum) dan uji dengan sesi sengaja kurang.
-
-### B2-residual. Alat tata kelola sengaja dikecualikan
-- **Sudah:** semua alat jaringan memakai amplop `ok, ms, ctx_bytes`.
-- **Belum:** alat murni tata kelola/kueri (list_skills, scope_check, cvss3_score, dan sejenisnya) tidak punya `ms` karena tidak melakukan I/O; ini keputusan desain, bukan celah. Catat di dokumentasi agar tidak dianggap kelalaian.
-
-### B9. Hitungan README belum dikunci tes
-- **Bukti:** drift 59/37/277 ke 62/48/336 baru terlihat saat diaudit.
-- **Arah:** tambahkan tes yang membaca README/INSTALL dan membandingkan angka bundle/alat/tes dengan realita (validator, selftest, jumlah test). Satu tes mencegah seluruh kelas drift ini.
-
-### B10. Envelope `ctx_bytes` belum masuk dokumentasi skill
-- **Sudah:** alat mengembalikannya.
-- **Belum:** SKILL.md spine/meta-brain belum menyebut arti `ctx_bytes` dan kapan operator harus memakai angka itu. Tambahkan satu paragraf di referensi ekonomi token.
-
----
-
 ## C. Pola kegagalan — cegah berulang
 
 1. **Asumsi happy path.** Sumber tunggal, lingkungan tetap, jaringan selalu hidup. Setiap alat harus punya jalur gagal yang terstruktur dan tercatat.
@@ -97,6 +90,7 @@ Dua item yang sempat dicurigai terbuka ternyata sudah ada di repo. Jangan dikerj
 | 2026-12-28 | Antrean wave-two dan token-thrift selesai; CI mulai menunjukkan pola billing-lock | CI masih terbuka (B5) |
 | 2027-01-01 | Komit 1a45d02: delapan kelemahan ditutup, hitungan disinkronkan | Selesai |
 | 2027-01-02 | Komit aba9175: cakupan organ, amplop alat, penjaga artefak besar, audit lintas program, fingerprint Leadpages | Selesai |
+| 2027-01-02 | Gelombang 3: gerbang cakupan, tes kunci hitungan, `--doctor`, dokumentasi amplop | Selesai |
 
 ---
 
@@ -104,7 +98,7 @@ Dua item yang sempat dicurigai terbuka ternyata sudah ada di repo. Jangan dikerj
 
 ```bash
 cd repo/agentic-skills
-python3 -m unittest discover -s arsenal/tests          # 336 test
+python3 -m unittest discover -s arsenal/tests          # 340 test
 python3 scripts/validate_skill.py --all                # 62 bundle, 1 warning
 python3 -m arsenal.server --selftest                   # 48 alat MCP
 python3 auditor/audit_report.py examples/worked-engagement/report.md

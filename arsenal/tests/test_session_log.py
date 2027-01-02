@@ -221,7 +221,25 @@ class TestCognitiveTrail(unittest.TestCase):
         self.assertEqual(cov["missing"], ["organ-b", "organ-c"])
         self.assertIn("Organ coverage", _sl.render(self.program))
 
+    def test_coverage_gate_refuses_a_phase_missing_mandatory_organs(self):
+        skills = os.path.join(self.tmp, "skills")
+        for name in ("subdomain-hunter", "surface-cartographer",
+                     "content-discovery"):
+            os.makedirs(os.path.join(skills, name), exist_ok=True)
+        os.environ["MYTHOS_ARSENAL_SKILLS"] = skills
+        self.addCleanup(os.environ.pop, "MYTHOS_ARSENAL_SKILLS", None)
+        _sl.skill(self.program, "recon", "subdomain-hunter", "t", "EXECUTED")
+        gate = _sl.coverage_gate(self.program, 1)
+        self.assertFalse(gate["ok"])
+        self.assertEqual(gate["missing"], ["surface-cartographer"])
+        _sl.skill(self.program, "recon", "surface-cartographer", "t",
+                  "EXECUTED")
+        gate = _sl.coverage_gate(self.program, 1)
+        self.assertTrue(gate["ok"])
+        self.assertEqual(gate["missing"], [])
+
 
 if __name__ == "__main__":
     unittest.main()
+
 

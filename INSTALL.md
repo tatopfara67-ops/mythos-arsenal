@@ -10,6 +10,7 @@ client. The skills ride along — the server serves them.
 ```bash
 git clone https://github.com/tatopfara67-ops/mythos-arsenal
 cd mythos-arsenal && pip install -e .
+mythos-arsenal --doctor      # corpus, scope, ledger, registry — one screen
 mythos-arsenal --selftest    # must print: registered MCP tools (48)
 ```
 
@@ -81,6 +82,7 @@ cd mythos-arsenal && python3 -m arsenal.server --selftest
 | `MYTHOS_ARSENAL_SCOPE` | the authorization registry (deny-by-default) | `<root>/scope.csv` |
 | `MYTHOS_ARSENAL_ENGAGEMENTS` | where engagement state lives (gitignored by design) | `<root>/engagements` |
 | `MYTHOS_ARSENAL_SKILLS` | the skills tree the server serves | `<root>/skills` |
+| `MYTHOS_ARSENAL_UA` | the User-Agent every arsenal request carries (program rules often mandate a researcher UA; CR/LF values are refused) | `MythosArsenal/1.0 (authorized-research; scope-gated)` |
 | `LAB_PORT` / `LAB_EVENTS` | the proving-ground lab's port and event log | `3101` / lab-local |
 
 ## The two contracts that ride every install
@@ -96,6 +98,7 @@ cd mythos-arsenal && python3 -m arsenal.server --selftest
 
 ```bash
 mythos-arsenal --version     # mythos-arsenal 1.0.0 (48 tools; charter v1.32.0)
+mythos-arsenal --doctor     # RESULT: PASS (corpus, scope, ledger, registry)
 mythos-arsenal --selftest    # registered MCP tools (48) ... import OK
 ```
 

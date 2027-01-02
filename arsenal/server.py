@@ -846,9 +846,79 @@ def _require_corpus() -> None:
         sys.exit(2)
 
 
+def _doctor() -> int:
+    """Installation check: corpus, authorization registry, ledger
+    writability, optional depth, and the tool registry. WARN lines do not
+    fail the run; FAIL lines do. This is the command an operator runs
+    right after install, before wiring an MCP client."""
+    checks = []
+
+    skills = paths.skills_dir()
+    bundles = 0
+    if os.path.isdir(skills):
+        bundles = len([n for n in os.listdir(skills)
+                       if os.path.isdir(os.path.join(skills, n))])
+    checks.append(("skill corpus", "PASS" if bundles else "FAIL",
+                   "%d bundles at %s" % (bundles, skills) if bundles
+                   else "missing at %s — set MYTHOS_ARSENAL_ROOT"
+                        % skills))
+
+    scope = paths.scope_csv()
+    if os.path.isfile(scope):
+        checks.append(("scope.csv", "PASS", scope))
+    else:
+        checks.append(("scope.csv", "WARN",
+                       "missing at %s — deny-by-default means no traffic "
+                       "until a scope row exists" % scope))
+
+    engagements = paths.engagements_dir()
+    try:
+        os.makedirs(engagements, exist_ok=True)
+        probe = os.path.join(engagements, ".doctor-write-test")
+        with open(probe, "w", encoding="utf-8") as fh:
+            fh.write("ok")
+        os.unlink(probe)
+        checks.append(("ledger writable", "PASS", engagements))
+    except OSError as exc:
+        checks.append(("ledger writable", "FAIL",
+                       "%s: %s" % (engagements, exc)))
+
+    try:
+        import dns.resolver  # noqa: F401
+        checks.append(("dnspython (optional depth)", "PASS", "installed"))
+    except ImportError:
+        checks.append(("dnspython (optional depth)", "WARN",
+                       "not installed — CNAME/MX depth off "
+                       "(pip install dnspython)"))
+
+    try:
+        import asyncio
+
+        async def _count():
+            tools = await mcp.list_tools()
+            return len(tools)
+
+        count = asyncio.run(_count())
+        checks.append(("MCP registry", "PASS" if count else "FAIL",
+                       "%d tools" % count))
+    except Exception as exc:
+        checks.append(("MCP registry", "FAIL", str(exc)))
+
+    print("mythos-arsenal doctor")
+    failed = False
+    for name, status, detail in checks:
+        print("  [%s] %s — %s" % (status, name, detail))
+        failed = failed or status == "FAIL"
+    print("RESULT: %s" % ("FAIL" if failed else "PASS"))
+    return 1 if failed else 0
+
+
 def main(argv=None) -> int:
-    """Console-script entry (mythos-arsenal): --selftest, --version, serve."""
+    """Console-script entry (mythos-arsenal): --doctor, --selftest,
+    --version, serve."""
     argv = list(sys.argv[1:] if argv is None else argv)
+    if "--doctor" in argv:
+        return _doctor()
     if "--selftest" in argv:
         return _selftest()
     if "--version" in argv:

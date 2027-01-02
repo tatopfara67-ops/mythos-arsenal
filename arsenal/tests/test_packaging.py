@@ -121,6 +121,54 @@ class TestPackaging(unittest.TestCase):
             self.assertIn(anchor, doc,
                           "the install doc lost its %s story" % anchor)
 
+    def test_doctor_passes_on_a_complete_install(self):
+        import tempfile
+        import subprocess
+        import sys
+        root = tempfile.mkdtemp()
+        os.makedirs(os.path.join(root, "skills", "organ-a"), exist_ok=True)
+        with open(os.path.join(root, "scope.csv"), "w") as fh:
+            fh.write("127.0.0.1,in_scope,lab,,,op,\n")
+        env = dict(os.environ, MYTHOS_ARSENAL_ROOT=root)
+        out = subprocess.run(
+            [sys.executable, "-m", "arsenal.server", "--doctor"],
+            capture_output=True, text=True, env=env, timeout=120)
+        self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
+        self.assertIn("RESULT: PASS", out.stdout)
+
+    def test_doctor_fails_when_the_corpus_is_missing(self):
+        import tempfile
+        import subprocess
+        import sys
+        root = tempfile.mkdtemp()
+        env = dict(os.environ, MYTHOS_ARSENAL_ROOT=root)
+        out = subprocess.run(
+            [sys.executable, "-m", "arsenal.server", "--doctor"],
+            capture_output=True, text=True, env=env, timeout=120)
+        self.assertEqual(out.returncode, 1, out.stdout + out.stderr)
+        self.assertIn("RESULT: FAIL", out.stdout)
+        self.assertIn("skill corpus", out.stdout)
+
+    def test_readme_counts_are_locked_to_reality(self):
+        import re
+        readme = _read("README.md")
+        skills_dir = os.path.join(_TREE_ROOT, "skills")
+        bundles = len([n for n in os.listdir(skills_dir)
+                       if os.path.isdir(os.path.join(skills_dir, n))])
+        server = _read("arsenal", "server.py")
+        tools = len(re.findall(r"@mcp\.tool\(\)", server))
+        tests = 0
+        for name in os.listdir(os.path.join(_TREE_ROOT, "arsenal", "tests")):
+            if name.startswith("test_") and name.endswith(".py"):
+                with open(os.path.join(_TREE_ROOT, "arsenal", "tests",
+                                       name), encoding="utf-8") as fh:
+                    tests += len(re.findall(r"^\s*def test_", fh.read(),
+                                            re.M))
+        self.assertIn("skill_bundles-%d" % bundles, readme)
+        self.assertIn("MCP_tools-%d" % tools, readme)
+        self.assertIn("tests-%d_passing" % tests, readme)
+
 
 if __name__ == "__main__":
     unittest.main()
+

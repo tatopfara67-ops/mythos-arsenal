@@ -343,6 +343,7 @@ def metrics(program: str, session: str = "") -> dict:
     coverage = {
         "roster": len(roster),
         "executed": len(executed),
+        "executed_organs": executed,
         "ratio": (round(len(executed) / len(roster), 3)
                   if roster else 0.0),
         "missing": [n for n in roster if n not in executed],
@@ -390,6 +391,34 @@ def metrics(program: str, session: str = "") -> dict:
         "time_to_first_bug_s": (round(first_bug - t0, 1)
                                 if first_bug and t0 else 0.0),
     }
+
+
+# The minimum organ set a phase must have executed before it closes.
+# Deliberately small: the roster is the ceiling, this is the floor. A
+# target that makes an organ genuinely not applicable records a
+# NOT-APPLICABLE skill row with the reason — the gate reads the log,
+# it does not invent exceptions.
+PHASE_MINIMUM_ORGANS = {
+    0: (),                                   # scope: the spine alone
+    1: ("subdomain-hunter", "surface-cartographer"),
+    2: ("content-discovery",),
+    3: ("auth-boundary-mapper",),
+    4: ("mythos-meta-brain",),
+    5: ("skill-mythos",),
+}
+
+
+def coverage_gate(program: str, phase: int, session: str = "") -> dict:
+    """The enforcement half of organ coverage: which mandatory organs of
+    this phase actually ran. Measurement without a gate is a report; this
+    is the refusal the next session-close can call."""
+    metrics_ = metrics(program, session)
+    executed = set(metrics_["coverage"]["executed_organs"])
+    required = PHASE_MINIMUM_ORGANS.get(int(phase), ())
+    missing = [organ for organ in required if organ not in executed]
+    return {"phase": int(phase), "required": list(required),
+            "executed": sorted(executed), "missing": missing,
+            "ok": not missing}
 
 
 def render(program: str, session: str = "") -> str:

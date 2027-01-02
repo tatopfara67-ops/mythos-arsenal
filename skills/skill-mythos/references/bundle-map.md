@@ -150,6 +150,12 @@ work.
 | bench | `payload_bench` | vault accuracy runs — the labeled multilingual release/refusal case set, zero-false-release verdict |
 | chaining | `finding_register`, `finding_query`, `chain_suggest` | Phase 4 and EVERY CONFIRMED finding — the organ-tagged, evidence-cited registry any organ reads without operator relay; `chain_suggest` composes candidate chains, execution stays with the operator |
 | report | `cvss3_score`, `vrt_classify`, `compliance_map` | report time — the classification pair plus the compliance crosswalk (organs and finding classes onto WSTG v4.2 / ASVS v4.0.3 / PTES, version-pinned, hollows stated) |
+
+Every network tool returns the standard envelope `ok, ms, ctx_bytes` (a
+primary ledger record carries `rid`); governance and query tools omit
+`ms` by design because they perform no I/O. `artifact_oversize` on a
+probe return means the body is on disk and must be digested, never read
+wholesale.
 | arsenal | `arsenal_route` | governed CLI execution (allowlist + flag blacklist) |
 
 ## 4. Beyond the organs

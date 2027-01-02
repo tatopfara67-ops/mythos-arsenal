@@ -91,3 +91,15 @@ request is nearly free, the RETURN is billed in full. The discipline:
    return — then the shaping was sampling, not budgeting, and the
    coverage-ledger law (token-sniper's) applies to command output
    too.
+
+## The tool-return envelope (measured, not guessed)
+
+Every network tool now returns `ok`, `ms`, and `ctx_bytes`. `ms` is wall
+time for the call; `ctx_bytes` is the serialized size of the return
+before the field itself is added. Use it as the price tag on a tool call:
+when `ctx_bytes` climbs past a few kilobytes, the return is no longer a
+receipt — it is a read, and the digest protocol applies. `artifact_oversize`
+on a probe return means the body is on disk and must be digested with
+token-sniper, never read wholesale. Governance and query tools (the
+loader, `scope_check`, `cvss3_score`, and their kin) intentionally omit
+`ms`: they perform no I/O, so a timing field would be noise, not economy.
